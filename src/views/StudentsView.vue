@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useToast } from 'vue-toastification'
-import { IdCard, Pencil, Plus, Smartphone, Trash2 } from '@lucide/vue'
+import { IdCard, Pencil, Plus, Smartphone, Trash2, UsersRound } from '@lucide/vue'
 import DataTable from '@/components/DataTable.vue'
 import Modal from '@/components/modal/Modal.vue'
 import ConfirmDialog from '@/components/modal/ConfirmDialog.vue'
@@ -9,6 +9,7 @@ import StudentFilterBar from '@/components/StudentFilterBar.vue'
 import StudentFormFields from '@/components/StudentFormFields.vue'
 import TablePagination from '@/components/TablePagination.vue'
 import StudentMobileAccountModalView from '@/views/StudentMobileAccountModalView.vue'
+import StudentParentsModalView from '@/views/StudentParentsModalView.vue'
 import StudentRfidModalView from '@/views/StudentRfidModalView.vue'
 import { createStudent, deleteStudent, fetchStudents, updateStudent } from '@/services/studentService.js'
 import { fetchGradeLevels } from '@/services/gradeLevelService.js'
@@ -100,9 +101,14 @@ const authStore = useAuthStore()
 
 const canUseRegistryActions = computed(() => authStore.hasAnyRole(ADMIN_REGISTRAR_ROLES))
 const mobileAccountStudent = ref(null)
+const parentsStudent = ref(null)
 
 function openMobileAccount(student) {
   mobileAccountStudent.value = student
+}
+
+function openParents(student) {
+  parentsStudent.value = student
 }
 
 const rfidStudent = ref(null)
@@ -358,6 +364,17 @@ onBeforeUnmount(cancelPendingSearch)
             <span class="hidden sm:inline">Mobile account</span>
           </button>
           <button
+            v-if="canUseRegistryActions"
+            type="button"
+            :class="SECONDARY_BUTTON_CLASS"
+            class="text-ink"
+            :aria-label="`Parents of ${formatStudentName(row)}`"
+            @click="openParents(row)"
+          >
+            <UsersRound :size="16" aria-hidden="true" />
+            <span class="hidden sm:inline">Parents</span>
+          </button>
+          <button
             type="button"
             :class="SECONDARY_BUTTON_CLASS"
             class="text-ink"
@@ -422,6 +439,8 @@ onBeforeUnmount(cancelPendingSearch)
   />
 
   <StudentMobileAccountModalView :student="mobileAccountStudent" @close="mobileAccountStudent = null" />
+
+  <StudentParentsModalView :student="parentsStudent" @close="parentsStudent = null" />
 
   <StudentRfidModalView :student="rfidStudent" @close="rfidStudent = null" @changed="loadStudents" />
 </template>

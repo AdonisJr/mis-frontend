@@ -16,7 +16,7 @@ const emit = defineEmits(['copy', 'print'])
   <div class="flex flex-col gap-3">
     <div>
       <p class="text-sm font-bold text-ink">{{ slipRow.name }}</p>
-      <p class="font-mono text-xs text-ink-muted">{{ slipRow.lrn }}</p>
+      <p class="font-mono text-xs text-ink-muted">{{ slipRow.username }}</p>
     </div>
     <p class="select-all font-mono text-lg font-bold tracking-wider text-ink">{{ slipRow.temporaryPassword }}</p>
     <p class="text-xs text-ink-muted">{{ ONE_TIME_PASSWORD_NOTE }}</p>

@@ -108,6 +108,7 @@ describe('slip builders', () => {
       {
         key: '136512340001',
         lrn: '136512340001',
+        username: '136512340001',
         name: STUDENT_NAME,
         temporaryPassword: 'Kx7mQ4pa',
         sectionLabel: 'Grade 7 · Rizal',
