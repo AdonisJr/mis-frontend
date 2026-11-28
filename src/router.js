@@ -34,6 +34,7 @@ import {
   BALANCE_SHEET_ROUTE_NAME,
   AR_AGING_ROUTE_NAME,
   PROGRAMS_ROUTE_NAME,
+  PARENTS_ROUTE_NAME,
   RFID_CARDS_ROUTE_NAME,
   ROOMS_ROUTE_NAME,
   ROOT_ROUTE_NAME,
@@ -89,6 +90,12 @@ const routes = [
         name: RFID_CARDS_ROUTE_NAME,
         component: () => import('@/views/RfidCardsView.vue'),
         meta: { roles: ROUTE_ROLES[RFID_CARDS_ROUTE_NAME], title: 'RFID Cards' },
+      },
+      {
+        path: 'parents',
+        name: PARENTS_ROUTE_NAME,
+        component: () => import('@/views/ParentsView.vue'),
+        meta: { roles: ROUTE_ROLES[PARENTS_ROUTE_NAME], title: 'Parents' },
       },
       {
         path: 'attendance/today',

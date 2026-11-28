@@ -25,6 +25,7 @@ import {
   AR_AGING_ROUTE_NAME,
   ROOMS_ROUTE_NAME,
   REPORT_CARD_ROUTE_NAME,
+  PARENTS_ROUTE_NAME,
   RFID_CARDS_ROUTE_NAME,
   ROOT_ROUTE_NAME,
   SECTION_REPORT_CARDS_ROUTE_NAME,
@@ -154,6 +155,13 @@ describe('ROUTE_ROLES', () => {
     expect(ROUTE_ROLES[RFID_CARDS_ROUTE_NAME]).toEqual(['admin', 'registrar'])
     for (const otherRole of ['cashier', 'teacher', 'accountant']) {
       expect(ROUTE_ROLES[RFID_CARDS_ROUTE_NAME]).not.toContain(otherRole)
+    }
+  })
+
+  it('gives Parents to admin and registrar only', () => {
+    expect(ROUTE_ROLES[PARENTS_ROUTE_NAME]).toEqual(['admin', 'registrar'])
+    for (const otherRole of ['cashier', 'teacher', 'accountant']) {
+      expect(ROUTE_ROLES[PARENTS_ROUTE_NAME]).not.toContain(otherRole)
     }
   })
 

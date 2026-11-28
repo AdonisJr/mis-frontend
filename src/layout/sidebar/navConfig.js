@@ -27,6 +27,7 @@ import {
   Settings2,
   ShieldAlert,
   TrendingUp,
+  UsersRound,
   Users,
   Wallet,
 } from '@lucide/vue'
@@ -54,6 +55,7 @@ import {
   BALANCE_SHEET_ROUTE_NAME,
   AR_AGING_ROUTE_NAME,
   PROGRAMS_ROUTE_NAME,
+  PARENTS_ROUTE_NAME,
   RFID_CARDS_ROUTE_NAME,
   ROOMS_ROUTE_NAME,
   SCHOOL_YEARS_ROUTE_NAME,
@@ -81,6 +83,7 @@ export const NAV_ITEMS = [
   { label: 'Enrollment', group: PEOPLE_GROUP, icon: ClipboardPen, routeName: ENROLLMENT_ROUTE_NAME, roles: ROUTE_ROLES[ENROLLMENT_ROUTE_NAME] },
   { label: 'Employees', group: PEOPLE_GROUP, icon: Users, routeName: EMPLOYEES_ROUTE_NAME, roles: ROUTE_ROLES[EMPLOYEES_ROUTE_NAME] },
   { label: 'RFID Cards', group: PEOPLE_GROUP, icon: IdCard, routeName: RFID_CARDS_ROUTE_NAME, roles: ROUTE_ROLES[RFID_CARDS_ROUTE_NAME] },
+  { label: 'Parents', group: PEOPLE_GROUP, icon: UsersRound, routeName: PARENTS_ROUTE_NAME, roles: ROUTE_ROLES[PARENTS_ROUTE_NAME] },
   { label: 'Today', group: ATTENDANCE_GROUP, icon: CalendarCheck, routeName: ATTENDANCE_TODAY_ROUTE_NAME, roles: ROUTE_ROLES[ATTENDANCE_TODAY_ROUTE_NAME] },
   { label: 'Records', group: ATTENDANCE_GROUP, icon: ClipboardList, routeName: ATTENDANCE_RECORDS_ROUTE_NAME, roles: ROUTE_ROLES[ATTENDANCE_RECORDS_ROUTE_NAME] },
   { label: 'School Years', group: SETUP_GROUP, icon: CalendarRange, routeName: SCHOOL_YEARS_ROUTE_NAME, roles: ROUTE_ROLES[SCHOOL_YEARS_ROUTE_NAME] },

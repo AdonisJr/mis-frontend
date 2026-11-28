@@ -110,6 +110,7 @@ export function buildSlipRows(accounts, slipContext) {
     .map((account) => ({
       key: account.lrn,
       lrn: account.lrn,
+      username: account.lrn,
       name: account.name,
       temporaryPassword: account.temporary_password,
       sectionLabel: slipContext.sectionLabel,

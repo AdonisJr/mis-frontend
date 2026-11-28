@@ -13,6 +13,7 @@ import {
   MY_CLASSES_ROUTE_NAME,
   PAYMENTS_ROUTE_NAME,
   PAYMENT_HOLDS_ROUTE_NAME,
+  PARENTS_ROUTE_NAME,
   RFID_CARDS_ROUTE_NAME,
   POSTING_SETTINGS_ROUTE_NAME,
   ROOMS_ROUTE_NAME,
@@ -93,6 +94,18 @@ describe('listVisibleNavItems', () => {
     expect(listRouteNames(['registrar'])).toContain(RFID_CARDS_ROUTE_NAME)
     for (const otherRole of ['cashier', 'teacher', 'accountant']) {
       expect(listRouteNames([otherRole])).not.toContain(RFID_CARDS_ROUTE_NAME)
+    }
+  })
+
+  it('puts Parents under People right after RFID Cards, for admin and registrar', () => {
+    const rfidIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === RFID_CARDS_ROUTE_NAME)
+    const parentsItem = NAV_ITEMS[rfidIndex + 1]
+    expect(parentsItem.routeName).toBe(PARENTS_ROUTE_NAME)
+    expect(parentsItem.group).toBe('People')
+    expect(listRouteNames(['admin'])).toContain(PARENTS_ROUTE_NAME)
+    expect(listRouteNames(['registrar'])).toContain(PARENTS_ROUTE_NAME)
+    for (const otherRole of ['cashier', 'teacher', 'accountant']) {
+      expect(listRouteNames([otherRole])).not.toContain(PARENTS_ROUTE_NAME)
     }
   })
 
