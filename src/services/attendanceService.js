@@ -2,6 +2,8 @@ import http from '@/services/http.js'
 
 const ATTENDANCE_PATH = '/attendance'
 const ATTENDANCE_TODAY_PATH = '/attendance/today'
+const ATTENDANCE_SCANS_SEGMENT = '/scans'
+const INVALID_ATTENDANCE_ID_MESSAGE = 'A valid attendance id is required.'
 const FIRST_RECORD_PAGE = 1
 const SECOND_RECORD_PAGE = 2
 const EXPORT_PER_PAGE = 100
@@ -13,6 +15,21 @@ export async function fetchAttendanceToday(todayParams) {
 
 export async function fetchAttendanceRecords(recordParams) {
   const response = await http.get(ATTENDANCE_PATH, { params: recordParams })
+  return response.data
+}
+
+function assertAttendanceId(attendanceId) {
+  if (Number.isInteger(attendanceId) && attendanceId > 0) return
+  throw new Error(INVALID_ATTENDANCE_ID_MESSAGE)
+}
+
+function buildAttendanceScansPath(attendanceId) {
+  assertAttendanceId(attendanceId)
+  return `${ATTENDANCE_PATH}/${attendanceId}${ATTENDANCE_SCANS_SEGMENT}`
+}
+
+export async function fetchAttendanceScans(attendanceId) {
+  const response = await http.get(buildAttendanceScansPath(attendanceId))
   return response.data
 }
 

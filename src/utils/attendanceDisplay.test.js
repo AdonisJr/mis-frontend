@@ -3,12 +3,15 @@ import {
   ATTENDANCE_CSV_COLUMNS,
   ATTENDANCE_RECORD_COLUMNS,
   ATTENDANCE_TODAY_COLUMNS,
+  ATTENDANCE_SCAN_COLUMNS,
   TIMED_OUT_CHIP,
   buildAttendanceCsv,
+  buildAttendanceScanRows,
   buildAttendanceRows,
   buildAttendanceSummaryChips,
   formatAttendanceGradeSection,
   formatAttendanceTime,
+  getAttendanceScanDirectionChip,
   getAttendanceStatusChip,
   getManilaTodayIso,
   listAttendanceStatusChips,
@@ -164,5 +167,42 @@ describe('buildAttendanceCsv', () => {
     const formulaLine = buildAttendanceCsv([{ ...CSV_ROW, student: { ...CSV_ROW.student, last_name: '=HYPERLINK(1)' } }]).split('\r\n')[1]
     expect(formulaLine).toContain('"\'=HYPERLINK(1), ')
     expect(buildAttendanceCsv(null)).toBe('Date,LRN,Name,Grade,Section,Time in,Time out,Status')
+  })
+
+  it('maps in and out to labelled direction chips', () => {
+    expect(getAttendanceScanDirectionChip('in')).toEqual({ label: 'In', colorClass: GREEN })
+    expect(getAttendanceScanDirectionChip('out')).toEqual({ label: 'Out', colorClass: NEUTRAL })
+  })
+
+  it('shows an unknown direction as raw text and a non-string as empty, both neutral', () => {
+    expect(getAttendanceScanDirectionChip('sideways')).toEqual({ label: 'sideways', colorClass: NEUTRAL })
+    expect(getAttendanceScanDirectionChip(null)).toEqual({ label: '', colorClass: NEUTRAL })
+  })
+
+  it('sorts scans oldest first, breaks ties by id, puts an unparseable time last, and keys rows', () => {
+    const scans = [
+      { id: 3, scanned_at: '2026-11-27T16:30:00Z', direction: 'out' },
+      { id: 2, scanned_at: 'x', direction: 'in' },
+      { id: 5, scanned_at: '2026-11-26T23:05:00Z', direction: 'in' },
+      { id: 4, scanned_at: '2026-11-27T16:30:00Z', direction: 'in' },
+    ]
+    const scansBefore = structuredClone(scans)
+    const scanRows = buildAttendanceScanRows(scans)
+    expect(scanRows.map((scanRow) => scanRow.id)).toEqual([5, 3, 4, 2])
+    expect(scanRows.map((scanRow) => scanRow.key)).toEqual(['scan-5', 'scan-3', 'scan-4', 'scan-2'])
+    expect(scans).toEqual(scansBefore)
+  })
+
+  it('returns an empty list for a non-array or an empty array', () => {
+    for (const emptyInput of [null, undefined, {}, []]) {
+      expect(buildAttendanceScanRows(emptyInput)).toEqual([])
+    }
+  })
+
+  it('has Direction then Time scan columns, frozen', () => {
+    expect(ATTENDANCE_SCAN_COLUMNS.map((scanColumn) => scanColumn.key)).toEqual(['direction', 'scanned_at'])
+    expect(ATTENDANCE_SCAN_COLUMNS.map((scanColumn) => scanColumn.label)).toEqual(['Direction', 'Time'])
+    expect(Object.isFrozen(ATTENDANCE_SCAN_COLUMNS)).toBe(true)
+    expect(ATTENDANCE_SCAN_COLUMNS.every((scanColumn) => Object.isFrozen(scanColumn))).toBe(true)
   })
 })

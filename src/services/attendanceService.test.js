@@ -1,5 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { fetchAllAttendanceRecords, fetchAttendanceRecords, fetchAttendanceToday } from '@/services/attendanceService.js'
+import {
+  fetchAllAttendanceRecords,
+  fetchAttendanceRecords,
+  fetchAttendanceScans,
+  fetchAttendanceToday,
+} from '@/services/attendanceService.js'
 import http from '@/services/http.js'
 
 vi.mock('@/services/http.js', () => ({ default: { get: vi.fn() } }))
@@ -73,5 +78,25 @@ describe('attendanceService', () => {
     const validationError = { response: { status: 422, data: { message: 'bad range' } } }
     http.get.mockRejectedValue(validationError)
     await expect(fetchAttendanceRecords(RANGE_PARAMS)).rejects.toBe(validationError)
+  })
+
+  it('fetchAttendanceScans gets /attendance/5/scans and returns the data', async () => {
+    const data = { scans: [{ id: 9, date: '2026-11-27', scanned_at: '2026-11-26T23:05:00.000000Z', direction: 'in' }] }
+    http.get.mockResolvedValue({ data })
+    await expect(fetchAttendanceScans(5)).resolves.toEqual(data)
+    expect(http.get).toHaveBeenCalledWith('/attendance/5/scans')
+  })
+
+  it('fetchAttendanceScans rejects an invalid id without a request', async () => {
+    for (const invalidId of ['5', 0, null]) {
+      await expect(fetchAttendanceScans(invalidId)).rejects.toThrow('A valid attendance id is required.')
+    }
+    expect(http.get).not.toHaveBeenCalled()
+  })
+
+  it('fetchAttendanceScans passes a 404 rejection through unchanged', async () => {
+    const notFoundError = { response: { status: 404, data: { message: 'Not found.' } } }
+    http.get.mockRejectedValue(notFoundError)
+    await expect(fetchAttendanceScans(5)).rejects.toBe(notFoundError)
   })
 })
