@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { Download } from '@lucide/vue'
+import { ClipboardList, Download } from '@lucide/vue'
 import { useToast } from 'vue-toastification'
 import AttendanceRecordFilterBar from '@/components/AttendanceRecordFilterBar.vue'
 import DataTable from '@/components/DataTable.vue'
@@ -42,6 +42,7 @@ import {
   isPageBeyondLast,
   normalizeSearchText,
 } from '@/utils/studentSearch.js'
+import AttendanceScansModalView from '@/views/AttendanceScansModalView.vue'
 
 const PAGE_TITLE = 'Records'
 const ROW_KEY = 'key'
@@ -54,6 +55,7 @@ const EXPORT_FAILED_MESSAGE = 'Could not export attendance records.'
 const EXPORT_EMPTY_MESSAGE = 'No records to export.'
 const EXPORT_LABEL = 'Download CSV'
 const EXPORTING_LABEL = 'Exporting…'
+const SCANS_LABEL = 'Scans'
 const SEARCH_DEBOUNCE_MS = 300
 const CHIP_CLASS = 'rounded-full px-2.5 py-0.5 text-xs font-bold'
 const SECONDARY_BUTTON_CLASS =
@@ -72,6 +74,7 @@ const pageMeta = ref(createEmptyPageMeta())
 const searchInput = ref('')
 const isListLoading = ref(false)
 const isExporting = ref(false)
+const scansAttendance = ref(null)
 const gradeLevels = ref([])
 const filterSections = ref([])
 let listRequestId = 0
@@ -97,6 +100,14 @@ function toastRequestError(error, fallbackMessage) {
   // http.js already toasted these (and ended the session on 401)
   if (status === HTTP_UNAUTHORIZED || status === HTTP_FORBIDDEN) return
   toast.error(error.response?.data?.message ?? fallbackMessage)
+}
+
+function openScans(attendanceRow) {
+  scansAttendance.value = attendanceRow
+}
+
+function closeScans() {
+  scansAttendance.value = null
 }
 
 async function loadGradeLevels() {
@@ -307,6 +318,20 @@ onBeforeUnmount(cancelPendingSearch)
             </span>
           </span>
         </template>
+        <template #actions="{ row }">
+          <div class="flex justify-end">
+            <button
+              v-if="Number.isInteger(row.attendance_id)"
+              type="button"
+              :class="SECONDARY_BUTTON_CLASS"
+              :aria-label="`Show the scans of ${formatEnrollmentStudentName(row.student)} on ${formatDisplayDate(row.date)}`"
+              @click="openScans(row)"
+            >
+              <ClipboardList :size="16" aria-hidden="true" />
+              <span class="hidden sm:inline">{{ SCANS_LABEL }}</span>
+            </button>
+          </div>
+        </template>
       </DataTable>
       <TablePagination
         v-if="pageMeta.total > 0"
@@ -318,5 +343,6 @@ onBeforeUnmount(cancelPendingSearch)
         @change-page="changePage"
       />
     </section>
+    <AttendanceScansModalView :attendance="scansAttendance" @close="closeScans" />
   </div>
 </template>

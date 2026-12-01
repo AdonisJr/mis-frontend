@@ -7,6 +7,10 @@ export const ATTENDANCE_STATUS_PRESENT = 'present'
 export const ATTENDANCE_STATUS_LATE = 'late'
 export const ATTENDANCE_STATUS_ABSENT = 'absent'
 
+// These mirror the backend AttendanceScan directions
+export const ATTENDANCE_SCAN_DIRECTION_IN = 'in'
+export const ATTENDANCE_SCAN_DIRECTION_OUT = 'out'
+
 const GREEN_CHIP_CLASS = 'bg-green-100 text-green-800'
 const AMBER_CHIP_CLASS = 'bg-amber-100 text-amber-800'
 const RED_CHIP_CLASS = 'bg-red-100 text-red-800'
@@ -42,6 +46,20 @@ const STATUS_CHIP_CLASSES = Object.freeze({
   [ATTENDANCE_STATUS_ABSENT]: RED_CHIP_CLASS,
 })
 
+const SCAN_DIRECTION_LABELS = Object.freeze({
+  [ATTENDANCE_SCAN_DIRECTION_IN]: 'In',
+  [ATTENDANCE_SCAN_DIRECTION_OUT]: 'Out',
+})
+const SCAN_DIRECTION_CHIP_CLASSES = Object.freeze({
+  [ATTENDANCE_SCAN_DIRECTION_IN]: GREEN_CHIP_CLASS,
+  [ATTENDANCE_SCAN_DIRECTION_OUT]: NEUTRAL_CHIP_CLASS,
+})
+
+export const ATTENDANCE_SCAN_COLUMNS = Object.freeze([
+  Object.freeze({ key: 'direction', label: 'Direction' }),
+  Object.freeze({ key: 'scanned_at', label: 'Time' }),
+])
+
 export const TIMED_OUT_CHIP = Object.freeze({ label: 'Timed out', colorClass: NEUTRAL_CHIP_CLASS })
 
 export function getAttendanceStatusChip(status) {
@@ -50,6 +68,14 @@ export function getAttendanceStatusChip(status) {
     return { label: typeof status === 'string' ? status : '', colorClass: NEUTRAL_CHIP_CLASS }
   }
   return { label: STATUS_LABELS[status], colorClass: STATUS_CHIP_CLASSES[status] }
+}
+
+export function getAttendanceScanDirectionChip(direction) {
+  if (typeof direction !== 'string' || !Object.hasOwn(SCAN_DIRECTION_LABELS, direction)) {
+    // an unexpected direction stays visible as its raw text instead of a blank cell
+    return { label: typeof direction === 'string' ? direction : '', colorClass: NEUTRAL_CHIP_CLASS }
+  }
+  return { label: SCAN_DIRECTION_LABELS[direction], colorClass: SCAN_DIRECTION_CHIP_CLASSES[direction] }
 }
 
 function hasTimeOut(attendanceRow) {
@@ -84,6 +110,24 @@ export function formatAttendanceTime(timeValue) {
   if (!ISO_DATETIME_PATTERN.test(timeValue)) return NO_VALUE_LABEL
   const manilaClock = readManilaClock(timeValue)
   return manilaClock === null ? NO_VALUE_LABEL : formatClock(manilaClock.hour, manilaClock.minute)
+}
+
+function readScanTime(scan) {
+  const scanTime = Date.parse(scan?.scanned_at)
+  // an unparseable time sorts last
+  return Number.isFinite(scanTime) ? scanTime : Number.POSITIVE_INFINITY
+}
+
+function compareScansOldestFirst(firstScan, secondScan) {
+  const firstTime = readScanTime(firstScan)
+  const secondTime = readScanTime(secondScan)
+  if (firstTime !== secondTime) return firstTime < secondTime ? -1 : 1
+  return (firstScan?.id ?? 0) - (secondScan?.id ?? 0)
+}
+
+export function buildAttendanceScanRows(scans) {
+  if (!Array.isArray(scans)) return []
+  return [...scans].sort(compareScansOldestFirst).map((scan) => ({ ...scan, key: `scan-${scan?.id}` }))
 }
 
 export function getManilaTodayIso(nowDate) {
