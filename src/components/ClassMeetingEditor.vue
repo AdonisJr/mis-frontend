@@ -18,10 +18,10 @@ const SECONDS_PER_MINUTE = 60
 const TIME_STEP_SECONDS = MEETING_STEP_MINUTES * SECONDS_PER_MINUTE
 const MEETINGS_ERROR_ID = 'class-meetings-error'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
-const CONFLICT_CLASS = 'mt-1 rounded-md border border-red-200 bg-red-50 px-2 py-1 text-xs text-red-700'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+const CONFLICT_CLASS = 'mt-1 rounded-md border border-danger/30 bg-danger-soft px-2 py-1 text-xs text-danger'
 
 const props = defineProps({
   modelValue: { type: Array, required: true },
@@ -69,7 +69,7 @@ function getDescribedBy(meetingIndex, fieldKey) {
 <template>
   <fieldset class="space-y-3">
     <legend class="mb-1 text-sm font-semibold text-ink">Meetings</legend>
-    <p v-if="listError" :id="MEETINGS_ERROR_ID" class="text-xs text-red-700">{{ listError }}</p>
+    <p v-if="listError" :id="MEETINGS_ERROR_ID" class="text-xs text-danger">{{ listError }}</p>
     <p v-if="modelValue.length === 0" class="text-sm text-ink-muted">{{ EMPTY_TEXT }}</p>
     <div v-for="(meeting, meetingIndex) in modelValue" :key="meetingIndex">
       <div class="flex flex-wrap items-start gap-2">
@@ -89,7 +89,7 @@ function getDescribedBy(meetingIndex, fieldKey) {
               {{ dayOption.label }}
             </option>
           </select>
-          <p v-if="meetingErrors[meetingIndex].day" :id="getErrorId(meetingIndex, 'day')" class="mt-1 text-xs text-red-700">
+          <p v-if="meetingErrors[meetingIndex].day" :id="getErrorId(meetingIndex, 'day')" class="mt-1 text-xs text-danger">
             {{ meetingErrors[meetingIndex].day }}
           </p>
         </div>
@@ -112,7 +112,7 @@ function getDescribedBy(meetingIndex, fieldKey) {
           <p
             v-if="meetingErrors[meetingIndex].start_time"
             :id="getErrorId(meetingIndex, 'start_time')"
-            class="mt-1 text-xs text-red-700"
+            class="mt-1 text-xs text-danger"
           >
             {{ meetingErrors[meetingIndex].start_time }}
           </p>
@@ -136,7 +136,7 @@ function getDescribedBy(meetingIndex, fieldKey) {
           <p
             v-if="meetingErrors[meetingIndex].end_time"
             :id="getErrorId(meetingIndex, 'end_time')"
-            class="mt-1 text-xs text-red-700"
+            class="mt-1 text-xs text-danger"
           >
             {{ meetingErrors[meetingIndex].end_time }}
           </p>
@@ -160,7 +160,7 @@ function getDescribedBy(meetingIndex, fieldKey) {
           <p
             v-if="meetingErrors[meetingIndex].room_id"
             :id="getErrorId(meetingIndex, 'room_id')"
-            class="mt-1 text-xs text-red-700"
+            class="mt-1 text-xs text-danger"
           >
             {{ meetingErrors[meetingIndex].room_id }}
           </p>
@@ -168,7 +168,7 @@ function getDescribedBy(meetingIndex, fieldKey) {
         <button
           type="button"
           :class="SECONDARY_BUTTON_CLASS"
-          class="text-red-700"
+          class="text-danger"
           :disabled="isDisabled"
           :aria-label="`Remove meeting ${meetingIndex + 1}`"
           @click="removeMeeting(meetingIndex)"

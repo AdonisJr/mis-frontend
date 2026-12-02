@@ -75,7 +75,7 @@ describe('getNoteStatusChip', () => {
       'Cancelled',
     ])
     expect(getNoteStatusChip('x').label).toBe('None')
-    expect(getNoteStatusChip('active').colorClass).toBe('bg-green-100 text-green-800')
+    expect(getNoteStatusChip('active').colorClass).toBe('bg-success-soft text-success')
   })
 })
 

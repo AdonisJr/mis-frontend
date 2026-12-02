@@ -29,11 +29,11 @@ const TIME_RANGE_SEPARATOR = '–'
 const SUMMARY_SEPARATOR = ' · '
 
 const HOURS_STATUS_CHIPS = Object.freeze({
-  [HOURS_STATUS_UNDER]: Object.freeze({ label: 'Under', colorClass: 'bg-amber-100 text-amber-800' }),
-  [HOURS_STATUS_EXACT]: Object.freeze({ label: 'Exact', colorClass: 'bg-green-100 text-green-800' }),
-  [HOURS_STATUS_OVER]: Object.freeze({ label: 'Over', colorClass: 'bg-red-100 text-red-800' }),
+  [HOURS_STATUS_UNDER]: Object.freeze({ label: 'Under', colorClass: 'bg-warning-soft text-warning' }),
+  [HOURS_STATUS_EXACT]: Object.freeze({ label: 'Exact', colorClass: 'bg-success-soft text-success' }),
+  [HOURS_STATUS_OVER]: Object.freeze({ label: 'Over', colorClass: 'bg-danger-soft text-danger' }),
 })
-const NOT_SCHEDULED_CHIP = Object.freeze({ label: 'Not scheduled', colorClass: 'bg-slate-200 text-slate-700' })
+const NOT_SCHEDULED_CHIP = Object.freeze({ label: 'Not scheduled', colorClass: 'bg-neutral-soft text-neutral' })
 
 function isRecordObject(record) {
   return record !== null && typeof record === 'object'

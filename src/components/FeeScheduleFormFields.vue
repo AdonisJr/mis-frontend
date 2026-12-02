@@ -11,7 +11,7 @@ const PROGRAM_HINT = "Leave as All programs for the grade level's default schedu
 const LOCKED_HINT = 'Fixed after creation. Delete and re-create the schedule to change it.'
 const LOCKED_HINT_ID = 'fee-schedule-key-locked-hint'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -69,7 +69,7 @@ function getDescribedBy(fieldKey) {
             {{ schoolYear.name }}
           </option>
         </select>
-        <p v-if="getFieldError(SCHOOL_YEAR_FIELD)" :id="getErrorId(SCHOOL_YEAR_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(SCHOOL_YEAR_FIELD)" :id="getErrorId(SCHOOL_YEAR_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(SCHOOL_YEAR_FIELD) }}
         </p>
       </div>
@@ -89,7 +89,7 @@ function getDescribedBy(fieldKey) {
             {{ gradeLevel.name }}
           </option>
         </select>
-        <p v-if="getFieldError(GRADE_LEVEL_FIELD)" :id="getErrorId(GRADE_LEVEL_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(GRADE_LEVEL_FIELD)" :id="getErrorId(GRADE_LEVEL_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(GRADE_LEVEL_FIELD) }}
         </p>
       </div>
@@ -112,7 +112,7 @@ function getDescribedBy(fieldKey) {
         </option>
       </select>
       <p class="mt-1 text-xs text-ink-muted">{{ PROGRAM_HINT }}</p>
-      <p v-if="getFieldError(PROGRAM_FIELD)" :id="getErrorId(PROGRAM_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(PROGRAM_FIELD)" :id="getErrorId(PROGRAM_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(PROGRAM_FIELD) }}
       </p>
     </div>

@@ -20,9 +20,9 @@ const MORE_STUDENTS_TEXT = 'More students match. Type more of the name or the LR
 const NO_PLAN_TEXT = 'No active payment plan in this school year.'
 const CHANGE_STUDENT_LABEL = 'Change'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -124,7 +124,7 @@ function getDescribedBy(fieldKey) {
           <li v-for="candidate in candidates" :key="candidate.id" role="option" :aria-selected="false">
             <button
               type="button"
-              class="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-inset"
+              class="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-inset"
               @click="emit('pick-candidate', candidate)"
             >
               <span class="text-sm font-semibold text-ink">{{ formatEnrollmentStudentName(candidate) }}</span>
@@ -137,7 +137,7 @@ function getDescribedBy(fieldKey) {
         </ul>
         <p v-if="hasMoreCandidates" class="mt-1 text-xs text-ink-muted">{{ MORE_STUDENTS_TEXT }}</p>
       </div>
-      <p v-if="getFieldError(STUDENT_FIELD)" :id="getErrorId(STUDENT_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(STUDENT_FIELD)" :id="getErrorId(STUDENT_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(STUDENT_FIELD) }}
       </p>
     </div>
@@ -159,7 +159,7 @@ function getDescribedBy(fieldKey) {
         </option>
       </select>
       <p v-if="planOptions.length === 0" class="mt-1 text-xs text-ink-muted">{{ NO_PLAN_TEXT }}</p>
-      <p v-if="getFieldError(PLAN_FIELD)" :id="getErrorId(PLAN_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(PLAN_FIELD)" :id="getErrorId(PLAN_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(PLAN_FIELD) }}
       </p>
     </div>

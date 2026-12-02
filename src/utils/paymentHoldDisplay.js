@@ -20,11 +20,11 @@ export const NOTE_STATUS_OPTIONS = Object.freeze(
   ].map((statusOption) => Object.freeze(statusOption)),
 )
 
-const NEUTRAL_CHIP_CLASS = 'bg-slate-200 text-slate-700'
+const NEUTRAL_CHIP_CLASS = 'bg-neutral-soft text-neutral'
 export const NOTE_STATUS_CHIPS = Object.freeze({
-  [NOTE_STATUS_NONE]: Object.freeze({ label: 'None', colorClass: 'bg-amber-100 text-amber-800' }),
-  [NOTE_STATUS_ACTIVE]: Object.freeze({ label: 'Active', colorClass: 'bg-green-100 text-green-800' }),
-  [NOTE_STATUS_BROKEN]: Object.freeze({ label: 'Broken', colorClass: 'bg-red-100 text-red-800' }),
+  [NOTE_STATUS_NONE]: Object.freeze({ label: 'None', colorClass: 'bg-warning-soft text-warning' }),
+  [NOTE_STATUS_ACTIVE]: Object.freeze({ label: 'Active', colorClass: 'bg-success-soft text-success' }),
+  [NOTE_STATUS_BROKEN]: Object.freeze({ label: 'Broken', colorClass: 'bg-danger-soft text-danger' }),
   [NOTE_STATUS_SETTLED]: Object.freeze({ label: 'Settled', colorClass: NEUTRAL_CHIP_CLASS }),
   [NOTE_STATUS_CANCELLED]: Object.freeze({ label: 'Cancelled', colorClass: NEUTRAL_CHIP_CLASS }),
 })

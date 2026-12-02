@@ -5,7 +5,7 @@ const PASSWORD_FIELD = 'password'
 const CONFIRMATION_FIELD = 'password_confirmation'
 const PASSWORD_HINT = `At least ${PASSWORD_MIN_LENGTH} characters.`
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -66,7 +66,7 @@ function getPasswordDescribedBy() {
         @input="updateField(PASSWORD_FIELD, $event.target.value)"
       />
       <p :id="getHintId()" class="mt-1 text-xs text-ink-muted">{{ PASSWORD_HINT }}</p>
-      <p v-if="getFieldError(PASSWORD_FIELD)" :id="getErrorId(PASSWORD_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(PASSWORD_FIELD)" :id="getErrorId(PASSWORD_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(PASSWORD_FIELD) }}
       </p>
     </div>
@@ -88,7 +88,7 @@ function getPasswordDescribedBy() {
       <p
         v-if="getFieldError(CONFIRMATION_FIELD)"
         :id="getErrorId(CONFIRMATION_FIELD)"
-        class="mt-1 text-xs text-red-700"
+        class="mt-1 text-xs text-danger"
       >
         {{ getFieldError(CONFIRMATION_FIELD) }}
       </p>

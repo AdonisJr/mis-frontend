@@ -51,7 +51,7 @@ const VISIBLE_STATE = 'visible'
 const SEARCH_DEBOUNCE_MS = 300
 const CHIP_CLASS = 'rounded-full px-2.5 py-0.5 text-xs font-bold'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 function createEmptyPageMeta() {
   return { current_page: 1, last_page: 1, per_page: 15, total: 0 }
@@ -231,7 +231,7 @@ onBeforeUnmount(() => {
         @update:status="changeStatus"
         @update:search="updateSearchInput"
       />
-      <p v-if="dateError" role="alert" class="border-b border-line px-4 py-2 text-xs text-red-700">{{ dateError }}</p>
+      <p v-if="dateError" role="alert" class="border-b border-line px-4 py-2 text-xs text-danger">{{ dateError }}</p>
       <AttendanceSummaryChips :chips="summaryChips" :is-loading="isListLoading" />
       <DataTable
         :columns="ATTENDANCE_TODAY_COLUMNS"

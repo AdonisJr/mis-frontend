@@ -13,6 +13,6 @@ defineProps({
     :class="isEmphasized ? 'border-t border-line font-bold' : ''"
   >
     <span class="text-ink">{{ label }}</span>
-    <span :class="isNegative ? 'text-red-700' : 'text-ink'">{{ text }}</span>
+    <span :class="isNegative ? 'text-danger' : 'text-ink'">{{ text }}</span>
   </div>
 </template>

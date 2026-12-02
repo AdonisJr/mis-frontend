@@ -36,7 +36,7 @@ const emit = defineEmits(['open'])
       </div>
       <button
         type="button"
-        class="inline-flex shrink-0 items-center rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+        class="inline-flex shrink-0 items-center rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
         :aria-label="`View the assessment of ${formatTimestampDate(assessment.created_at)}`"
         @click="emit('open', assessment.id)"
       >

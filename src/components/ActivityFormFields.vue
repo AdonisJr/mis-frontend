@@ -9,7 +9,7 @@ const FIELD_ID_PREFIX = 'activity-'
 const OPTIONAL_SUFFIX = ' (optional)'
 const SELECT_PLACEHOLDER = 'Select…'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -66,7 +66,7 @@ function getDescribedBy(fieldKey) {
           {{ componentOption.label }}
         </option>
       </select>
-      <p v-if="getFieldError(COMPONENT_FIELD)" :id="getErrorId(COMPONENT_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(COMPONENT_FIELD)" :id="getErrorId(COMPONENT_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(COMPONENT_FIELD) }}
       </p>
     </div>
@@ -87,7 +87,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(TITLE_FIELD)"
         @input="updateField(TITLE_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(TITLE_FIELD)" :id="getErrorId(TITLE_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(TITLE_FIELD)" :id="getErrorId(TITLE_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(TITLE_FIELD) }}
       </p>
     </div>
@@ -111,7 +111,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(HIGHEST_FIELD)"
         @input="updateField(HIGHEST_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(HIGHEST_FIELD)" :id="getErrorId(HIGHEST_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(HIGHEST_FIELD)" :id="getErrorId(HIGHEST_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(HIGHEST_FIELD) }}
       </p>
     </div>
@@ -130,7 +130,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(DATE_FIELD)"
         @input="updateField(DATE_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(DATE_FIELD)" :id="getErrorId(DATE_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(DATE_FIELD)" :id="getErrorId(DATE_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(DATE_FIELD) }}
       </p>
     </div>

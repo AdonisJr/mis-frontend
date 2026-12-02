@@ -7,7 +7,7 @@ const EMPTY_TEXT = 'No promissory notes for this school year.'
 const CANCEL_LABEL = 'Cancel'
 const HEADER_LABELS = ['Promised', 'Promise date', 'Status', 'Granted', 'Remarks']
 const CANCEL_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-danger hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 
 defineProps({
   rows: { type: Array, required: true },
@@ -21,7 +21,7 @@ const emit = defineEmits(['cancel'])
   <p v-if="rows.length === 0" class="px-4 py-6 text-center text-sm text-ink-muted">{{ EMPTY_TEXT }}</p>
   <div v-else class="overflow-x-auto">
     <table class="w-full text-left text-sm">
-      <thead class="bg-page text-xs uppercase tracking-wider text-ink-muted">
+      <thead class="bg-parchment text-xs uppercase tracking-wider text-ink-muted">
         <tr>
           <th v-for="headerLabel in HEADER_LABELS" :key="headerLabel" scope="col" class="px-4 py-2 font-semibold">
             {{ headerLabel }}

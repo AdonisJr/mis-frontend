@@ -6,7 +6,7 @@ const NO_OTHER_YEAR_LABEL = 'No other school year.'
 const COPY_NOTE =
   'The target year must have no entries yet. Inactive subjects, inactive strands and terms the target year does not have are skipped.'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   sourceSchoolYearId: { type: String, required: true },
@@ -42,7 +42,7 @@ function getSourceError() {
           {{ schoolYear.name }}
         </option>
       </select>
-      <p v-if="getSourceError()" :id="SOURCE_ERROR_ID" class="mt-1 text-xs text-red-700">{{ getSourceError() }}</p>
+      <p v-if="getSourceError()" :id="SOURCE_ERROR_ID" class="mt-1 text-xs text-danger">{{ getSourceError() }}</p>
     </div>
     <p class="text-xs text-ink-muted">{{ COPY_NOTE }}</p>
   </div>

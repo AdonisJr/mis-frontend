@@ -160,7 +160,7 @@ onBeforeUnmount(() => clearTimeout(searchDebounceTimer))
       <template #cell-student="{ row }">
         <RouterLink
           :to="buildStudentLedgerLink(row)"
-          class="rounded-md font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+          class="rounded-md font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
         >
           {{ row.student_name }}
         </RouterLink>

@@ -28,7 +28,7 @@ export const STUDENT_DISCOUNT_COLUMNS = freezeColumns([
   { key: 'reference_no', label: 'Reference no.' },
 ])
 
-const NEUTRAL_CHIP_CLASS = 'bg-slate-200 text-slate-700'
+const NEUTRAL_CHIP_CLASS = 'bg-neutral-soft text-neutral'
 const BASE_LABELS = Object.freeze({ [BASE_TUITION]: 'Tuition', [BASE_TOTAL]: 'Total' })
 const INACTIVE_SUFFIX = ' (inactive)'
 const STAGE_SEPARATOR = ', '

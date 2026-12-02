@@ -20,9 +20,9 @@ const NO_STUDENT_MATCH_TEXT = 'No students match.'
 const CHANGE_STUDENT_LABEL = 'Change'
 const REMARKS_ROWS = 3
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -115,7 +115,7 @@ function getDescribedBy(fieldKey) {
           <li v-for="student in studentOptions" :key="student.id" role="option" :aria-selected="false">
             <button
               type="button"
-              class="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-inset"
+              class="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-inset"
               @click="emit('pick-student', student)"
             >
               <span class="text-sm font-semibold text-ink">{{ formatEnrollmentStudentName(student) }}</span>
@@ -127,7 +127,7 @@ function getDescribedBy(fieldKey) {
           </li>
         </ul>
       </div>
-      <p v-if="getFieldError(STUDENT_FIELD)" :id="getErrorId(STUDENT_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(STUDENT_FIELD)" :id="getErrorId(STUDENT_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(STUDENT_FIELD) }}
       </p>
     </div>
@@ -155,7 +155,7 @@ function getDescribedBy(fieldKey) {
           {{ sectionOption.label }}
         </option>
       </select>
-      <p v-if="getFieldError(SECTION_FIELD)" :id="getErrorId(SECTION_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(SECTION_FIELD)" :id="getErrorId(SECTION_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(SECTION_FIELD) }}
       </p>
     </div>
@@ -176,7 +176,7 @@ function getDescribedBy(fieldKey) {
         <option value="" disabled>{{ SELECT_PLACEHOLDER }}</option>
         <option v-for="term in terms" :key="term.id" :value="String(term.id)">{{ term.label }}</option>
       </select>
-      <p v-if="getFieldError(TERM_FIELD)" :id="getErrorId(TERM_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(TERM_FIELD)" :id="getErrorId(TERM_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(TERM_FIELD) }}
       </p>
     </div>
@@ -195,7 +195,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(ENROLLED_AT_FIELD)"
         @input="updateField(ENROLLED_AT_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(ENROLLED_AT_FIELD)" :id="getErrorId(ENROLLED_AT_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(ENROLLED_AT_FIELD)" :id="getErrorId(ENROLLED_AT_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(ENROLLED_AT_FIELD) }}
       </p>
     </div>
@@ -215,7 +215,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(REMARKS_FIELD)"
         @input="updateField(REMARKS_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(REMARKS_FIELD)" :id="getErrorId(REMARKS_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(REMARKS_FIELD)" :id="getErrorId(REMARKS_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(REMARKS_FIELD) }}
       </p>
     </div>

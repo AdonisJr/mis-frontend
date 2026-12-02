@@ -34,8 +34,8 @@ const ADD_TITLE = 'Add school year'
 const EDIT_TITLE = 'Edit school year'
 const DELETE_TITLE = 'Delete school year'
 const DELETE_CONFIRM_LABEL = 'Delete'
-const ACTIVE_CHIP = { label: 'Active', colorClass: 'bg-green-100 text-green-800' }
-const INACTIVE_CHIP = { label: 'Inactive', colorClass: 'bg-slate-200 text-slate-700' }
+const ACTIVE_CHIP = { label: 'Active', colorClass: 'bg-success-soft text-success' }
+const INACTIVE_CHIP = { label: 'Inactive', colorClass: 'bg-neutral-soft text-neutral' }
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const HTTP_NOT_FOUND = 404
 
@@ -54,9 +54,9 @@ const ACTIVATE_FAILED_MESSAGE = 'Could not set the active school year.'
 const ACTIVE_DELETE_BLOCKED_MESSAGE = 'The active school year cannot be deleted.'
 
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 function createEmptySchoolYearForm() {
   return { name: '', start_date: '', end_date: '', description: '', term_type: TERM_TYPE_SEMESTER }
@@ -336,7 +336,7 @@ onMounted(loadSchoolYears)
           <button
             type="button"
             :class="SECONDARY_BUTTON_CLASS"
-            class="text-red-700"
+            class="text-danger"
             :aria-label="`Delete ${row.name}`"
             :disabled="row.is_active"
             :title="row.is_active ? ACTIVE_DELETE_BLOCKED_MESSAGE : undefined"

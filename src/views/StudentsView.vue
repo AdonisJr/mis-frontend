@@ -65,9 +65,9 @@ const DELETE_SUCCESS_MESSAGE = 'Student deleted.'
 const DELETE_FAILED_MESSAGE = 'Could not delete the student.'
 
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 function createEmptyPageMeta() {
   return { current_page: 1, last_page: 1, per_page: 15, total: 0 }
@@ -335,7 +335,7 @@ onBeforeUnmount(cancelPendingSearch)
       </template>
       <template #cell-rfid="{ value }">
         <span v-if="value" class="font-mono text-xs">{{ value }}</span>
-        <span v-else class="rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700">
+        <span v-else class="rounded-full bg-neutral-soft px-2.5 py-0.5 text-xs font-bold text-neutral">
           {{ NO_CARD_TEXT }}
         </span>
       </template>
@@ -387,7 +387,7 @@ onBeforeUnmount(cancelPendingSearch)
           <button
             type="button"
             :class="SECONDARY_BUTTON_CLASS"
-            class="text-red-700"
+            class="text-danger"
             :aria-label="`Delete ${formatStudentName(row)}`"
             @click="requestDelete(row)"
           >

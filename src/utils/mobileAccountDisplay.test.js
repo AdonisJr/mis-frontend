@@ -26,7 +26,7 @@ describe('getMobileAccountStatusChip', () => {
     expect(getMobileAccountStatusChip('inactive').label).toBe('Inactive')
     expect(getMobileAccountStatusChip('must_change_password')).toEqual({
       label: 'Must change password',
-      colorClass: 'bg-amber-100 text-amber-800',
+      colorClass: 'bg-warning-soft text-warning',
     })
   })
 

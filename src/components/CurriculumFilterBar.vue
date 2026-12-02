@@ -14,7 +14,7 @@ const GRADE_LEVEL_FILTER_ID = 'curriculum-grade-level-filter'
 const PROGRAM_FILTER_ID = 'curriculum-program-filter'
 const TERM_FILTER_ID = 'curriculum-term-filter'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 defineProps({
   schoolYearId: { type: String, required: true },

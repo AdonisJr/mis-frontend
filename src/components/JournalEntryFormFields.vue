@@ -13,7 +13,7 @@ const FIELD_ID_PREFIX = 'journal-'
 const OPTIONAL_SUFFIX = ' (optional)'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -62,7 +62,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(DATE_FIELD)"
         @input="updateField(DATE_FIELD, $event.target.value)"
       />
-      <p v-if="getFirstFieldError(fieldErrors, DATE_FIELD)" :id="getErrorId(DATE_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFirstFieldError(fieldErrors, DATE_FIELD)" :id="getErrorId(DATE_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFirstFieldError(fieldErrors, DATE_FIELD) }}
       </p>
     </div>
@@ -82,7 +82,7 @@ function getDescribedBy(fieldKey) {
       <p
         v-if="getFirstFieldError(fieldErrors, DESCRIPTION_FIELD)"
         :id="getErrorId(DESCRIPTION_FIELD)"
-        class="mt-1 text-xs text-red-700"
+        class="mt-1 text-xs text-danger"
       >
         {{ getFirstFieldError(fieldErrors, DESCRIPTION_FIELD) }}
       </p>
@@ -106,7 +106,7 @@ function getDescribedBy(fieldKey) {
       <p
         v-if="getFirstFieldError(fieldErrors, REFERENCE_FIELD)"
         :id="getErrorId(REFERENCE_FIELD)"
-        class="mt-1 text-xs text-red-700"
+        class="mt-1 text-xs text-danger"
       >
         {{ getFirstFieldError(fieldErrors, REFERENCE_FIELD) }}
       </p>

@@ -44,11 +44,11 @@ const receiptRows = computed(() => [
 <template>
   <article class="print-page-statement relative rounded-lg border border-line bg-surface p-6 print:border-0 print:p-0">
     <div v-if="isVoided" class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-      <span class="-rotate-12 select-none text-7xl font-bold text-red-700/25">{{ VOID_WATERMARK_TEXT }}</span>
+      <span class="-rotate-12 select-none text-7xl font-bold text-danger opacity-25">{{ VOID_WATERMARK_TEXT }}</span>
     </div>
 
     <header class="mb-4 border-b border-line pb-3 text-center">
-      <p class="text-lg font-bold text-ink">{{ schoolName }}</p>
+      <p class="font-display text-lg font-semibold text-ink">{{ schoolName }}</p>
       <h2 class="text-sm font-bold text-ink">{{ RECEIPT_TITLE }}</h2>
       <p class="mt-1 text-sm text-ink-muted">
         <span class="font-mono tabular-nums text-ink">{{ receipt.ar_number }}</span>
@@ -69,7 +69,7 @@ const receiptRows = computed(() => [
       </div>
     </dl>
 
-    <p v-if="isVoided" class="mt-4 text-sm font-semibold text-red-700">{{ voidText }}</p>
+    <p v-if="isVoided" class="mt-4 text-sm font-semibold text-danger">{{ voidText }}</p>
     <p class="mt-6 border-t border-line pt-3 text-xs text-ink-muted">
       {{ RECEIPT_DISCLAIMER }}
     </p>

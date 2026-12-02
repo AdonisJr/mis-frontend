@@ -38,7 +38,7 @@ const scheduleRows = computed(() => buildScheduleRows(props.assessment.schedule)
         <table class="w-full text-left text-sm">
           <tbody>
             <template v-for="feeGroup in feeGroups" :key="feeGroup.category">
-              <tr class="bg-page">
+              <tr class="bg-parchment">
                 <th scope="colgroup" colspan="2" :class="HEAD_CELL_CLASS">{{ feeGroup.label }}</th>
               </tr>
               <tr v-for="feeLine in feeGroup.lines" :key="feeLine.key" class="border-t border-line">
@@ -73,7 +73,7 @@ const scheduleRows = computed(() => buildScheduleRows(props.assessment.schedule)
       <p v-if="discountRows.length === 0" class="text-sm text-ink-muted">{{ NO_DISCOUNTS_TEXT }}</p>
       <div v-else class="overflow-x-auto rounded-md border border-line">
         <table class="w-full text-left text-sm">
-          <thead class="bg-page">
+          <thead class="bg-parchment">
             <tr>
               <th scope="col" :class="HEAD_CELL_CLASS">Discount</th>
               <th scope="col" :class="HEAD_CELL_CLASS">Value</th>
@@ -123,7 +123,7 @@ const scheduleRows = computed(() => buildScheduleRows(props.assessment.schedule)
       <h3 :class="HEADING_CLASS">{{ SCHEDULE_HEADING }}</h3>
       <div class="overflow-x-auto rounded-md border border-line">
         <table class="w-full text-left text-sm">
-          <thead class="bg-page">
+          <thead class="bg-parchment">
             <tr>
               <th scope="col" :class="HEAD_CELL_CLASS">Installment</th>
               <th scope="col" :class="HEAD_CELL_CLASS">Due date</th>

@@ -150,7 +150,7 @@ describe('buildTieOutPanel', () => {
   it('shows Difference in red when mapped with a non-zero difference', () => {
     const tieOutPanel = buildTieOutPanel({ ...AR_AGING.tie_out, gl_balance: '700.00', difference: '-50.00' })
     expect(tieOutPanel.chip.label).toBe('Difference')
-    expect(tieOutPanel.chip.colorClass).toContain('bg-red-100')
+    expect(tieOutPanel.chip.colorClass).toContain('bg-danger-soft')
     expect(tieOutPanel.hasDifference).toBe(true)
     expect(tieOutPanel.differenceText).toBe('−₱50.00')
   })

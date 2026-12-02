@@ -19,9 +19,9 @@ const NO_TYPE_TEXT = "No active discount type applies to this student's stage."
 const CLEAR_STUDENT_LABEL = 'Clear student'
 const NO_GRADE_LEVEL_TEXT = '—'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -125,7 +125,7 @@ function getGradeLevelName(candidate) {
           <li v-for="candidate in candidates" :key="candidate.studentId" role="option" :aria-selected="false">
             <button
               type="button"
-              class="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-inset"
+              class="flex w-full flex-col gap-0.5 px-3 py-2 text-left hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-inset"
               @click="emit('pick-candidate', candidate)"
             >
               <span class="text-sm font-semibold text-ink">{{ formatEnrollmentStudentName(candidate.student) }}</span>
@@ -138,7 +138,7 @@ function getGradeLevelName(candidate) {
         </ul>
         <p v-if="hasMoreCandidates" class="mt-1 text-xs text-ink-muted">{{ MORE_STUDENTS_TEXT }}</p>
       </div>
-      <p v-if="getFieldError('student_id')" :id="getErrorId('student_id')" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError('student_id')" :id="getErrorId('student_id')" class="mt-1 text-xs text-danger">
         {{ getFieldError('student_id') }}
       </p>
     </div>
@@ -167,7 +167,7 @@ function getGradeLevelName(candidate) {
       <p
         v-if="getFieldError('discount_type_id')"
         :id="getErrorId('discount_type_id')"
-        class="mt-1 text-xs text-red-700"
+        class="mt-1 text-xs text-danger"
       >
         {{ getFieldError('discount_type_id') }}
       </p>
@@ -189,7 +189,7 @@ function getGradeLevelName(candidate) {
         :aria-describedby="getDescribedBy('reference_no')"
         @input="updateField('reference_no', $event.target.value)"
       />
-      <p v-if="getFieldError('reference_no')" :id="getErrorId('reference_no')" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError('reference_no')" :id="getErrorId('reference_no')" class="mt-1 text-xs text-danger">
         {{ getFieldError('reference_no') }}
       </p>
     </div>
@@ -209,7 +209,7 @@ function getGradeLevelName(candidate) {
         :aria-describedby="getDescribedBy('remarks')"
         @input="updateField('remarks', $event.target.value)"
       ></textarea>
-      <p v-if="getFieldError('remarks')" :id="getErrorId('remarks')" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError('remarks')" :id="getErrorId('remarks')" class="mt-1 text-xs text-danger">
         {{ getFieldError('remarks') }}
       </p>
     </div>

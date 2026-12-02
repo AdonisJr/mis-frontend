@@ -42,9 +42,9 @@ const PLANS_FAILED_MESSAGE = 'Could not load the payment plans.'
 
 const CHIP_CLASS = 'rounded-full px-2.5 py-0.5 text-xs font-bold'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const route = useRoute()
 const router = useRouter()
@@ -177,7 +177,7 @@ watch(assessmentId, loadStatement, { immediate: true })
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>
     <RouterLink
       :to="{ name: ASSESSMENTS_ROUTE_NAME }"
-      class="mt-2 inline-block text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+      class="mt-2 inline-block text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
     >
       {{ BACK_LABEL }}
     </RouterLink>
@@ -187,7 +187,7 @@ watch(assessmentId, loadStatement, { immediate: true })
     <div class="flex flex-wrap items-center justify-between gap-3 print:hidden">
       <RouterLink
         :to="{ name: ASSESSMENTS_ROUTE_NAME }"
-        class="text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+        class="text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
       >
         {{ BACK_LABEL }}
       </RouterLink>
@@ -229,7 +229,7 @@ watch(assessmentId, loadStatement, { immediate: true })
 
     <section class="print-page-statement rounded-lg border border-line bg-surface p-4 print:border-0 print:p-0">
       <header class="mb-4 border-b border-line pb-3">
-        <p class="text-lg font-bold text-ink">{{ schoolName }}</p>
+        <p class="font-display text-lg font-semibold text-ink">{{ schoolName }}</p>
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-sm font-bold text-ink">{{ STATEMENT_TITLE }}</h2>
           <p class="text-sm tabular-nums text-ink-muted">Date: {{ statementDateText }}</p>

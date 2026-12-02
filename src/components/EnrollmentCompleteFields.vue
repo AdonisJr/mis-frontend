@@ -6,7 +6,7 @@ const SECTION_LABEL = 'Section'
 const TERM_LABEL = 'Term'
 const SELECT_PLACEHOLDER = 'Select…'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -60,7 +60,7 @@ function getDescribedBy(fieldKey) {
           {{ sectionOption.label }}
         </option>
       </select>
-      <p v-if="getFieldError(SECTION_FIELD)" :id="getErrorId(SECTION_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(SECTION_FIELD)" :id="getErrorId(SECTION_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(SECTION_FIELD) }}
       </p>
     </div>
@@ -79,7 +79,7 @@ function getDescribedBy(fieldKey) {
         <option value="" disabled>{{ SELECT_PLACEHOLDER }}</option>
         <option v-for="term in terms" :key="term.id" :value="String(term.id)">{{ term.label }}</option>
       </select>
-      <p v-if="getFieldError(TERM_FIELD)" :id="getErrorId(TERM_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(TERM_FIELD)" :id="getErrorId(TERM_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(TERM_FIELD) }}
       </p>
     </div>

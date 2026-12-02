@@ -22,12 +22,12 @@ const emit = defineEmits(['update:modelValue'])
       rows="4"
       :maxlength="REOPEN_REASON_MAX_LENGTH"
       :value="modelValue"
-      class="w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page"
+      class="w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page"
       :disabled="isDisabled"
       :aria-invalid="Boolean(errorText)"
       :aria-describedby="errorText ? ERROR_ID : undefined"
       @input="emit('update:modelValue', $event.target.value)"
     />
-    <p v-if="errorText" :id="ERROR_ID" class="mt-1 text-xs text-red-700">{{ errorText }}</p>
+    <p v-if="errorText" :id="ERROR_ID" class="mt-1 text-xs text-danger">{{ errorText }}</p>
   </div>
 </template>

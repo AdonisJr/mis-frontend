@@ -24,14 +24,14 @@ export const SLIP_INSTRUCTIONS = Object.freeze([
 export const GENERATE_PICK_SECTION_HINT = 'Pick a section in the filters to generate its mobile accounts.'
 export const GENERATE_ACTIVE_YEAR_HINT = 'Mobile accounts can be generated only for sections of the active school year.'
 
-const NEUTRAL_CLASS = 'bg-slate-200 text-slate-700'
+const NEUTRAL_CLASS = 'bg-neutral-soft text-neutral'
 const STATUS_CHIPS = Object.freeze({
   [MOBILE_ACCOUNT_STATUS_NONE]: Object.freeze({ label: 'No account', colorClass: NEUTRAL_CLASS }),
   [MOBILE_ACCOUNT_STATUS_ACTIVE]: ACTIVE_CHIP,
   [MOBILE_ACCOUNT_STATUS_INACTIVE]: INACTIVE_CHIP,
   [MOBILE_ACCOUNT_STATUS_MUST_CHANGE]: Object.freeze({
     label: 'Must change password',
-    colorClass: 'bg-amber-100 text-amber-800',
+    colorClass: 'bg-warning-soft text-warning',
   }),
 })
 const UNKNOWN_CHIP = Object.freeze({ label: 'Unknown', colorClass: NEUTRAL_CLASS })

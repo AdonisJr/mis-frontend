@@ -6,8 +6,8 @@ const KEY_RIGHT = 'ArrowRight'
 const KEY_HOME = 'Home'
 const KEY_END = 'End'
 const TAB_BASE_CLASS =
-  'border-b-2 px-4 py-2 text-sm focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
-const SELECTED_TAB_CLASS = 'border-accent font-semibold text-accent'
+  'border-b-2 px-4 py-2 text-sm focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
+const SELECTED_TAB_CLASS = 'border-accent bg-accent-soft font-semibold text-accent'
 const IDLE_TAB_CLASS = 'border-transparent text-ink-muted hover:text-ink'
 
 const props = defineProps({

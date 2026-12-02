@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ChevronDown, LogOut } from '@lucide/vue'
+import { buildUserInitials } from '@/utils/userDisplay.js'
 
 const props = defineProps({
   userName: { type: String, required: true },
@@ -13,7 +14,7 @@ const emit = defineEmits(['logout'])
 const isMenuOpen = ref(false)
 const menuRoot = ref(null)
 
-const userInitial = computed(() => props.userName.charAt(0).toUpperCase())
+const userInitials = computed(() => buildUserInitials(props.userName))
 const rolesLabel = computed(() => props.userRoles.join(', '))
 
 function toggleMenu() {
@@ -46,14 +47,17 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenuOnOutsideCl
       aria-haspopup="menu"
       :aria-expanded="isMenuOpen"
       :aria-label="`User menu for ${userName}`"
-      class="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+      class="flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
       @click="toggleMenu"
     >
       <span
-        class="flex size-8 items-center justify-center rounded-full bg-accent-soft text-sm font-bold text-accent"
+        class="flex size-8 items-center justify-center rounded-full bg-lagoon-100 text-xs font-bold text-accent"
         aria-hidden="true"
-      >{{ userInitial }}</span>
-      <span class="hidden max-w-40 truncate font-semibold sm:inline">{{ userName }}</span>
+      >{{ userInitials }}</span>
+      <span class="hidden min-w-0 flex-col items-start sm:flex">
+        <span class="max-w-40 truncate font-semibold">{{ userName }}</span>
+        <span class="max-w-40 truncate text-xs text-ink-muted">{{ rolesLabel }}</span>
+      </span>
       <ChevronDown :size="16" aria-hidden="true" />
     </button>
     <div
@@ -70,7 +74,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenuOnOutsideCl
         type="button"
         role="menuitem"
         :disabled="isLoggingOut"
-        class="flex w-full items-center gap-2 rounded-md px-4 py-2 text-left text-sm text-ink hover:bg-page disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+        class="flex w-full items-center gap-2 rounded-md px-4 py-2 text-left text-sm text-ink hover:bg-accent-soft disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
         @click="requestLogout"
       >
         <LogOut :size="16" aria-hidden="true" />

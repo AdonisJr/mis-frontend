@@ -23,7 +23,7 @@ const isBalanced = computed(() => props.lineTotals.differenceCents === 0)
     </div>
     <div class="flex justify-between gap-3 border-t border-line pt-1 font-bold">
       <dt class="text-ink">Difference</dt>
-      <dd :class="isBalanced ? 'text-ink' : 'text-red-700'">{{ differenceText }}</dd>
+      <dd :class="isBalanced ? 'text-ink' : 'text-danger'">{{ differenceText }}</dd>
     </div>
   </dl>
 </template>

@@ -37,7 +37,7 @@ function buildCellClass(column) {
 <template>
   <div class="overflow-x-auto">
     <table class="w-full text-left text-sm" :aria-busy="isLoading">
-      <thead class="bg-page">
+      <thead class="bg-parchment">
         <tr>
           <th v-for="column in columns" :key="column.key" scope="col" :class="HEADER_CELL_CLASS">
             {{ column.label }}

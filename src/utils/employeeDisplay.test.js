@@ -12,11 +12,11 @@ const SAMPLE_EMPLOYEE = { name: 'Juan Dela Cruz', email: 'juan.delacruz@example.
 
 describe('getStatusChip', () => {
   it('returns the green Active chip for an active employee', () => {
-    expect(getStatusChip(true)).toEqual({ label: 'Active', colorClass: 'bg-green-100 text-green-800' })
+    expect(getStatusChip(true)).toEqual({ label: 'Active', colorClass: 'bg-success-soft text-success' })
   })
 
   it('returns the neutral slate Inactive chip for an inactive employee', () => {
-    expect(getStatusChip(false)).toEqual({ label: 'Inactive', colorClass: 'bg-slate-200 text-slate-700' })
+    expect(getStatusChip(false)).toEqual({ label: 'Inactive', colorClass: 'bg-neutral-soft text-neutral' })
   })
 })
 

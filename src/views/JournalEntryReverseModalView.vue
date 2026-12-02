@@ -27,11 +27,11 @@ const HTTP_NOT_FOUND = 404
 const REVERSE_FAILED_MESSAGE = 'Could not reverse the journal entry.'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const DESTRUCTIVE_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-red-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-red-700 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-danger px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-danger/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
@@ -129,7 +129,7 @@ watch(
           :aria-describedby="reasonError !== '' ? REASON_ERROR_ID : undefined"
           @input="updateField('reason', $event.target.value)"
         ></textarea>
-        <p v-if="reasonError !== ''" :id="REASON_ERROR_ID" role="alert" class="mt-1 text-xs text-red-700">{{ reasonError }}</p>
+        <p v-if="reasonError !== ''" :id="REASON_ERROR_ID" role="alert" class="mt-1 text-xs text-danger">{{ reasonError }}</p>
       </div>
       <div>
         <label :for="DATE_ID" :class="LABEL_CLASS">Reversal date</label>
@@ -145,7 +145,7 @@ watch(
           :aria-describedby="dateError !== '' ? DATE_ERROR_ID : undefined"
           @input="updateField('date', $event.target.value)"
         />
-        <p v-if="dateError !== ''" :id="DATE_ERROR_ID" role="alert" class="mt-1 text-xs text-red-700">{{ dateError }}</p>
+        <p v-if="dateError !== ''" :id="DATE_ERROR_ID" role="alert" class="mt-1 text-xs text-danger">{{ dateError }}</p>
       </div>
     </form>
     <template #footer>

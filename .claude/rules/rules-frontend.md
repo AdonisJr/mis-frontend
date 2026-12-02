@@ -1,6 +1,6 @@
 # rules-frontend.md — mis-frontend (Vue 3 + Vite, frontend)
 
-<!-- Refreshed 2026-11-27 from wiki/raw/repo-profiles/fe.rules-draft.md (repo-analyzer, branch mis-29) merged with the onboarding rules: §9 Ledger (decided 2026-11-01) and the RFID realtime checklist are kept verbatim. Every rule cites a file, or says "framework default" or "decided <date>". Edit freely, and keep the citations. -->
+<!-- Refreshed 2026-11-27 from wiki/raw/repo-profiles/fe.rules-draft.md (repo-analyzer, branch mis-29) merged with the onboarding rules: §9 Lagoon & Gold (decided 2026-12-02) and the RFID realtime checklist are kept verbatim. Every rule cites a file, or says "framework default" or "decided <date>". Edit freely, and keep the citations. -->
 
 Binding for every agent and human working in this repo. `rules-common.md` applies too; where they conflict, this file wins for this repo.
 
@@ -9,7 +9,7 @@ Binding for every agent and human working in this repo. `rules-common.md` applie
 ## 1. Stack
 
 - Language / runtime: JavaScript ES modules, no TypeScript (`package.json` `"type": "module"`); Node 20.19+ or 22.12+ for Vite 8 (`README.md`, `AGENTS.md` Work Guidance).
-- Framework: Vue ^3.5.42 `<script setup>` SFCs on Vite ^8.3.0; vue-router ^5.4, Pinia ^4.1, axios ^1.20, Tailwind ^4.3.3 via `@tailwindcss/vite`, vue-toastification 2.0.0-rc.5, `@lucide/vue`, `@fontsource-variable/manrope`; laravel-echo ^2.4 + pusher-js ^8.6 installed for the RFID flow (`package.json`). No Vuetify, no component library (`rules-frontend.md` §1, `README.md`).
+- Framework: Vue ^3.5.42 `<script setup>` SFCs on Vite ^8.3.0; vue-router ^5.4, Pinia ^4.1, axios ^1.20, Tailwind ^4.3.3 via `@tailwindcss/vite`, vue-toastification 2.0.0-rc.5, `@lucide/vue`, `@fontsource-variable/fraunces` + `@fontsource-variable/plus-jakarta-sans`; laravel-echo ^2.4 + pusher-js ^8.6 installed for the RFID flow (`package.json`). No Vuetify, no component library (`rules-frontend.md` §1, `README.md`).
 - Package manager: npm (`package-lock.json`); keep `.npmrc` `legacy-peer-deps=true`.
 - Database: none — all data from mis-backend at `VITE_API_URL` (`.env.example`).
 - Commands: dev `npm run dev` (5173) · test `npm test` (`vitest run`) · lint none · build `npm run build` (`package.json`).
@@ -68,7 +68,7 @@ Side layer, built alongside whichever layer needs it: **util** (`src/utils/`, pu
   - New guarded page: constant in `routeNames.js`, entry in `ROUTE_ROLES` (`routeRoles.js`), child of `MainPanelLayout` with its own `meta.roles` + `meta.title`; never a role list or route-name literal in `router.js` or `navConfig.js` (`AGENTS.md` Work Guidance, `src/router.js`).
   - Printable pages set `meta.isPrintable` (shell hidden on print) and use the `print-page-statement` / `print-page-class-record` utilities (`src/router.js`, `src/style.css` per `AGENTS.md`).
 - **layout** — menu entries only via `NAV_ITEMS` in `src/layout/sidebar/navConfig.js`, filtered by role; group order and item placement as recorded in `AGENTS.md` layout block.
-- **Styling** — Tailwind utilities only; Ledger tokens from `src/style.css` `@theme`; status chips, buttons, inputs, focus ring per `rules-frontend.md` §9; icons `@lucide/vue` only.
+- **Styling** — Tailwind utilities only; Lagoon & Gold tokens from `src/style.css` `@theme`; status chips, buttons, inputs, focus ring per `rules-frontend.md` §9; icons `@lucide/vue` only.
 - **Imports** — `@/` alias for everything under `src/` (`vite.config.js`; grep finds no `./` or `../` imports).
 
 ## 4. Data & Validation
@@ -104,7 +104,7 @@ Side layer, built alongside whichever layer needs it: **util** (`src/utils/`, pu
 - No route-name literals outside `src/routeNames.js` (except `'Login'` in `http.js`) and no role lists outside `src/routeRoles.js` / `src/utils/roleAccess.js` (`AGENTS.md`).
 - No `localStorage` outside `src/stores/authStore.js` (`AGENTS.md` stores block).
 - No Vue/DOM/HTTP imports in `src/utils/` (`AGENTS.md` utils block).
-- No raw hex/rgb, arbitrary values or inline style colors; no second accent, gradients, emoji or card shadows (`rules-frontend.md` §7, §9).
+- No raw hex/rgb, arbitrary values or inline style colors; no second accent, no gradients except the `plaid` utility and the Login hero overlay, no emoji or card shadows (`rules-frontend.md` §7, §9).
 - No reading or committing `.env`; do not copy `enrollment-fe` code blindly (`rules-frontend.md` §7).
 
 ## 8. Self-Audit Checklist
@@ -116,49 +116,44 @@ Side layer, built alongside whichever layer needs it: **util** (`src/utils/`, pu
 - [ ] New page: `routeNames.js` constant + `ROUTE_ROLES` entry + `MainPanelLayout` child with `meta.roles`/`meta.title` (+ `NAV_ITEMS` if in menu)
 - [ ] New pure logic in `src/utils/` with a co-located `.test.js`; service changes covered in the service test
 - [ ] `VITE_*` only for config; new variables in `.env.example`
-- [ ] Ledger tokens only; status chips with words; focus ring; works at 400px
+- [ ] Lagoon & Gold tokens only; status chips with words; focus ring; works at 400px
 - [ ] RFID flow: channel opened before the prompt shows; missing UID refused before the PUT; list refreshed after assignment; `/rfid/close` called on modal close; Echo channel left on unmount
 - [ ] No `console.*`, `debugger`, hardcoded URL or key
 - [ ] Files ≤ 500 lines (hard 550), functions ≤ 40 lines, ≤ 2 args (`rules-common.md` §2, §3, §13)
 - [ ] `npm test` and `npm run build` pass (Node ≥ 20.19)
 - [ ] `AGENTS.md` updated when a route, service, component, util or contract changed (DOX)
 
-## 9. Visual Design — Ledger (decided 2026-11-01)
+## 9. Visual Design — Lagoon & Gold (decided 2026-12-02, MIS-40)
 
-Light, calm office software: white surfaces, a light grey page, one blue accent. The data and the attendance status colors are the only loud things on screen. Reference mockup: https://claude.ai/artifact/6DvLHSjN1wtMZDGJvXLYxa (style "Ledger").
+Light, calm office software with the school's own palette: a cream page, white surfaces, a deep lagoon-green accent and a dark lagoon sidebar. Gold is decoration only (the active nav bar, the emblem, large text on dark). Titles use Fraunces; everything else Plus Jakarta Sans. Source of the palette: `srphs-website/src/app/globals.css`.
 
-**Theme tokens** — define once in `src/style.css` with Tailwind v4 `@theme`, then use them as classes (`bg-surface`, `text-ink-muted`, `bg-accent`…). Components never use hex values.
+**Theme tokens** — defined once in `src/style.css` with Tailwind v4 `@theme`, then used as classes (`bg-surface`, `text-ink-muted`, `bg-accent`…). Components never use hex values.
 
-```css
-@theme {
-  --color-page: #f7f8fa;        /* app background */
-  --color-surface: #ffffff;     /* sidebar, top bar, cards, tables */
-  --color-line: #e3e6eb;        /* every border and table rule */
-  --color-ink: #18202c;         /* body text */
-  --color-ink-muted: #67707f;   /* secondary text, table headers, captions */
-  --color-accent: #1d4fcf;      /* primary buttons, active nav, links, focus ring */
-  --color-accent-soft: #eaf0fd; /* active nav background, selected rows */
-  --font-sans: "Manrope Variable", "Manrope", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, Consolas, monospace;  /* RFID UIDs, codes */
-}
-```
+- Palette (copied as-is from the website): `lagoon-50…950`, `uniform-50/100/500/600/700/800/900`, `cream`, `parchment`, `gold`, `gold-soft`.
+- Semantic, literal hex: `page #fbf8f1` (cream), `surface #ffffff`, `line #e4e0d4`, `ink #102b28`, `ink-muted #5b6b67`, `accent #12514f` (lagoon-800), `accent-soft #effcfb` (lagoon-50), `on-accent #fbf8f1`, `focus #1aa8a3` (lagoon-500), `success #1a6433` / `success-soft #effaf2`, `warning #7a4b00` / `warning-soft #f2dc9b`, `danger #b42318` / `danger-soft #fdecea`, `neutral #475467` / `neutral-soft #f3ecdc`.
+- Fonts: `--font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif`; `--font-display: "Fraunces Variable", ui-serif, Georgia, serif`; `--font-mono` unchanged (RFID UIDs, codes).
+- Utility `plaid` (the green school plaid, drawn in CSS) for ribbons and strips.
 
-**Status chips** (semantic, separate from the accent — same everywhere): Present `bg-green-100 text-green-800`, Late `bg-amber-100 text-amber-800`, Absent `bg-red-100 text-red-800`, Timed out / neutral `bg-slate-200 text-slate-700`. Pill shape `rounded-full px-2.5 py-0.5 text-xs font-bold`. Never color alone — always a word.
+**Status chips** (semantic, separate from the accent — same everywhere): success `bg-success-soft text-success` (Present, Posted, Active), warning `bg-warning-soft text-warning` (Late), danger `bg-danger-soft text-danger` (Absent, Void), neutral `bg-neutral-soft text-neutral` (Timed out, Draft). Pill shape `rounded-full px-2.5 py-0.5 text-xs font-bold`. Never color alone — always a word.
 
 **Shell** (`src/layout/MainPanelLayout.vue`):
-- Sidebar `w-58` (≈232px), `bg-surface border-r border-line`; groups with uppercase `text-xs tracking-wider text-ink-muted` headings; items `rounded-md px-2.5 py-2 text-sm` with an icon; active item `bg-accent-soft text-accent font-semibold` plus a 3px left accent edge. Items come from one nav config filtered by the user's roles.
-- Below `md`, the sidebar collapses to an icon rail / drawer; it never pushes the page sideways.
-- Top bar `bg-surface border-b border-line px-6 py-3.5`: breadcrumb + page title (`text-lg font-bold`) on the left; school-year badge, scanner status and user menu (name, roles, Logout) on the right.
+- Sidebar `w-58` (≈232px), `bg-lagoon-950 border-r border-lagoon-900`; header with the `SchoolEmblem` (`text-gold-soft`), `SRPHS` in Fraunces and a `MIS` caption; group headings uppercase `text-xs tracking-wider text-cream/50`; items `rounded-md px-2.5 py-2 text-sm` with an icon, `text-cream/80 hover:bg-lagoon-900`; active item `border-gold bg-lagoon-800 font-semibold text-cream` with the 3px gold left bar; a `plaid` strip at the bottom. Items come from one nav config filtered by the user's roles.
+- Below `md`, the sidebar collapses to an icon rail / drawer (same look); it never pushes the page sideways.
+- Top bar `bg-surface border-b border-line px-6 py-3.5`: breadcrumb + page title (`font-display text-lg font-semibold`) on the left; school-year badge, scanner status and user menu (initials avatar, name, roles, Logout) on the right.
 - Content `p-6 gap-4` (`p-3.5` on phones), on `bg-page`.
+- Login is a split screen: campus photo panel with the emblem, school name and vision, and a cream form side; the Dashboard opens with a welcome banner (`bg-lagoon-900`, campus photo at 20 % opacity, plaid edge).
 
 **Components**:
 - Cards and panels: `bg-surface border border-line rounded-lg` — no shadow. Panel header row `px-4 py-3 border-b border-line` with title left, actions right.
-- Tables: header `text-xs uppercase tracking-wider text-ink-muted bg-page`, rows `border-t border-line`, `tabular-nums` for times and counts, UIDs in `font-mono text-xs`; wrap wide tables in `overflow-x-auto`.
-- Buttons: primary `bg-accent text-white rounded-md px-3 py-1.5 text-sm font-semibold`; secondary `border border-line bg-surface`; destructive `bg-red-600 text-white`. One primary button per view area.
-- Inputs: `border border-line rounded-md bg-surface px-3 py-2`, label above, error text `text-red-700 text-xs` below.
-- Focus: every interactive element shows `focus-visible:ring-2 ring-accent ring-offset-1`.
+- Tables: header `text-xs uppercase tracking-wider text-ink-muted bg-parchment`, rows `border-t border-line hover:bg-accent-soft`, `tabular-nums` for times and counts, UIDs in `font-mono text-xs`; wrap wide tables in `overflow-x-auto`. Selected tab / row: `bg-accent-soft`.
+- Buttons: primary `bg-accent text-on-accent rounded-md px-3 py-1.5 text-sm font-semibold hover:bg-accent/90`; secondary `border border-line bg-surface`; destructive `bg-danger text-on-accent hover:bg-danger/90`. One primary button per view area.
+- Inputs: `border border-line rounded-md bg-surface px-3 py-2`, label above, error text `text-danger text-xs` below.
+- Focus: every interactive element shows `focus-visible:ring-2 ring-focus ring-offset-1`.
 - Radius scale: `rounded-md` (controls), `rounded-lg` (cards), `rounded-full` (chips, avatars). Nothing larger.
+- Print: a global `@media print` rule forces black on white (no background, black text, no shadow) so the cream page, lagoon panels, plaid and tinted headers never reach paper; campus photos carry `print:hidden`.
 
-**Typography**: Manrope (self-hosted via `@fontsource-variable/manrope`, imported once in `src/main.js` (MIS-2); system font fallback). Sizes: page title `text-lg`/`font-bold`, panel title `text-sm font-bold`, body `text-sm`, captions `text-xs`. Numbers in tables and stat tiles use `tabular-nums`.
+**Typography**: Fraunces (`@fontsource-variable/fraunces/opsz.css`) for page and document titles, Plus Jakarta Sans (`@fontsource-variable/plus-jakarta-sans`) for the rest, both self-hosted and imported once in `src/main.js`; system font fallback. Sizes: page title `font-display text-lg font-semibold`, modal title `font-display text-base font-semibold`, panel title `text-sm font-bold`, body `text-sm`, captions `text-xs`. Numbers in tables and stat tiles use `tabular-nums`.
 
 **Icons**: `@lucide/vue` only (replaces the deprecated `lucide-vue-next`, decided 2026-11-01), 16–18px, `stroke-width` default; no emoji.
+
+**Contrast (WCAG 2.x, text needs ≥ 4.5:1)**: ink on cream 14.16 · ink on white 15.02 · ink on parchment 12.76 · ink on accent-soft 14.29 · ink-muted on cream 5.29 / white 5.61 / parchment 4.77 / accent-soft 5.34 · accent on white 9.07 / cream 8.55 / accent-soft 8.63 · on-accent on accent 8.55 · on-accent on accent/90 (over white) 6.56 · success on success-soft 6.73 · warning on warning-soft 5.46 · danger on danger-soft 5.75 / white 6.57 / cream 6.20 · neutral on neutral-soft 6.53 · on-accent on danger 6.20 / danger/90 5.26 · cream on lagoon-950 15.09 / lagoon-900 12.28 / lagoon-800 8.55 · cream/80 on lagoon-950 10.04 / lagoon-900 8.39 · cream/50 on lagoon-950 4.75 · gold-soft on lagoon-950 11.81 / lagoon-900 9.61 · lagoon-800 on lagoon-100 7.88. Non-text: focus (lagoon-500) on white 2.93 / cream 2.76 (accepted gap, MIS-40) / lagoon-950 5.47. Gold on cream is 2.50, so gold is never used for text on light backgrounds. The `line` token is a divider colour; input borders keep the Ledger-era low contrast.

@@ -19,9 +19,9 @@ const NO_CLASSES_TEXT = 'No classes scheduled yet.'
 const EMPTY_ROSTER_TEXT = 'No students in this section yet.'
 const NO_MEETINGS_TEXT = 'No meetings this week.'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 const LINK_CLASS =
-  'rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-accent hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-accent hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 
 defineProps({
   advisoryBlock: { type: Object, required: true },

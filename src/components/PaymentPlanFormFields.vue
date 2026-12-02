@@ -13,7 +13,7 @@ const NONE_LABEL = 'None'
 const VALUE_MAX_LENGTH = 16
 const ADJUSTMENT_NOTE = 'Applies to the tuition fees of the schedule only.'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -68,7 +68,7 @@ function getValuePlaceholder(valueType) {
         :aria-describedby="getDescribedBy('name', 'name')"
         @input="updateField('name', $event.target.value)"
       />
-      <p v-if="getFieldError('name')" :id="getErrorId('name')" class="mt-1 text-xs text-red-700">{{ getFieldError('name') }}</p>
+      <p v-if="getFieldError('name')" :id="getErrorId('name')" class="mt-1 text-xs text-danger">{{ getFieldError('name') }}</p>
     </div>
 
     <div>
@@ -86,7 +86,7 @@ function getValuePlaceholder(valueType) {
         :aria-describedby="getDescribedBy('description', 'description')"
         @input="updateField('description', $event.target.value)"
       ></textarea>
-      <p v-if="getFieldError('description')" :id="getErrorId('description')" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError('description')" :id="getErrorId('description')" class="mt-1 text-xs text-danger">
         {{ getFieldError('description') }}
       </p>
     </div>
@@ -113,7 +113,7 @@ function getValuePlaceholder(valueType) {
           <p
             v-if="getFieldError('down_payment.type', 'down_payment')"
             :id="getErrorId('down_payment_type')"
-            class="mt-1 text-xs text-red-700"
+            class="mt-1 text-xs text-danger"
           >
             {{ getFieldError('down_payment.type', 'down_payment') }}
           </p>
@@ -138,7 +138,7 @@ function getValuePlaceholder(valueType) {
             />
             <span v-if="modelValue.down_payment_type === VALUE_TYPE_PERCENT" class="text-sm text-ink-muted">%</span>
           </div>
-          <p v-if="getFieldError('down_payment.value')" :id="getErrorId('down_payment_value')" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError('down_payment.value')" :id="getErrorId('down_payment_value')" class="mt-1 text-xs text-danger">
             {{ getFieldError('down_payment.value') }}
           </p>
         </div>
@@ -163,7 +163,7 @@ function getValuePlaceholder(valueType) {
             {{ option.label }}
           </option>
         </select>
-        <p v-if="getFieldError('adjustment.kind', 'adjustment')" :id="getErrorId('adjustment_kind')" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError('adjustment.kind', 'adjustment')" :id="getErrorId('adjustment_kind')" class="mt-1 text-xs text-danger">
           {{ getFieldError('adjustment.kind', 'adjustment') }}
         </p>
       </div>
@@ -182,7 +182,7 @@ function getValuePlaceholder(valueType) {
             <option value="" disabled>{{ SELECT_PLACEHOLDER }}</option>
             <option v-for="option in VALUE_TYPE_OPTIONS" :key="option.value" :value="option.value">{{ option.label }}</option>
           </select>
-          <p v-if="getFieldError('adjustment.type')" :id="getErrorId('adjustment_type')" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError('adjustment.type')" :id="getErrorId('adjustment_type')" class="mt-1 text-xs text-danger">
             {{ getFieldError('adjustment.type') }}
           </p>
         </div>
@@ -206,7 +206,7 @@ function getValuePlaceholder(valueType) {
             />
             <span v-if="modelValue.adjustment_type === VALUE_TYPE_PERCENT" class="text-sm text-ink-muted">%</span>
           </div>
-          <p v-if="getFieldError('adjustment.value')" :id="getErrorId('adjustment_value')" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError('adjustment.value')" :id="getErrorId('adjustment_value')" class="mt-1 text-xs text-danger">
             {{ getFieldError('adjustment.value') }}
           </p>
         </div>

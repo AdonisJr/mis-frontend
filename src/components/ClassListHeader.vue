@@ -11,7 +11,7 @@ defineProps({
 
 <template>
   <header class="mb-4 border-b border-line pb-3">
-    <h2 class="mb-3 text-lg font-bold text-ink">{{ title }}</h2>
+    <h2 class="mb-3 font-display text-lg font-semibold text-ink">{{ title }}</h2>
     <dl class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2 print:hidden">
       <div v-for="item in items" :key="item.key" class="flex gap-2">
         <dt class="w-28 shrink-0 text-ink-muted">{{ item.label }}</dt>

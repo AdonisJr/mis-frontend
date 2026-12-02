@@ -9,7 +9,7 @@ const TO_ID = 'ledger-to'
 const RANGE_ERROR_ID = 'ledger-range-error'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 defineProps({
   accountId: { type: String, required: true },
@@ -68,6 +68,6 @@ const emit = defineEmits(['update:accountId', 'update:from', 'update:to'])
         />
       </div>
     </div>
-    <p v-if="rangeError" :id="RANGE_ERROR_ID" role="alert" class="mt-2 text-xs text-red-700">{{ rangeError }}</p>
+    <p v-if="rangeError" :id="RANGE_ERROR_ID" role="alert" class="mt-2 text-xs text-danger">{{ rangeError }}</p>
   </div>
 </template>

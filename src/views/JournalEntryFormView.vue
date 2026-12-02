@@ -46,11 +46,11 @@ const DRAFT_SAVED_MESSAGE = 'Draft saved.'
 const NOT_DRAFT_MESSAGE = 'Posted entries cannot be changed. Reverse it instead.'
 
 const SECONDARY_LINK_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const route = useRoute()
 const router = useRouter()
@@ -241,7 +241,7 @@ watch(entryId, loadForm, { immediate: true })
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>
     <RouterLink
       :to="{ name: JOURNAL_ENTRIES_ROUTE_NAME }"
-      class="mt-2 inline-block text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+      class="mt-2 inline-block text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
     >
       {{ BACK_LABEL }}
     </RouterLink>
@@ -250,7 +250,7 @@ watch(entryId, loadForm, { immediate: true })
   <div v-if="!isLoading && !isNotFound" class="space-y-4">
     <RouterLink
       :to="{ name: JOURNAL_ENTRIES_ROUTE_NAME }"
-      class="inline-block text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+      class="inline-block text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
     >
       {{ BACK_LABEL }}
     </RouterLink>

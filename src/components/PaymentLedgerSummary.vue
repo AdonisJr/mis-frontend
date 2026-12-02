@@ -32,7 +32,7 @@ const scheduleRows = computed(() => buildLedgerScheduleRows(props.ledger.schedul
       <p v-if="scheduleRows.length === 0" class="text-sm text-ink-muted">{{ EMPTY_SCHEDULE_TEXT }}</p>
       <div v-else class="overflow-x-auto rounded-md border border-line">
         <table class="w-full text-left text-sm">
-          <thead class="bg-page">
+          <thead class="bg-parchment">
             <tr>
               <th scope="col" :class="HEAD_CELL_CLASS">Installment</th>
               <th scope="col" :class="HEAD_CELL_CLASS">Due</th>

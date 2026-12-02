@@ -29,11 +29,11 @@ export const ENROLLMENT_ACTION_DROP = 'drop'
 export const ENROLLMENT_ACTION_TRANSFER = 'transfer'
 export const ENROLLMENT_ACTION_COMPLETE = 'complete'
 
-const NEUTRAL_CHIP_CLASS = 'bg-slate-200 text-slate-700'
+const NEUTRAL_CHIP_CLASS = 'bg-neutral-soft text-neutral'
 const STATUS_CHIP_CLASSES = Object.freeze({
-  [ENROLLMENT_STATUS_ENROLLED]: 'bg-green-100 text-green-800',
-  [ENROLLMENT_STATUS_DROPPED]: 'bg-red-100 text-red-800',
-  [ENROLLMENT_STATUS_TRANSFERRED]: 'bg-amber-100 text-amber-800',
+  [ENROLLMENT_STATUS_ENROLLED]: 'bg-success-soft text-success',
+  [ENROLLMENT_STATUS_DROPPED]: 'bg-danger-soft text-danger',
+  [ENROLLMENT_STATUS_TRANSFERRED]: 'bg-warning-soft text-warning',
   [ENROLLMENT_STATUS_MOVED]: NEUTRAL_CHIP_CLASS,
   [ENROLLMENT_STATUS_COMPLETED]: NEUTRAL_CHIP_CLASS,
 })

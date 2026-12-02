@@ -45,13 +45,13 @@ const ACTIVE_NOTE_TEXT = 'An active note already covers this balance.'
 const LOAD_FAILED_MESSAGE = 'Could not load the ledger.'
 
 const LINK_CLASS =
-  'text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 const SECONDARY_LINK_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const route = useRoute()
 const router = useRouter()
@@ -238,8 +238,8 @@ watch([studentId, schoolYearId], loadLedger, { immediate: true })
 
     <section v-if="bannerText !== ''" class="rounded-lg border border-line bg-surface px-4 py-3">
       <div class="flex flex-wrap items-center gap-2">
-        <TriangleAlert :size="16" class="text-amber-800" aria-hidden="true" />
-        <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-800">{{ HOLD_CHIP_LABEL }}</span>
+        <TriangleAlert :size="16" class="text-warning" aria-hidden="true" />
+        <span class="rounded-full bg-warning-soft px-2.5 py-0.5 text-xs font-bold text-warning">{{ HOLD_CHIP_LABEL }}</span>
         <p class="text-sm text-ink">{{ bannerText }}</p>
       </div>
     </section>

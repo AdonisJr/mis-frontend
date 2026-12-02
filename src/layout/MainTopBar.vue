@@ -97,7 +97,7 @@ defineExpose({ focusMenuButton })
       ref="menuButton"
       type="button"
       aria-label="Open menu"
-      class="rounded-md p-1.5 text-ink-muted hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 md:hidden"
+      class="rounded-md p-1.5 text-ink-muted hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 md:hidden"
       @click="emit('open-drawer')"
     >
       <Menu :size="18" aria-hidden="true" />
@@ -106,7 +106,7 @@ defineExpose({ focusMenuButton })
       <nav v-if="navGroupLabel" aria-label="Breadcrumb" class="text-xs text-ink-muted">
         {{ navGroupLabel }} <span aria-hidden="true">›</span> {{ pageTitle }}
       </nav>
-      <h1 class="truncate text-lg font-bold text-ink">{{ pageTitle }}</h1>
+      <h1 class="truncate font-display text-lg font-semibold text-ink">{{ pageTitle }}</h1>
     </div>
     <SchoolYearBadge
       v-if="hasBadgeRole"

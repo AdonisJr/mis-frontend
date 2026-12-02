@@ -12,7 +12,7 @@ const TERM_TYPE_LOCKED_HINT = 'Locked: this school year already has terms.'
 const TERM_TYPE_HINT_ID = 'school-year-term_type-hint'
 const FIELD_ID_PREFIX = 'school-year-'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -65,7 +65,7 @@ const termTypeDescribedBy = computed(() => {
         :aria-describedby="getDescribedBy(NAME_FIELD)"
         @input="updateField(NAME_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(NAME_FIELD) }}
       </p>
     </div>
@@ -82,7 +82,7 @@ const termTypeDescribedBy = computed(() => {
           :aria-describedby="getDescribedBy(START_DATE_FIELD)"
           @input="updateField(START_DATE_FIELD, $event.target.value)"
         />
-        <p v-if="getFieldError(START_DATE_FIELD)" :id="getErrorId(START_DATE_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(START_DATE_FIELD)" :id="getErrorId(START_DATE_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(START_DATE_FIELD) }}
         </p>
       </div>
@@ -98,7 +98,7 @@ const termTypeDescribedBy = computed(() => {
           :aria-describedby="getDescribedBy(END_DATE_FIELD)"
           @input="updateField(END_DATE_FIELD, $event.target.value)"
         />
-        <p v-if="getFieldError(END_DATE_FIELD)" :id="getErrorId(END_DATE_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(END_DATE_FIELD)" :id="getErrorId(END_DATE_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(END_DATE_FIELD) }}
         </p>
       </div>
@@ -123,7 +123,7 @@ const termTypeDescribedBy = computed(() => {
       <p v-if="isTermTypeLocked" :id="TERM_TYPE_HINT_ID" class="mt-1 text-xs text-ink-muted">
         {{ TERM_TYPE_LOCKED_HINT }}
       </p>
-      <p v-if="getFieldError(TERM_TYPE_FIELD)" :id="getErrorId(TERM_TYPE_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(TERM_TYPE_FIELD)" :id="getErrorId(TERM_TYPE_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(TERM_TYPE_FIELD) }}
       </p>
     </div>
@@ -141,7 +141,7 @@ const termTypeDescribedBy = computed(() => {
         :aria-describedby="getDescribedBy(DESCRIPTION_FIELD)"
         @input="updateField(DESCRIPTION_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(DESCRIPTION_FIELD)" :id="getErrorId(DESCRIPTION_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(DESCRIPTION_FIELD)" :id="getErrorId(DESCRIPTION_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(DESCRIPTION_FIELD) }}
       </p>
     </div>

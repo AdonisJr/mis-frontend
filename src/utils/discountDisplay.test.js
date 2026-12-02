@@ -67,8 +67,8 @@ describe('discountDisplay', () => {
 
   it('builds source chips', () => {
     expect(getSourceChip('government')).toEqual({ label: 'Government', colorClass: 'bg-accent-soft text-accent' })
-    expect(getSourceChip('school')).toEqual({ label: 'School', colorClass: 'bg-slate-200 text-slate-700' })
-    expect(getSourceChip('other')).toEqual({ label: 'other', colorClass: 'bg-slate-200 text-slate-700' })
+    expect(getSourceChip('school')).toEqual({ label: 'School', colorClass: 'bg-neutral-soft text-neutral' })
+    expect(getSourceChip('other')).toEqual({ label: 'other', colorClass: 'bg-neutral-soft text-neutral' })
     expect(getSourceChip(null).label).toBe('—')
   })
 

@@ -23,13 +23,13 @@ export const PAYMENT_HISTORY_COLUMNS = Object.freeze(
   PAYMENT_COLUMNS.filter((column) => column.key !== HISTORY_EXCLUDED_KEY),
 )
 
-export const VALID_CHIP = Object.freeze({ label: 'Valid', colorClass: 'bg-green-100 text-green-800' })
-export const VOIDED_CHIP = Object.freeze({ label: 'Voided', colorClass: 'bg-red-100 text-red-800' })
-export const OVERDUE_CHIP = Object.freeze({ label: 'Overdue', colorClass: 'bg-red-100 text-red-800' })
+export const VALID_CHIP = Object.freeze({ label: 'Valid', colorClass: 'bg-success-soft text-success' })
+export const VOIDED_CHIP = Object.freeze({ label: 'Voided', colorClass: 'bg-danger-soft text-danger' })
+export const OVERDUE_CHIP = Object.freeze({ label: 'Overdue', colorClass: 'bg-danger-soft text-danger' })
 export const SCHEDULE_STATUS_CHIPS = Object.freeze({
-  paid: Object.freeze({ label: 'Paid', colorClass: 'bg-green-100 text-green-800' }),
-  partial: Object.freeze({ label: 'Partial', colorClass: 'bg-amber-100 text-amber-800' }),
-  unpaid: Object.freeze({ label: 'Unpaid', colorClass: 'bg-slate-200 text-slate-700' }),
+  paid: Object.freeze({ label: 'Paid', colorClass: 'bg-success-soft text-success' }),
+  partial: Object.freeze({ label: 'Partial', colorClass: 'bg-warning-soft text-warning' }),
+  unpaid: Object.freeze({ label: 'Unpaid', colorClass: 'bg-neutral-soft text-neutral' }),
 })
 export const RECEIPT_DISCLAIMER = 'This is an acknowledgment receipt, not an official receipt.'
 

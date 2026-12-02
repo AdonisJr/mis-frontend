@@ -28,18 +28,18 @@ describe('ENROLLMENT_STATUS_OPTIONS', () => {
 
 describe('getEnrollmentStatusChip', () => {
   it('shows enrolled in green', () => {
-    expect(getEnrollmentStatusChip('enrolled')).toEqual({ label: 'Enrolled', colorClass: 'bg-green-100 text-green-800' })
+    expect(getEnrollmentStatusChip('enrolled')).toEqual({ label: 'Enrolled', colorClass: 'bg-success-soft text-success' })
   })
 
   it('colors the four closed statuses', () => {
-    expect(getEnrollmentStatusChip('dropped').colorClass).toBe('bg-red-100 text-red-800')
-    expect(getEnrollmentStatusChip('transferred').colorClass).toBe('bg-amber-100 text-amber-800')
-    expect(getEnrollmentStatusChip('moved').colorClass).toBe('bg-slate-200 text-slate-700')
-    expect(getEnrollmentStatusChip('completed')).toEqual({ label: 'Completed', colorClass: 'bg-slate-200 text-slate-700' })
+    expect(getEnrollmentStatusChip('dropped').colorClass).toBe('bg-danger-soft text-danger')
+    expect(getEnrollmentStatusChip('transferred').colorClass).toBe('bg-warning-soft text-warning')
+    expect(getEnrollmentStatusChip('moved').colorClass).toBe('bg-neutral-soft text-neutral')
+    expect(getEnrollmentStatusChip('completed')).toEqual({ label: 'Completed', colorClass: 'bg-neutral-soft text-neutral' })
   })
 
   it('keeps an unknown status visible as its raw text on the neutral chip', () => {
-    expect(getEnrollmentStatusChip('archived')).toEqual({ label: 'archived', colorClass: 'bg-slate-200 text-slate-700' })
+    expect(getEnrollmentStatusChip('archived')).toEqual({ label: 'archived', colorClass: 'bg-neutral-soft text-neutral' })
     expect(getEnrollmentStatusChip(undefined).label).toBe('')
   })
 })

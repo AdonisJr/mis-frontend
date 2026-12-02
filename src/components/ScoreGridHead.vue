@@ -5,7 +5,7 @@ import { formatDisplayDate } from '@/utils/dateDisplay.js'
 const NAME_LABEL = 'Name'
 const HEADER_CELL_CLASS = 'px-3 py-2 text-xs font-semibold uppercase tracking-wider text-ink-muted'
 const ICON_BUTTON_CLASS =
-  'rounded-md border border-line bg-surface p-1 text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'rounded-md border border-line bg-surface p-1 text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 
 defineProps({
   columnGroups: { type: Array, required: true },
@@ -25,9 +25,9 @@ function buildEmptyGroupLabel(columnGroup) {
 </script>
 
 <template>
-  <thead class="bg-page">
+  <thead class="bg-parchment">
     <tr>
-      <th scope="col" rowspan="2" :class="[HEADER_CELL_CLASS, 'sticky left-0 bg-page text-left']">{{ NAME_LABEL }}</th>
+      <th scope="col" rowspan="2" :class="[HEADER_CELL_CLASS, 'sticky left-0 bg-parchment text-left']">{{ NAME_LABEL }}</th>
       <template v-for="columnGroup in columnGroups" :key="columnGroup.component">
         <th
           v-if="columnGroup.activities.length > 0"

@@ -26,7 +26,7 @@ const NO_ADVISER_PLACEHOLDER = 'No adviser'
 const PROGRAM_JHS_HINT = 'JHS sections have no program.'
 const PROGRAM_HINT_ID = 'section-program_id-hint'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -91,7 +91,7 @@ const programDescribedBy = computed(() => {
             {{ schoolYear.name }}
           </option>
         </select>
-        <p v-if="getFieldError(SCHOOL_YEAR_FIELD)" :id="getErrorId(SCHOOL_YEAR_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(SCHOOL_YEAR_FIELD)" :id="getErrorId(SCHOOL_YEAR_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(SCHOOL_YEAR_FIELD) }}
         </p>
       </div>
@@ -113,7 +113,7 @@ const programDescribedBy = computed(() => {
             {{ gradeLevel.name }}
           </option>
         </select>
-        <p v-if="getFieldError(GRADE_LEVEL_FIELD)" :id="getErrorId(GRADE_LEVEL_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(GRADE_LEVEL_FIELD)" :id="getErrorId(GRADE_LEVEL_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(GRADE_LEVEL_FIELD) }}
         </p>
       </div>
@@ -140,7 +140,7 @@ const programDescribedBy = computed(() => {
         </option>
       </select>
       <p v-if="isProgramForbidden" :id="PROGRAM_HINT_ID" class="mt-1 text-xs text-ink-muted">{{ PROGRAM_JHS_HINT }}</p>
-      <p v-if="getFieldError(PROGRAM_FIELD)" :id="getErrorId(PROGRAM_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(PROGRAM_FIELD)" :id="getErrorId(PROGRAM_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(PROGRAM_FIELD) }}
       </p>
     </div>
@@ -161,7 +161,7 @@ const programDescribedBy = computed(() => {
         :aria-describedby="getDescribedBy(NAME_FIELD)"
         @input="updateField(NAME_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(NAME_FIELD) }}
       </p>
     </div>
@@ -185,7 +185,7 @@ const programDescribedBy = computed(() => {
           :aria-describedby="getDescribedBy(CAPACITY_FIELD)"
           @input="updateField(CAPACITY_FIELD, $event.target.value)"
         />
-        <p v-if="getFieldError(CAPACITY_FIELD)" :id="getErrorId(CAPACITY_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(CAPACITY_FIELD)" :id="getErrorId(CAPACITY_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(CAPACITY_FIELD) }}
         </p>
       </div>
@@ -207,7 +207,7 @@ const programDescribedBy = computed(() => {
             {{ buildRoomOptionLabel(roomOption) }}
           </option>
         </select>
-        <p v-if="getFieldError(ROOM_FIELD)" :id="getErrorId(ROOM_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(ROOM_FIELD)" :id="getErrorId(ROOM_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(ROOM_FIELD) }}
         </p>
       </div>
@@ -231,7 +231,7 @@ const programDescribedBy = computed(() => {
           {{ buildAdviserOptionLabel(adviserOption) }}
         </option>
       </select>
-      <p v-if="getFieldError(ADVISER_FIELD)" :id="getErrorId(ADVISER_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(ADVISER_FIELD)" :id="getErrorId(ADVISER_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(ADVISER_FIELD) }}
       </p>
     </div>

@@ -7,9 +7,9 @@ const EMPTY_TEXT = 'No fee lines yet.'
 const AMOUNT_MAX_LENGTH = 16
 const LINES_ERROR_ID = 'fee-schedule-lines-error'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   modelValue: { type: Array, required: true },
@@ -60,7 +60,7 @@ function getLineDescribedBy(lineIndex, fieldKey) {
 <template>
   <fieldset class="space-y-3">
     <legend class="mb-1 text-sm font-semibold text-ink">Fee lines</legend>
-    <p v-if="fieldErrors.lines" :id="LINES_ERROR_ID" class="text-xs text-red-700">{{ fieldErrors.lines[0] }}</p>
+    <p v-if="fieldErrors.lines" :id="LINES_ERROR_ID" class="text-xs text-danger">{{ fieldErrors.lines[0] }}</p>
     <p v-if="modelValue.length === 0" class="text-sm text-ink-muted">{{ EMPTY_TEXT }}</p>
     <div v-for="(line, lineIndex) in modelValue" :key="lineIndex" class="flex items-start gap-2">
       <div class="min-w-0 flex-1">
@@ -81,7 +81,7 @@ function getLineDescribedBy(lineIndex, fieldKey) {
         <p
           v-if="getLineError(lineIndex, 'fee_item_id')"
           :id="getLineErrorId(lineIndex, 'fee_item_id')"
-          class="mt-1 text-xs text-red-700"
+          class="mt-1 text-xs text-danger"
         >
           {{ getLineError(lineIndex, 'fee_item_id') }}
         </p>
@@ -102,14 +102,14 @@ function getLineDescribedBy(lineIndex, fieldKey) {
           :aria-describedby="getLineDescribedBy(lineIndex, 'amount')"
           @input="changeLineAmount(lineIndex, $event.target.value)"
         />
-        <p v-if="getLineError(lineIndex, 'amount')" :id="getLineErrorId(lineIndex, 'amount')" class="mt-1 text-xs text-red-700">
+        <p v-if="getLineError(lineIndex, 'amount')" :id="getLineErrorId(lineIndex, 'amount')" class="mt-1 text-xs text-danger">
           {{ getLineError(lineIndex, 'amount') }}
         </p>
       </div>
       <button
         type="button"
         :class="SECONDARY_BUTTON_CLASS"
-        class="text-red-700"
+        class="text-danger"
         :disabled="isDisabled"
         :aria-label="`Remove line ${lineIndex + 1}`"
         @click="removeLine(lineIndex)"
