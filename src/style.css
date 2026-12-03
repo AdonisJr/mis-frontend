@@ -51,6 +51,19 @@
   --font-mono: ui-monospace, Consolas, monospace;  /* RFID UIDs, codes */
 }
 
+/* The admin UI is dense: render text and rem-based spacing at 90%, matching a 90% browser zoom by default */
+@layer base {
+  html {
+    font-size: 90%;
+  }
+}
+
+/* Windows draws a light track with arrow buttons by default, which breaks the dark sidebar */
+@utility scrollbar-on-dark {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-white) transparent;
+}
+
 /* Green school plaid, drawn in CSS (ported from srphs-website globals.css) */
 @utility plaid {
   background-color: var(--color-uniform-700);
@@ -90,5 +103,10 @@
 
   html, body {
     background: white !important;
+  }
+
+  /* printed sheets were laid out at full scale; the 90% screen density must not shrink them */
+  html {
+    font-size: 100%;
   }
 }
