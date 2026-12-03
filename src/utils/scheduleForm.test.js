@@ -5,15 +5,20 @@ import {
   SCHOOL_DAY_END,
   SCHOOL_DAY_START,
   appendMeeting,
+  applyMainTeacher,
   buildCreateClassPayload,
+  buildTeacherOverrideChanges,
   buildUpdateClassPayload,
   createClassForm,
   createEmptyMeeting,
   findClassFormErrors,
+  findTeacherOption,
   getDefaultMeetingRoomId,
   getMeetingErrors,
   listClassRoomOptions,
   listClassRoomsInUse,
+  listMeetingTeacherOptions,
+  listOverrideTeacherOptions,
   removeMeetingAt,
   toMinutesOfDay,
 } from '@/utils/scheduleForm.js'
@@ -67,7 +72,15 @@ describe('meeting defaults', () => {
     expect(getDefaultMeetingRoomId({ room: { id: 3 } })).toBe('3')
     expect(getDefaultMeetingRoomId({ room: null })).toBe('')
     expect(getDefaultMeetingRoomId('x')).toBe('')
-    expect(createEmptyMeeting('3')).toEqual({ id: null, day: '', start_time: '', end_time: '', room_id: '3' })
+    expect(createEmptyMeeting('3')).toEqual({
+      id: null,
+      day: '',
+      start_time: '',
+      end_time: '',
+      room_id: '3',
+      teacher_id: '',
+      has_teacher_override: false,
+    })
   })
 })
 
@@ -84,7 +97,15 @@ describe('createClassForm', () => {
   it('(5) builds the form of a scheduled row with string values', () => {
     const classForm = createClassForm(SECTION, SCHEDULED_ROW)
     expect(classForm.teacher_id).toBe('12')
-    expect(classForm.meetings[0]).toEqual({ id: 40, day: '1', start_time: '07:30', end_time: '08:30', room_id: '3' })
+    expect(classForm.meetings[0]).toEqual({
+      id: 40,
+      day: '1',
+      start_time: '07:30',
+      end_time: '08:30',
+      room_id: '3',
+      teacher_id: '',
+      has_teacher_override: false,
+    })
     expect(classForm.meetings[1].room_id).toBe('')
   })
 
@@ -210,15 +231,20 @@ describe('class room options', () => {
 describe('getMeetingErrors', () => {
   it('(18) maps the conflict and the field errors of one meeting', () => {
     const conflictText = 'Conflicts with Grade 7 · Rizal MATH7 on Monday 07:30–08:30.'
-    const fieldErrors = { 'meetings.1': [conflictText], 'meetings.1.room_id': ['Room is not active.'] }
+    const fieldErrors = {
+      'meetings.1': [conflictText],
+      'meetings.1.room_id': ['Room is not active.'],
+      'meetings.1.teacher_id': ['The selected teacher is not active.'],
+    }
     expect(getMeetingErrors(fieldErrors, 1)).toEqual({
       meeting: conflictText,
       day: '',
       start_time: '',
       end_time: '',
       room_id: 'Room is not active.',
+      teacher_id: 'The selected teacher is not active.',
     })
-    const emptyErrors = { meeting: '', day: '', start_time: '', end_time: '', room_id: '' }
+    const emptyErrors = { meeting: '', day: '', start_time: '', end_time: '', room_id: '', teacher_id: '' }
     expect(getMeetingErrors(fieldErrors, 0)).toEqual(emptyErrors)
     expect(getMeetingErrors(null, 0)).toEqual(emptyErrors)
   })
@@ -229,5 +255,97 @@ describe('teacher options', () => {
     const teacherOptions = listSelectableAdvisers([{ id: 1, name: 'Ana' }], { id: 9, name: 'Ben' })
     expect(teacherOptions[1].isUnavailable).toBe(true)
     expect(buildAdviserOptionLabel(teacherOptions[1])).toBe('Ben (not an active teacher)')
+  })
+})
+
+const OVERRIDE_ROW = {
+  class: {
+    teacher: { id: 12, name: 'Ana Cruz' },
+    meetings: [{ teacher: { id: 16, name: 'Ben Reyes' } }, { teacher: { id: 16, name: 'Ben Reyes' } }, { teacher: null }],
+  },
+}
+
+describe('meeting teacher override', () => {
+  it('(20) gives an appended meeting no override', () => {
+    const [appendedMeeting] = appendMeeting([], '3')
+    expect(appendedMeeting.teacher_id).toBe('')
+    expect(appendedMeeting.has_teacher_override).toBe(false)
+  })
+
+  it('(21) loads a saved override and treats a missing one as inherit', () => {
+    const classForm = createClassForm(SECTION, {
+      ...SCHEDULED_ROW,
+      class: {
+        ...SCHEDULED_ROW.class,
+        meetings: [
+          { id: 40, day: 1, teacher_id: 15, teacher: { id: 15, name: 'Ben Reyes' } },
+          { id: 41, day: 3, teacher_id: null, teacher: null },
+        ],
+      },
+    })
+    expect(classForm.meetings[0].teacher_id).toBe('15')
+    expect(classForm.meetings[0].has_teacher_override).toBe(true)
+    expect(classForm.meetings[1].teacher_id).toBe('')
+    expect(classForm.meetings[1].has_teacher_override).toBe(false)
+  })
+
+  it('(22) builds the checkbox changes and always clears the teacher', () => {
+    expect(buildTeacherOverrideChanges(true)).toEqual({ has_teacher_override: true, teacher_id: '' })
+    expect(buildTeacherOverrideChanges(false)).toEqual({ has_teacher_override: false, teacher_id: '' })
+  })
+
+  it('(23) requires a teacher only when the override is on', () => {
+    const missingTeacher = findClassFormErrors(buildForm([buildMeeting({ has_teacher_override: true, teacher_id: '' })]))
+    expect(missingTeacher).toEqual({ 'meetings.0.teacher_id': ['Choose a teacher for this meeting.'] })
+    const noOverride = findClassFormErrors(buildForm([buildMeeting({ has_teacher_override: false, teacher_id: '' })]))
+    expect(noOverride).toEqual({})
+  })
+
+  it('(24) sends a meeting teacher only for a real override', () => {
+    const updatePayload = buildUpdateClassPayload(
+      buildForm([
+        buildMeeting({ has_teacher_override: true, teacher_id: '15' }),
+        buildMeeting({ has_teacher_override: false, teacher_id: '15' }),
+        buildMeeting({ has_teacher_override: true, teacher_id: '12' }),
+      ]),
+    )
+    expect(updatePayload.meetings[0].teacher_id).toBe(15)
+    expect(Object.keys(updatePayload.meetings[1])).toEqual(['day', 'start_time', 'end_time', 'room_id'])
+    expect(Object.keys(updatePayload.meetings[2])).toEqual(['day', 'start_time', 'end_time', 'room_id'])
+  })
+
+  it('(25) collapses an override equal to the new main teacher and keeps the others', () => {
+    const formValues = buildForm([
+      buildMeeting({ has_teacher_override: true, teacher_id: '15' }),
+      buildMeeting({ has_teacher_override: true, teacher_id: '16' }),
+    ])
+    const changedForm = applyMainTeacher(formValues, '15')
+    expect(changedForm.teacher_id).toBe('15')
+    expect(changedForm.meetings[0]).toMatchObject({ has_teacher_override: false, teacher_id: '' })
+    expect(changedForm.meetings[1]).toMatchObject({ has_teacher_override: true, teacher_id: '16' })
+    expect(formValues.teacher_id).toBe('12')
+    expect(formValues.meetings[0]).toMatchObject({ has_teacher_override: true, teacher_id: '15' })
+  })
+
+  it('(26) lists active teachers and stored override teachers once, never the class teacher', () => {
+    const teacherOptions = listOverrideTeacherOptions([{ id: 1, name: 'Ana' }], OVERRIDE_ROW)
+    expect(teacherOptions.map((teacher) => teacher.id)).toEqual([1, 16])
+    expect(teacherOptions[1].isUnavailable).toBe(true)
+    expect(listOverrideTeacherOptions(null, null)).toEqual([])
+  })
+
+  it('(26b) keeps a stale override teacher out of the Main list and a stale main out of the rows', () => {
+    const mainOptions = listSelectableAdvisers([{ id: 1, name: 'Ana' }], OVERRIDE_ROW.class.teacher)
+    expect(mainOptions.map((teacher) => teacher.id)).toEqual([1, 12])
+    const rowOptions = listMeetingTeacherOptions(listOverrideTeacherOptions([{ id: 1, name: 'Ana' }], OVERRIDE_ROW), '1')
+    expect(rowOptions.map((teacher) => teacher.id)).toEqual([16])
+  })
+
+  it('(27) excludes the main teacher by string id and finds an option by id text', () => {
+    const teacherOptions = [{ id: 12 }, { id: 16 }]
+    expect(listMeetingTeacherOptions(teacherOptions, '12').map((teacher) => teacher.id)).toEqual([16])
+    expect(listMeetingTeacherOptions(null, '12')).toEqual([])
+    expect(findTeacherOption([{ id: 12 }], '12')).toEqual({ id: 12 })
+    expect(findTeacherOption([{ id: 12 }], '')).toBeNull()
   })
 })

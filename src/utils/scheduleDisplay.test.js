@@ -6,6 +6,7 @@ import {
   buildClassDeleteMessage,
   buildClassModalTitle,
   buildHoursText,
+  buildMeetingRowHeading,
   buildMeetingSummary,
   buildRoomTimetableEntries,
   buildSectionOptionLabel,
@@ -13,6 +14,7 @@ import {
   buildTeacherTimetableEntries,
   formatClassTeacher,
   formatHoursValue,
+  formatMeetingCount,
   formatMeetingTime,
   getDayLabel,
   getDayShortLabel,
@@ -174,5 +176,54 @@ describe('timetable entries', () => {
     const [roomEntry] = buildRoomTimetableEntries([TEACHER_MEETING])
     expect(roomEntry.title).toBe('MATH7 · Rizal')
     expect(roomEntry.subtitle).toBe('Ana Cruz')
+  })
+})
+
+describe('meeting teachers', () => {
+  it('(13) hints at other meeting teachers after the main teacher', () => {
+    const buildRow = (teacherIds) => ({
+      class: {
+        teacher_id: 12,
+        teacher: { id: 12, name: 'Ana Cruz' },
+        meetings: teacherIds.map((teacher_id) => ({ teacher_id })),
+      },
+    })
+    expect(formatClassTeacher(buildRow([16, 16, null]))).toBe('Ana Cruz +1')
+    expect(formatClassTeacher(buildRow([16, 17]))).toBe('Ana Cruz +2')
+    expect(formatClassTeacher(buildRow([12, null]))).toBe('Ana Cruz')
+  })
+
+  it('(14) shows the meeting teacher in section entries, falling back to the class teacher', () => {
+    const buildRow = (teacher) => ({
+      class: { ...SCHEDULED_ROW.class, meetings: [{ ...SCHEDULED_ROW.class.meetings[0], teacher }] },
+    })
+    expect(buildSectionTimetableEntries([buildRow({ id: 16, name: 'Ben Reyes' })])[0].subtitle).toBe(
+      'Ben Reyes · Rm 101',
+    )
+    expect(buildSectionTimetableEntries([buildRow(null)])[0].subtitle).toBe('Ana Cruz · Rm 101')
+  })
+
+  it('(15) shows the effective teacher in room and teacher entries', () => {
+    const overrideMeeting = {
+      ...TEACHER_MEETING,
+      teacher: { id: 16, name: 'Ben Reyes' },
+      class: { ...TEACHER_MEETING.class, teacher: { id: 12, name: 'Ana Cruz' } },
+    }
+    expect(buildRoomTimetableEntries([overrideMeeting])[0].subtitle).toBe('Ben Reyes')
+    expect(buildRoomTimetableEntries([TEACHER_MEETING])[0].subtitle).toBe('Ana Cruz')
+    expect(buildTeacherTimetableEntries([overrideMeeting])[0].subtitle).toBe('Ben Reyes · No room')
+    const sameTeacherMeeting = { ...overrideMeeting, teacher: { id: 12, name: 'Ana Cruz' } }
+    expect(buildTeacherTimetableEntries([sameTeacherMeeting])[0].subtitle).toBe('No room')
+    expect(buildTeacherTimetableEntries([TEACHER_MEETING])[0].subtitle).toBe('No room')
+  })
+
+  it('(16) builds the meeting row heading and the meeting count', () => {
+    const meeting = { day: '1', start_time: '07:30', end_time: '08:30' }
+    expect(buildMeetingRowHeading(meeting, 0)).toBe('Meeting 1 · Mon 07:30–08:30')
+    expect(buildMeetingRowHeading({ ...meeting, day: '' }, 1)).toBe('Meeting 2')
+    expect(buildMeetingRowHeading({ ...meeting, end_time: '' }, 0)).toBe('Meeting 1')
+    expect(formatMeetingCount(1)).toBe('1 meeting')
+    expect(formatMeetingCount(0)).toBe('0 meetings')
+    expect(formatMeetingCount(3)).toBe('3 meetings')
   })
 })

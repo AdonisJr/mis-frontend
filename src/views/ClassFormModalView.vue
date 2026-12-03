@@ -15,6 +15,7 @@ import {
   getDefaultMeetingRoomId,
   listClassRoomOptions,
   listClassRoomsInUse,
+  listOverrideTeacherOptions,
 } from '@/utils/scheduleForm.js'
 import { listSelectableAdvisers } from '@/utils/sectionForm.js'
 
@@ -56,6 +57,7 @@ const modalTitle = computed(() => buildClassModalTitle(props.scheduleRow))
 const teacherOptions = computed(() =>
   listSelectableAdvisers(props.activeTeachers, props.scheduleRow?.class?.teacher ?? null),
 )
+const overrideTeacherOptions = computed(() => listOverrideTeacherOptions(props.activeTeachers, props.scheduleRow))
 const roomOptions = computed(() =>
   listClassRoomOptions(props.activeRooms, listClassRoomsInUse(props.section, props.scheduleRow)),
 )
@@ -134,7 +136,7 @@ watch(
 </script>
 
 <template>
-  <Modal :is-open="isOpen" :title="modalTitle" @close="closeModal">
+  <Modal :is-open="isOpen" :title="modalTitle" size="lg" @close="closeModal">
     <form v-if="hasTarget" :id="FORM_ID" novalidate class="space-y-4" @submit.prevent="saveClass">
       <ClassFormFields
         :model-value="formValues"
@@ -148,6 +150,9 @@ watch(
       <ClassMeetingEditor
         :model-value="formValues.meetings"
         :room-options="roomOptions"
+        :main-teacher-options="teacherOptions"
+        :teacher-options="overrideTeacherOptions"
+        :main-teacher-id="formValues.teacher_id"
         :default-room-id="defaultRoomId"
         :room-placeholder="roomPlaceholder"
         :field-errors="fieldErrors"
