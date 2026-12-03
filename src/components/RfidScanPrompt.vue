@@ -2,7 +2,7 @@
 import { Nfc } from '@lucide/vue'
 
 const OPENING_TEXT = 'Opening the scanner…'
-const PROMPT_TEXT = 'Tap the card on the scanner (yellow light off).'
+const PROMPT_TEXT = 'Put the scanner in card-assign mode, then tap the card.'
 const CLOSED_TEXT = 'The scan window has closed. Press Rescan to scan again.'
 const WAITING_TEXT = 'Waiting for a card…'
 const COUNTDOWN_LABEL = 'Time left'
