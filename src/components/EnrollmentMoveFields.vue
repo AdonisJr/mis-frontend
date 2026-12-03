@@ -12,7 +12,7 @@ const NO_TARGET_TEXT = 'No other section of this grade level.'
 const NO_TARGET_ID = 'enrollment-move-section_id-hint'
 const REMARKS_ROWS = 3
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -74,7 +74,7 @@ function getDescribedBy(fieldKey) {
         </option>
       </select>
       <p v-if="sectionOptions.length === 0" :id="NO_TARGET_ID" class="mt-1 text-xs text-ink-muted">{{ NO_TARGET_TEXT }}</p>
-      <p v-if="getFieldError(SECTION_FIELD)" :id="getErrorId(SECTION_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(SECTION_FIELD)" :id="getErrorId(SECTION_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(SECTION_FIELD) }}
       </p>
     </div>
@@ -93,7 +93,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(ENDED_AT_FIELD)"
         @input="updateField(ENDED_AT_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(ENDED_AT_FIELD)" :id="getErrorId(ENDED_AT_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(ENDED_AT_FIELD)" :id="getErrorId(ENDED_AT_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(ENDED_AT_FIELD) }}
       </p>
     </div>
@@ -113,7 +113,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(REMARKS_FIELD)"
         @input="updateField(REMARKS_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(REMARKS_FIELD)" :id="getErrorId(REMARKS_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(REMARKS_FIELD)" :id="getErrorId(REMARKS_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(REMARKS_FIELD) }}
       </p>
     </div>

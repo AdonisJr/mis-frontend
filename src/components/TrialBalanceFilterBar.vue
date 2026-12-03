@@ -11,7 +11,7 @@ const ZERO_ID = 'trial-balance-include-zero'
 const AS_OF_ERROR_ID = 'trial-balance-as-of-error'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 defineProps({
   asOf: { type: String, required: true },
@@ -61,12 +61,12 @@ const emit = defineEmits(['update:asOf', 'update:type', 'update:isZeroIncluded']
           type="checkbox"
           :checked="isZeroIncluded"
           :disabled="isDisabled"
-          class="size-4 rounded-md border-line focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+          class="size-4 rounded-md border-line focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
           @change="emit('update:isZeroIncluded', $event.target.checked)"
         />
         {{ ZERO_LABEL }}
       </label>
     </div>
-    <p v-if="asOfError" :id="AS_OF_ERROR_ID" role="alert" class="mt-2 text-xs text-red-700">{{ asOfError }}</p>
+    <p v-if="asOfError" :id="AS_OF_ERROR_ID" role="alert" class="mt-2 text-xs text-danger">{{ asOfError }}</p>
   </div>
 </template>

@@ -22,8 +22,8 @@ export const GRADE_COLUMNS = Object.freeze(
 
 const STATUS_SUBMITTED = 'submitted'
 const ACTION_LABELS = Object.freeze({ submitted: 'Submitted', reopened: 'Reopened' })
-const SUBMITTED_CHIP_CLASS = 'bg-green-100 text-green-800'
-const DRAFT_CHIP_CLASS = 'bg-slate-200 text-slate-700'
+const SUBMITTED_CHIP_CLASS = 'bg-success-soft text-success'
+const DRAFT_CHIP_CLASS = 'bg-neutral-soft text-neutral'
 const DRAFT_TEXT = 'Not submitted yet.'
 const DATE_LENGTH = 10
 const WEIGHT_SEPARATOR = ' · '

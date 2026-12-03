@@ -25,9 +25,9 @@ const LOAD_FAILED_MESSAGE = 'Could not load the report card.'
 const SCHOOL_YEARS_FAILED_MESSAGE = 'Could not load school years.'
 const ACTIVE_YEAR_FAILED_MESSAGE = 'Could not load the active school year.'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 const SELECT_CLASS =
-  'rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 
 const route = useRoute()
 const router = useRouter()

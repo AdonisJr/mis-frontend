@@ -5,7 +5,7 @@ const GL_BALANCE_LABEL = 'GL AR – Students'
 const DIFFERENCE_LABEL = 'Difference'
 const SETTINGS_LINK_TEXT = 'Open Posting settings'
 const LINK_CLASS =
-  'rounded-md text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 print:hidden'
+  'rounded-md text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 print:hidden'
 const TERM_CLASS = 'text-xs font-semibold uppercase tracking-wider text-ink-muted'
 
 defineProps({
@@ -35,7 +35,7 @@ defineProps({
       </div>
       <div>
         <dt :class="TERM_CLASS">{{ DIFFERENCE_LABEL }}</dt>
-        <dd class="font-bold" :class="tieOut.hasDifference ? 'text-red-700' : 'text-ink'">{{ tieOut.differenceText }}</dd>
+        <dd class="font-bold" :class="tieOut.hasDifference ? 'text-danger' : 'text-ink'">{{ tieOut.differenceText }}</dd>
       </div>
     </dl>
     <p v-if="tieOut.message" class="mt-2 text-sm text-ink-muted">{{ tieOut.message }}</p>

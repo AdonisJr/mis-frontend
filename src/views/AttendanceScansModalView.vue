@@ -13,7 +13,7 @@ const MODAL_TITLE = 'Scans'
 const LOAD_FAILED_MESSAGE = 'Could not load the scans.'
 const CLOSE_LABEL = 'Close'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   attendance: { type: Object, default: null },
@@ -84,7 +84,7 @@ watch(
           <span class="tabular-nums">{{ scanDateLabel }}</span>
         </p>
       </div>
-      <p v-if="hasScanLoadFailed" role="alert" class="text-sm text-red-700">{{ LOAD_FAILED_MESSAGE }}</p>
+      <p v-if="hasScanLoadFailed" role="alert" class="text-sm text-danger">{{ LOAD_FAILED_MESSAGE }}</p>
       <AttendanceScanList v-else :scan-rows="scanRows" :is-loading="isScanLoading" />
     </div>
     <template #footer>

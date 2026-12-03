@@ -17,10 +17,10 @@ import {
   listAttendanceStatusChips,
 } from '@/utils/attendanceDisplay.js'
 
-const GREEN = 'bg-green-100 text-green-800'
-const AMBER = 'bg-amber-100 text-amber-800'
-const RED = 'bg-red-100 text-red-800'
-const NEUTRAL = 'bg-slate-200 text-slate-700'
+const SUCCESS = 'bg-success-soft text-success'
+const WARNING = 'bg-warning-soft text-warning'
+const DANGER = 'bg-danger-soft text-danger'
+const NEUTRAL = 'bg-neutral-soft text-neutral'
 
 const CSV_ROW = {
   attendance_id: 5,
@@ -35,9 +35,9 @@ const CSV_ROW = {
 
 describe('getAttendanceStatusChip', () => {
   it('maps present, late and absent to labelled colour chips', () => {
-    expect(getAttendanceStatusChip('present')).toEqual({ label: 'Present', colorClass: GREEN })
-    expect(getAttendanceStatusChip('late')).toEqual({ label: 'Late', colorClass: AMBER })
-    expect(getAttendanceStatusChip('absent')).toEqual({ label: 'Absent', colorClass: RED })
+    expect(getAttendanceStatusChip('present')).toEqual({ label: 'Present', colorClass: SUCCESS })
+    expect(getAttendanceStatusChip('late')).toEqual({ label: 'Late', colorClass: WARNING })
+    expect(getAttendanceStatusChip('absent')).toEqual({ label: 'Absent', colorClass: DANGER })
   })
 
   it('shows an unknown status as raw text in a neutral chip', () => {
@@ -104,7 +104,7 @@ describe('buildAttendanceSummaryChips', () => {
       ['Absent', 5],
       ['Timed out', 12],
     ])
-    expect(chips.map((chip) => chip.colorClass)).toEqual([NEUTRAL, GREEN, AMBER, RED, NEUTRAL])
+    expect(chips.map((chip) => chip.colorClass)).toEqual([NEUTRAL, SUCCESS, WARNING, DANGER, NEUTRAL])
   })
 
   it('counts 0 for a null summary and for values that are not non-negative integers', () => {
@@ -170,7 +170,7 @@ describe('buildAttendanceCsv', () => {
   })
 
   it('maps in and out to labelled direction chips', () => {
-    expect(getAttendanceScanDirectionChip('in')).toEqual({ label: 'In', colorClass: GREEN })
+    expect(getAttendanceScanDirectionChip('in')).toEqual({ label: 'In', colorClass: SUCCESS })
     expect(getAttendanceScanDirectionChip('out')).toEqual({ label: 'Out', colorClass: NEUTRAL })
   })
 

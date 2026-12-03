@@ -26,7 +26,7 @@ const STUDENT_GROUP_TITLE = 'Student'
 const CONTACT_GROUP_TITLE = 'Contact'
 const GUARDIAN_GROUP_TITLE = 'Guardian'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -86,7 +86,7 @@ function getFieldLabel(fieldKey) {
             :aria-describedby="getDescribedBy(LRN_FIELD)"
             @input="updateField(LRN_FIELD, $event.target.value)"
           />
-          <p v-if="getFieldError(LRN_FIELD)" :id="getErrorId(LRN_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(LRN_FIELD)" :id="getErrorId(LRN_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(LRN_FIELD) }}
           </p>
         </div>
@@ -105,7 +105,7 @@ function getFieldLabel(fieldKey) {
             :aria-describedby="getDescribedBy(FIRST_NAME_FIELD)"
             @input="updateField(FIRST_NAME_FIELD, $event.target.value)"
           />
-          <p v-if="getFieldError(FIRST_NAME_FIELD)" :id="getErrorId(FIRST_NAME_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(FIRST_NAME_FIELD)" :id="getErrorId(FIRST_NAME_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(FIRST_NAME_FIELD) }}
           </p>
         </div>
@@ -124,7 +124,7 @@ function getFieldLabel(fieldKey) {
             :aria-describedby="getDescribedBy(MIDDLE_NAME_FIELD)"
             @input="updateField(MIDDLE_NAME_FIELD, $event.target.value)"
           />
-          <p v-if="getFieldError(MIDDLE_NAME_FIELD)" :id="getErrorId(MIDDLE_NAME_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(MIDDLE_NAME_FIELD)" :id="getErrorId(MIDDLE_NAME_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(MIDDLE_NAME_FIELD) }}
           </p>
         </div>
@@ -143,7 +143,7 @@ function getFieldLabel(fieldKey) {
             :aria-describedby="getDescribedBy(LAST_NAME_FIELD)"
             @input="updateField(LAST_NAME_FIELD, $event.target.value)"
           />
-          <p v-if="getFieldError(LAST_NAME_FIELD)" :id="getErrorId(LAST_NAME_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(LAST_NAME_FIELD)" :id="getErrorId(LAST_NAME_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(LAST_NAME_FIELD) }}
           </p>
         </div>
@@ -161,7 +161,7 @@ function getFieldLabel(fieldKey) {
             :aria-describedby="getDescribedBy(BIRTH_DATE_FIELD)"
             @input="updateField(BIRTH_DATE_FIELD, $event.target.value)"
           />
-          <p v-if="getFieldError(BIRTH_DATE_FIELD)" :id="getErrorId(BIRTH_DATE_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(BIRTH_DATE_FIELD)" :id="getErrorId(BIRTH_DATE_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(BIRTH_DATE_FIELD) }}
           </p>
         </div>
@@ -183,7 +183,7 @@ function getFieldLabel(fieldKey) {
               {{ genderOption.label }}
             </option>
           </select>
-          <p v-if="getFieldError(GENDER_FIELD)" :id="getErrorId(GENDER_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(GENDER_FIELD)" :id="getErrorId(GENDER_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(GENDER_FIELD) }}
           </p>
         </div>
@@ -208,7 +208,7 @@ function getFieldLabel(fieldKey) {
             :aria-describedby="getDescribedBy(ADDRESS_FIELD)"
             @input="updateField(ADDRESS_FIELD, $event.target.value)"
           />
-          <p v-if="getFieldError(ADDRESS_FIELD)" :id="getErrorId(ADDRESS_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(ADDRESS_FIELD)" :id="getErrorId(ADDRESS_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(ADDRESS_FIELD) }}
           </p>
         </div>
@@ -227,7 +227,7 @@ function getFieldLabel(fieldKey) {
             :aria-describedby="getDescribedBy(CONTACT_FIELD)"
             @input="updateField(CONTACT_FIELD, $event.target.value)"
           />
-          <p v-if="getFieldError(CONTACT_FIELD)" :id="getErrorId(CONTACT_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(CONTACT_FIELD)" :id="getErrorId(CONTACT_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(CONTACT_FIELD) }}
           </p>
         </div>
@@ -252,7 +252,7 @@ function getFieldLabel(fieldKey) {
             :aria-describedby="getDescribedBy(GUARDIAN_NAME_FIELD)"
             @input="updateField(GUARDIAN_NAME_FIELD, $event.target.value)"
           />
-          <p v-if="getFieldError(GUARDIAN_NAME_FIELD)" :id="getErrorId(GUARDIAN_NAME_FIELD)" class="mt-1 text-xs text-red-700">
+          <p v-if="getFieldError(GUARDIAN_NAME_FIELD)" :id="getErrorId(GUARDIAN_NAME_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(GUARDIAN_NAME_FIELD) }}
           </p>
         </div>
@@ -274,7 +274,7 @@ function getFieldLabel(fieldKey) {
           <p
             v-if="getFieldError(GUARDIAN_RELATIONSHIP_FIELD)"
             :id="getErrorId(GUARDIAN_RELATIONSHIP_FIELD)"
-            class="mt-1 text-xs text-red-700"
+            class="mt-1 text-xs text-danger"
           >
             {{ getFieldError(GUARDIAN_RELATIONSHIP_FIELD) }}
           </p>
@@ -297,7 +297,7 @@ function getFieldLabel(fieldKey) {
           <p
             v-if="getFieldError(GUARDIAN_CONTACT_FIELD)"
             :id="getErrorId(GUARDIAN_CONTACT_FIELD)"
-            class="mt-1 text-xs text-red-700"
+            class="mt-1 text-xs text-danger"
           >
             {{ getFieldError(GUARDIAN_CONTACT_FIELD) }}
           </p>

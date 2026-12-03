@@ -77,11 +77,11 @@ describe('formatParenthesizedAmount', () => {
 
 describe('getBalancedChip', () => {
   it('returns the Balanced chip for true', () => {
-    expect(getBalancedChip(true)).toEqual({ label: 'Balanced', colorClass: 'bg-green-100 text-green-800' })
+    expect(getBalancedChip(true)).toEqual({ label: 'Balanced', colorClass: 'bg-success-soft text-success' })
   })
 
   it('returns the Out of balance chip for anything else', () => {
-    expect(getBalancedChip(false)).toEqual({ label: 'Out of balance', colorClass: 'bg-red-100 text-red-800' })
+    expect(getBalancedChip(false)).toEqual({ label: 'Out of balance', colorClass: 'bg-danger-soft text-danger' })
     expect(getBalancedChip(undefined).label).toBe('Out of balance')
   })
 })

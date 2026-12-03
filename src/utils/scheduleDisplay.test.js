@@ -73,11 +73,11 @@ describe('columns', () => {
 
 describe('getHoursStatusChip', () => {
   it('(3) maps each status to a labelled chip', () => {
-    expect(getHoursStatusChip('under')).toEqual({ label: 'Under', colorClass: 'bg-amber-100 text-amber-800' })
-    expect(getHoursStatusChip('exact')).toEqual({ label: 'Exact', colorClass: 'bg-green-100 text-green-800' })
-    expect(getHoursStatusChip('over')).toEqual({ label: 'Over', colorClass: 'bg-red-100 text-red-800' })
+    expect(getHoursStatusChip('under')).toEqual({ label: 'Under', colorClass: 'bg-warning-soft text-warning' })
+    expect(getHoursStatusChip('exact')).toEqual({ label: 'Exact', colorClass: 'bg-success-soft text-success' })
+    expect(getHoursStatusChip('over')).toEqual({ label: 'Over', colorClass: 'bg-danger-soft text-danger' })
     expect(getHoursStatusChip(null).label).toBe('Not scheduled')
-    expect(getHoursStatusChip('x').colorClass).toBe('bg-slate-200 text-slate-700')
+    expect(getHoursStatusChip('x').colorClass).toBe('bg-neutral-soft text-neutral')
   })
 })
 

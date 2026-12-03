@@ -42,12 +42,12 @@ const CARD_FILTER_ID = 'rfid-card-filter'
 const SEARCH_LABEL = 'Search'
 const CARD_FILTER_LABEL = 'Card'
 const SEARCH_PLACEHOLDER = 'LRN or name'
-const NO_CARD_CHIP_CLASS = 'rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700'
+const NO_CARD_CHIP_CLASS = 'rounded-full bg-neutral-soft px-2.5 py-0.5 text-xs font-bold text-neutral'
 
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 function createEmptyPageMeta() {
   return { current_page: 1, last_page: 1, per_page: 15, total: 0 }
@@ -215,7 +215,7 @@ onBeforeUnmount(cancelPendingSearch)
             v-if="row.rfid"
             type="button"
             :class="SECONDARY_BUTTON_CLASS"
-            class="text-red-700"
+            class="text-danger"
             :aria-label="`Remove RFID card from ${formatEnrollmentStudentName(row)}`"
             @click="openUnassign(row)"
           >

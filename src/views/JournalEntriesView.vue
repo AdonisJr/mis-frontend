@@ -42,7 +42,7 @@ const NO_MATCH_TEXT = 'No journal entries match the search or filters.'
 const SEARCH_DEBOUNCE_MS = 300
 const CHIP_CLASS = 'rounded-full px-2.5 py-0.5 text-xs font-bold'
 const PRIMARY_LINK_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 
 const LOAD_FAILED_MESSAGE = 'Could not load journal entries.'
 const ACCOUNTS_FAILED_MESSAGE = 'Could not load accounts.'
@@ -198,7 +198,7 @@ onBeforeUnmount(cancelPendingSearch)
         <template #cell-number="{ row }">
           <RouterLink
             :to="{ name: JOURNAL_ENTRY_DETAIL_ROUTE_NAME, params: { entryId: row.id } }"
-            class="rounded-md font-mono text-xs font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+            class="rounded-md font-mono text-xs font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
           >
             {{ formatJournalNumber(row) }}
           </RouterLink>

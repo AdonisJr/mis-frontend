@@ -45,9 +45,9 @@ const PREVIEW_LOADING_TEXT = 'Computing preview…'
 const PREVIEW_HEADING = 'Preview'
 
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
@@ -285,7 +285,7 @@ onBeforeUnmount(cancelPendingWork)
     <div v-if="isPreviewLoading || previewError || preview" class="mt-4 border-t border-line pt-4">
       <h3 class="mb-2 text-sm font-bold text-ink">{{ PREVIEW_HEADING }}</h3>
       <p v-if="isPreviewLoading" class="text-xs text-ink-muted">{{ PREVIEW_LOADING_TEXT }}</p>
-      <p v-else-if="previewError" role="alert" class="text-xs text-red-700">{{ previewError }}</p>
+      <p v-else-if="previewError" role="alert" class="text-xs text-danger">{{ previewError }}</p>
       <AssessmentSummary v-else :assessment="preview" />
     </div>
     <template #footer>

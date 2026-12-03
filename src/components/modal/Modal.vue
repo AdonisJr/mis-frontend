@@ -97,11 +97,11 @@ onBeforeUnmount(() => {
         class="w-full max-w-md max-h-full overflow-y-auto rounded-lg border border-line bg-surface outline-hidden"
       >
         <div class="flex items-center justify-between border-b border-line px-4 py-3">
-          <h2 :id="titleId" class="text-sm font-bold text-ink">{{ title }}</h2>
+          <h2 :id="titleId" class="font-display text-base font-semibold text-ink">{{ title }}</h2>
           <button
             type="button"
             :aria-label="CLOSE_LABEL"
-            class="rounded-md p-1.5 text-ink-muted hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+            class="rounded-md p-1.5 text-ink-muted hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
             @click="requestClose"
           >
             <X :size="16" aria-hidden="true" />

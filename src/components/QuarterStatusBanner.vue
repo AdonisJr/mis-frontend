@@ -15,7 +15,7 @@ defineProps({
       <span :class="[CHIP_CLASS, statusInfo.chipClass]">{{ statusInfo.label }}</span>
       <span>{{ statusInfo.text }}</span>
     </p>
-    <p v-if="emptyComponentText" class="flex items-center gap-1.5 text-sm text-amber-800">
+    <p v-if="emptyComponentText" class="flex items-center gap-1.5 text-sm text-warning">
       <TriangleAlert :size="16" aria-hidden="true" />
       {{ emptyComponentText }}
     </p>

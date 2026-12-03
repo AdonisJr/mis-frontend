@@ -32,16 +32,16 @@ export const JOURNAL_LINE_COLUMNS = Object.freeze(
 )
 
 export const JOURNAL_STATUS_CHIPS = Object.freeze({
-  draft: Object.freeze({ label: 'Draft', colorClass: 'bg-slate-200 text-slate-700' }),
-  posted: Object.freeze({ label: 'Posted', colorClass: 'bg-green-100 text-green-800' }),
-  reversed: Object.freeze({ label: 'Reversed', colorClass: 'bg-red-100 text-red-800' }),
-  reversal: Object.freeze({ label: 'Reversal', colorClass: 'bg-amber-100 text-amber-800' }),
+  draft: Object.freeze({ label: 'Draft', colorClass: 'bg-neutral-soft text-neutral' }),
+  posted: Object.freeze({ label: 'Posted', colorClass: 'bg-success-soft text-success' }),
+  reversed: Object.freeze({ label: 'Reversed', colorClass: 'bg-danger-soft text-danger' }),
+  reversal: Object.freeze({ label: 'Reversal', colorClass: 'bg-warning-soft text-warning' }),
 })
 
 const ACCENT_CHIP_CLASS = 'bg-accent-soft text-accent'
 
 export const JOURNAL_SOURCE_CHIPS = Object.freeze({
-  [JOURNAL_SOURCE_MANUAL]: Object.freeze({ label: 'Manual', colorClass: 'bg-slate-200 text-slate-700' }),
+  [JOURNAL_SOURCE_MANUAL]: Object.freeze({ label: 'Manual', colorClass: 'bg-neutral-soft text-neutral' }),
   [JOURNAL_SOURCE_ASSESSMENT]: Object.freeze({ label: 'Assessment', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_PAYMENT]: Object.freeze({ label: 'Payment', colorClass: ACCENT_CHIP_CLASS }),
 })

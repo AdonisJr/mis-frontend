@@ -5,8 +5,8 @@ import Modal from '@/components/modal/Modal.vue'
 const DEFAULT_CONFIRM_LABEL = 'Confirm'
 const CANCEL_LABEL = 'Cancel'
 const LOADING_LABEL = 'Please wait…'
-const DESTRUCTIVE_BUTTON_CLASS = 'bg-red-600 text-white hover:bg-red-700'
-const PRIMARY_BUTTON_CLASS = 'bg-accent text-white hover:bg-accent/90'
+const DESTRUCTIVE_BUTTON_CLASS = 'bg-danger text-on-accent hover:bg-danger/90'
+const PRIMARY_BUTTON_CLASS = 'bg-accent text-on-accent hover:bg-accent/90'
 
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
@@ -40,7 +40,7 @@ function requestConfirm() {
     <template #footer>
       <button
         type="button"
-        class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
+        class="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
         :disabled="isLoading"
         @click="requestCancel"
       >
@@ -49,7 +49,7 @@ function requestConfirm() {
       <button
         type="button"
         :class="confirmButtonClass"
-        class="rounded-md px-3 py-1.5 text-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
+        class="rounded-md px-3 py-1.5 text-sm font-semibold focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60"
         :disabled="isLoading"
         :aria-busy="isLoading"
         @click="requestConfirm"

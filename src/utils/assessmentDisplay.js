@@ -146,7 +146,7 @@ export function buildScheduleRows(schedule) {
 
 export function getAssessmentStatusChip(status) {
   if (status === STATUS_CURRENT) return { label: 'Current', colorClass: 'bg-accent-soft text-accent' }
-  return { label: 'Superseded', colorClass: 'bg-slate-200 text-slate-700' }
+  return { label: 'Superseded', colorClass: 'bg-neutral-soft text-neutral' }
 }
 
 export function formatStatementDate(dateValue) {

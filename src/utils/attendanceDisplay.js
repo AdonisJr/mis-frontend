@@ -11,10 +11,10 @@ export const ATTENDANCE_STATUS_ABSENT = 'absent'
 export const ATTENDANCE_SCAN_DIRECTION_IN = 'in'
 export const ATTENDANCE_SCAN_DIRECTION_OUT = 'out'
 
-const GREEN_CHIP_CLASS = 'bg-green-100 text-green-800'
-const AMBER_CHIP_CLASS = 'bg-amber-100 text-amber-800'
-const RED_CHIP_CLASS = 'bg-red-100 text-red-800'
-const NEUTRAL_CHIP_CLASS = 'bg-slate-200 text-slate-700'
+const SUCCESS_CHIP_CLASS = 'bg-success-soft text-success'
+const WARNING_CHIP_CLASS = 'bg-warning-soft text-warning'
+const DANGER_CHIP_CLASS = 'bg-danger-soft text-danger'
+const NEUTRAL_CHIP_CLASS = 'bg-neutral-soft text-neutral'
 const GRADE_SECTION_SEPARATOR = ' · '
 const MANILA_TIME_ZONE = 'Asia/Manila'
 const HOURS_PER_HALF_DAY = 12
@@ -41,9 +41,9 @@ const STATUS_LABELS = Object.freeze({
   [ATTENDANCE_STATUS_ABSENT]: 'Absent',
 })
 const STATUS_CHIP_CLASSES = Object.freeze({
-  [ATTENDANCE_STATUS_PRESENT]: GREEN_CHIP_CLASS,
-  [ATTENDANCE_STATUS_LATE]: AMBER_CHIP_CLASS,
-  [ATTENDANCE_STATUS_ABSENT]: RED_CHIP_CLASS,
+  [ATTENDANCE_STATUS_PRESENT]: SUCCESS_CHIP_CLASS,
+  [ATTENDANCE_STATUS_LATE]: WARNING_CHIP_CLASS,
+  [ATTENDANCE_STATUS_ABSENT]: DANGER_CHIP_CLASS,
 })
 
 const SCAN_DIRECTION_LABELS = Object.freeze({
@@ -51,7 +51,7 @@ const SCAN_DIRECTION_LABELS = Object.freeze({
   [ATTENDANCE_SCAN_DIRECTION_OUT]: 'Out',
 })
 const SCAN_DIRECTION_CHIP_CLASSES = Object.freeze({
-  [ATTENDANCE_SCAN_DIRECTION_IN]: GREEN_CHIP_CLASS,
+  [ATTENDANCE_SCAN_DIRECTION_IN]: SUCCESS_CHIP_CLASS,
   [ATTENDANCE_SCAN_DIRECTION_OUT]: NEUTRAL_CHIP_CLASS,
 })
 
@@ -138,9 +138,9 @@ export function getManilaTodayIso(nowDate) {
 const SUMMARY_ITEMS = Object.freeze(
   [
     { key: 'enrolled', label: 'Enrolled', colorClass: NEUTRAL_CHIP_CLASS },
-    { key: 'present', label: 'Present', colorClass: GREEN_CHIP_CLASS },
-    { key: 'late', label: 'Late', colorClass: AMBER_CHIP_CLASS },
-    { key: 'absent', label: 'Absent', colorClass: RED_CHIP_CLASS },
+    { key: 'present', label: 'Present', colorClass: SUCCESS_CHIP_CLASS },
+    { key: 'late', label: 'Late', colorClass: WARNING_CHIP_CLASS },
+    { key: 'absent', label: 'Absent', colorClass: DANGER_CHIP_CLASS },
     { key: 'timed_out', label: 'Timed out', colorClass: NEUTRAL_CHIP_CLASS },
   ].map((summaryItem) => Object.freeze(summaryItem)),
 )

@@ -146,7 +146,7 @@ onMounted(applyRouteQuery)
           <RouterLink
             v-if="!row.isOpening"
             :to="{ name: JOURNAL_ENTRY_DETAIL_ROUTE_NAME, params: { entryId: row.entryId } }"
-            class="rounded-md font-mono text-xs font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+            class="rounded-md font-mono text-xs font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
           >
             {{ row.number }}
           </RouterLink>

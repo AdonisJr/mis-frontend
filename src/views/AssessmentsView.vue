@@ -54,9 +54,9 @@ const OPTIONS_FAILED_MESSAGE = 'Could not load the page options.'
 const PLANS_FAILED_MESSAGE = 'Could not load the payment plans.'
 
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 
 function createEmptyPageMeta() {
   return { current_page: 1, last_page: 1, per_page: 15, total: 0 }
@@ -278,7 +278,7 @@ onBeforeUnmount(cancelPendingSearch)
       <template #cell-student="{ row }">
         <RouterLink
           :to="{ name: STATEMENT_OF_ACCOUNT_ROUTE_NAME, params: { assessmentId: row.id } }"
-          class="block rounded-md focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+          class="block rounded-md focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
         >
           <span
             class="block max-w-60 truncate font-semibold text-accent hover:underline"

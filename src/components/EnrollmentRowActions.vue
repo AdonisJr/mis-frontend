@@ -11,7 +11,7 @@ import {
 import { formatEnrollmentStudentName } from '@/utils/enrollmentDisplay.js'
 
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   enrollment: { type: Object, required: true },
@@ -40,7 +40,7 @@ const studentName = computed(() => formatEnrollmentStudentName(props.enrollment.
       v-if="availableActions.includes(ENROLLMENT_ACTION_DROP)"
       type="button"
       :class="SECONDARY_BUTTON_CLASS"
-      class="text-red-700"
+      class="text-danger"
       :aria-label="`Drop ${studentName}`"
       @click="emit('drop')"
     >

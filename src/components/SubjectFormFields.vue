@@ -27,7 +27,7 @@ const HOURS_STEP = '0.5'
 const HOURS_MIN = '0.5'
 const HOURS_MAX = '40'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -94,7 +94,7 @@ function getHoursDescribedBy() {
         :aria-describedby="getDescribedBy(CODE_FIELD)"
         @input="updateField(CODE_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(CODE_FIELD)" :id="getErrorId(CODE_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(CODE_FIELD)" :id="getErrorId(CODE_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(CODE_FIELD) }}
       </p>
     </div>
@@ -115,7 +115,7 @@ function getHoursDescribedBy() {
         :aria-describedby="getDescribedBy(NAME_FIELD)"
         @input="updateField(NAME_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(NAME_FIELD) }}
       </p>
     </div>
@@ -138,7 +138,7 @@ function getHoursDescribedBy() {
           {{ typeOption.label }}
         </option>
       </select>
-      <p v-if="getFieldError(TYPE_FIELD)" :id="getErrorId(TYPE_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(TYPE_FIELD)" :id="getErrorId(TYPE_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(TYPE_FIELD) }}
       </p>
     </div>
@@ -164,7 +164,7 @@ function getHoursDescribedBy() {
         </option>
       </select>
       <p :id="WEIGHT_GROUP_HINT_ID" class="mt-1 text-xs text-ink-muted">{{ WEIGHT_GROUP_HINT }}</p>
-      <p v-if="getFieldError(WEIGHT_GROUP_FIELD)" :id="getErrorId(WEIGHT_GROUP_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(WEIGHT_GROUP_FIELD)" :id="getErrorId(WEIGHT_GROUP_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(WEIGHT_GROUP_FIELD) }}
       </p>
     </div>
@@ -189,7 +189,7 @@ function getHoursDescribedBy() {
         @input="updateField(HOURS_FIELD, $event.target.value)"
       />
       <p :id="HOURS_HINT_ID" class="mt-1 text-xs text-ink-muted">{{ HOURS_HINT }}</p>
-      <p v-if="getFieldError(HOURS_FIELD)" :id="getErrorId(HOURS_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(HOURS_FIELD)" :id="getErrorId(HOURS_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(HOURS_FIELD) }}
       </p>
     </div>
@@ -209,7 +209,7 @@ function getHoursDescribedBy() {
         :aria-describedby="getDescribedBy(DESCRIPTION_FIELD)"
         @input="updateField(DESCRIPTION_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(DESCRIPTION_FIELD)" :id="getErrorId(DESCRIPTION_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(DESCRIPTION_FIELD)" :id="getErrorId(DESCRIPTION_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(DESCRIPTION_FIELD) }}
       </p>
     </div>

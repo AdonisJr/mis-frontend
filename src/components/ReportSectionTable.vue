@@ -16,7 +16,7 @@ defineProps({
     <h3 class="px-4 pt-3 text-sm font-bold text-ink">{{ title }}</h3>
     <div class="overflow-x-auto">
       <table class="w-full text-left text-sm">
-        <thead class="bg-page">
+        <thead class="bg-parchment">
           <tr>
             <th scope="col" :class="HEADER_CLASS">Code</th>
             <th scope="col" :class="HEADER_CLASS">Account</th>

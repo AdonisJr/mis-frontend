@@ -39,9 +39,9 @@ export const AR_AGING_CSV_COLUMNS = Object.freeze(
 )
 
 export const TIE_OUT_CHIPS = Object.freeze({
-  tied: Object.freeze({ label: 'Tied out', colorClass: 'bg-green-100 text-green-800' }),
-  difference: Object.freeze({ label: 'Difference', colorClass: 'bg-red-100 text-red-800' }),
-  notMapped: Object.freeze({ label: 'Not mapped', colorClass: 'bg-slate-200 text-slate-700' }),
+  tied: Object.freeze({ label: 'Tied out', colorClass: 'bg-success-soft text-success' }),
+  difference: Object.freeze({ label: 'Difference', colorClass: 'bg-danger-soft text-danger' }),
+  notMapped: Object.freeze({ label: 'Not mapped', colorClass: 'bg-neutral-soft text-neutral' }),
 })
 export const AGING_TOTAL_LABEL = 'Aging total (all students)'
 export const NOT_MAPPED_MESSAGE = 'AR – Students is not mapped, so the GL balance cannot be compared.'

@@ -6,7 +6,7 @@ const SELECT_ID_PREFIX = 'posting-purpose-'
 const ERROR_ID_SUFFIX = '-error'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 defineProps({
   group: { type: String, required: true },
@@ -58,7 +58,7 @@ function buildErrorId(purpose) {
         <p
           v-if="getPurposeError(fieldErrors, postingMapping.purpose)"
           :id="buildErrorId(postingMapping.purpose)"
-          class="mt-1 text-xs text-red-700"
+          class="mt-1 text-xs text-danger"
         >
           {{ getPurposeError(fieldErrors, postingMapping.purpose) }}
         </p>

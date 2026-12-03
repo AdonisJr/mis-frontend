@@ -28,10 +28,10 @@ describe('formatJournalNumber', () => {
 
 describe('getJournalStatusChip', () => {
   it('maps the four display statuses and drops unknown ones', () => {
-    expect(getJournalStatusChip('draft')).toEqual({ label: 'Draft', colorClass: 'bg-slate-200 text-slate-700' })
-    expect(getJournalStatusChip('posted').colorClass).toBe('bg-green-100 text-green-800')
-    expect(getJournalStatusChip('reversed').colorClass).toBe('bg-red-100 text-red-800')
-    expect(getJournalStatusChip('reversal').colorClass).toBe('bg-amber-100 text-amber-800')
+    expect(getJournalStatusChip('draft')).toEqual({ label: 'Draft', colorClass: 'bg-neutral-soft text-neutral' })
+    expect(getJournalStatusChip('posted').colorClass).toBe('bg-success-soft text-success')
+    expect(getJournalStatusChip('reversed').colorClass).toBe('bg-danger-soft text-danger')
+    expect(getJournalStatusChip('reversal').colorClass).toBe('bg-warning-soft text-warning')
     expect(getJournalStatusChip('other')).toBeNull()
     expect(getJournalStatusChip('toString')).toBeNull()
     expect(getJournalStatusChip(null)).toBeNull()
@@ -50,7 +50,7 @@ describe('entry flags', () => {
 
 describe('getJournalSourceChip', () => {
   it('maps the three sources and drops unknown or null ones', () => {
-    expect(getJournalSourceChip('manual')).toEqual({ label: 'Manual', colorClass: 'bg-slate-200 text-slate-700' })
+    expect(getJournalSourceChip('manual')).toEqual({ label: 'Manual', colorClass: 'bg-neutral-soft text-neutral' })
     expect(getJournalSourceChip('assessment')).toEqual({ label: 'Assessment', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('payment')).toEqual({ label: 'Payment', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('refund')).toBeNull()

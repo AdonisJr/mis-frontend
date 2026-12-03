@@ -210,7 +210,7 @@ onBeforeUnmount(cancelPendingSearch)
         @update:status="changeStatus"
         @update:search="updateSearchInput"
       />
-      <p v-if="dateRangeError" role="alert" class="border-b border-line px-4 py-2 text-xs text-red-700">
+      <p v-if="dateRangeError" role="alert" class="border-b border-line px-4 py-2 text-xs text-danger">
         {{ dateRangeError }}
       </p>
       <div class="flex items-baseline justify-between gap-3 border-b border-line px-4 py-3">
@@ -236,7 +236,7 @@ onBeforeUnmount(cancelPendingSearch)
         <template #cell-student="{ row }">
           <RouterLink
             :to="{ name: STUDENT_LEDGER_ROUTE_NAME, params: { schoolYearId: row.school_year_id, studentId: row.student.id } }"
-            class="block rounded-md focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+            class="block rounded-md focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
           >
             <span class="block max-w-60 truncate font-semibold text-accent hover:underline">
               {{ formatEnrollmentStudentName(row.student) }}

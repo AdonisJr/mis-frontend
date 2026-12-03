@@ -115,7 +115,7 @@ onMounted(loadTrialBalance)
       <template #cell-code="{ row }">
         <RouterLink
           :to="buildLedgerLinkTarget(row.accountId, filters.asOf)"
-          class="rounded-md font-mono text-xs font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+          class="rounded-md font-mono text-xs font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
         >
           {{ row.code }}
         </RouterLink>

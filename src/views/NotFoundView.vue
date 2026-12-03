@@ -14,7 +14,7 @@ const authStore = useAuthStore()
     <p class="mt-1 text-sm text-ink-muted">{{ NOT_FOUND_MESSAGE }}</p>
     <router-link
       :to="{ name: authStore.landingRouteName }"
-      class="mt-4 inline-block rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+      class="mt-4 inline-block rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
     >
       {{ LANDING_LINK_LABEL }}
     </router-link>

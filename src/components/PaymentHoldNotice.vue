@@ -4,7 +4,7 @@ import { HOLD_NOTICE_TITLE, REGISTRAR_HOLD_TEXT } from '@/utils/paymentHoldDispl
 
 const GRANT_LABEL = 'Grant promissory note'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 defineProps({
   rows: { type: Array, required: true },
@@ -23,7 +23,7 @@ function buildGrantLabel(noticeRow) {
 <template>
   <div role="alert" class="rounded-lg border border-line bg-surface p-3">
     <div class="flex items-center gap-2">
-      <TriangleAlert :size="16" class="text-amber-800" aria-hidden="true" />
+      <TriangleAlert :size="16" class="text-warning" aria-hidden="true" />
       <p class="text-sm font-bold text-ink">{{ HOLD_NOTICE_TITLE }}</p>
     </div>
     <p v-if="summaryText !== ''" class="mt-1 text-sm text-ink">{{ summaryText }}</p>

@@ -7,7 +7,7 @@ import { MY_CLASS_COLUMNS } from '@/utils/classListDisplay.js'
 const LINK_LABEL = 'Class list'
 const RECORD_LINK_LABEL = 'Class record'
 const LINK_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
 
 defineProps({
   rows: { type: Array, required: true },

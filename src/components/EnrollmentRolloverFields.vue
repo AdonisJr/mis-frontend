@@ -12,9 +12,9 @@ const LOADING_TEXT = 'Loading students…'
 const NO_STUDENTS_TEXT = 'No enrolled students in this section for this term.'
 const NO_TARGET_TEXT = 'None'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const CHECKBOX_CLASS =
-  'mt-0.5 size-4 rounded border-line accent-accent focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed'
+  'mt-0.5 size-4 rounded border-line accent-accent focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -85,7 +85,7 @@ function getFieldId(fieldKey) {
         </div>
       </dl>
 
-      <p v-if="blockReason !== ''" role="alert" class="text-xs text-red-700">{{ blockReason }}</p>
+      <p v-if="blockReason !== ''" role="alert" class="text-xs text-danger">{{ blockReason }}</p>
 
       <fieldset>
         <legend class="mb-1 text-sm font-semibold text-ink">Students ({{ selectedIds.length }} ticked)</legend>

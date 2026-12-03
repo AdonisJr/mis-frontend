@@ -9,12 +9,12 @@ import {
 } from '@/utils/mobileAccountDisplay.js'
 
 const UNLINK_ACTION = 'unlink'
-const UNLINK_BUTTON = Object.freeze({ action: UNLINK_ACTION, label: 'Unlink', icon: Unlink, textClass: 'text-red-700' })
+const UNLINK_BUTTON = Object.freeze({ action: UNLINK_ACTION, label: 'Unlink', icon: Unlink, textClass: 'text-danger' })
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const ROW_ACTION_BUTTONS = Object.freeze({
   [MOBILE_ACCOUNT_ACTION_RESET]: Object.freeze({ label: 'Reset password', icon: KeyRound, textClass: 'text-ink' }),
-  [MOBILE_ACCOUNT_ACTION_DEACTIVATE]: Object.freeze({ label: 'Deactivate', icon: UserX, textClass: 'text-red-700' }),
+  [MOBILE_ACCOUNT_ACTION_DEACTIVATE]: Object.freeze({ label: 'Deactivate', icon: UserX, textClass: 'text-danger' }),
   [MOBILE_ACCOUNT_ACTION_REACTIVATE]: Object.freeze({ label: 'Reactivate', icon: UserCheck, textClass: 'text-ink' }),
 })
 

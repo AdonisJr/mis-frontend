@@ -13,7 +13,7 @@ const FIELD_ID_PREFIX = 'fee-item-'
 const OPTIONAL_SUFFIX = ' (optional)'
 const SELECT_PLACEHOLDER = 'Select…'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -63,7 +63,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(NAME_FIELD)"
         @input="updateField(NAME_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(NAME_FIELD) }}
       </p>
     </div>
@@ -86,7 +86,7 @@ function getDescribedBy(fieldKey) {
           {{ categoryOption.label }}
         </option>
       </select>
-      <p v-if="getFieldError(CATEGORY_FIELD)" :id="getErrorId(CATEGORY_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(CATEGORY_FIELD)" :id="getErrorId(CATEGORY_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(CATEGORY_FIELD) }}
       </p>
     </div>
@@ -106,7 +106,7 @@ function getDescribedBy(fieldKey) {
         :aria-describedby="getDescribedBy(DESCRIPTION_FIELD)"
         @input="updateField(DESCRIPTION_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(DESCRIPTION_FIELD)" :id="getErrorId(DESCRIPTION_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(DESCRIPTION_FIELD)" :id="getErrorId(DESCRIPTION_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(DESCRIPTION_FIELD) }}
       </p>
     </div>

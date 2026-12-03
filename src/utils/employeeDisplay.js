@@ -2,8 +2,8 @@ import { EMPLOYEE_ROLE_OPTIONS } from '@/utils/employeeForm.js'
 
 export const NO_CONTACT_TEXT = '—'
 export const ROLE_CHIP_CLASS = 'rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-bold text-accent'
-export const ACTIVE_CHIP = Object.freeze({ label: 'Active', colorClass: 'bg-green-100 text-green-800' })
-export const INACTIVE_CHIP = Object.freeze({ label: 'Inactive', colorClass: 'bg-slate-200 text-slate-700' })
+export const ACTIVE_CHIP = Object.freeze({ label: 'Active', colorClass: 'bg-success-soft text-success' })
+export const INACTIVE_CHIP = Object.freeze({ label: 'Inactive', colorClass: 'bg-neutral-soft text-neutral' })
 
 function isEmployeeObject(employee) {
   return employee !== null && typeof employee === 'object'

@@ -8,10 +8,10 @@ const NO_SCORE_TEXT = '—'
 const SHIFT_TAB_KEY = 'Shift+Tab'
 const TAB_KEY = 'Tab'
 const ESCAPE_KEY = 'Escape'
-const BLANK_CLASS = 'bg-amber-100'
-const ERROR_CLASS = 'border-red-600'
+const BLANK_CLASS = 'bg-warning-soft'
+const ERROR_CLASS = 'border-danger'
 const INPUT_CLASS =
-  'w-16 rounded-md border border-line bg-surface px-2 py-1 text-right text-sm tabular-nums text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 print:hidden'
+  'w-16 rounded-md border border-line bg-surface px-2 py-1 text-right text-sm tabular-nums text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 print:hidden'
 
 const props = defineProps({
   columnGroups: { type: Array, required: true },
@@ -146,7 +146,7 @@ function onCellKeydown(keyboardEvent, cellPosition) {
           <th
             :colspan="columnCount"
             scope="rowgroup"
-            class="border-t border-line bg-page px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted"
+            class="border-t border-line bg-parchment px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider text-ink-muted"
           >
             {{ leftGroupLabel }}
           </th>

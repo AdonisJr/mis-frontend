@@ -10,7 +10,7 @@ const TEACHER_ERROR_ID = 'class-teacher_id-error'
 const TEACHER_PLACEHOLDER = 'Select a teacher'
 const CLASS_SUMMARY_SEPARATOR = ' · '
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -40,8 +40,8 @@ function updateTeacher(teacherId) {
   <div class="space-y-4">
     <div>
       <p class="text-sm font-semibold text-ink">{{ classSummary }}</p>
-      <p v-if="entryError" class="mt-1 text-xs text-red-700">{{ entryError }}</p>
-      <p v-if="sectionError" class="mt-1 text-xs text-red-700">{{ sectionError }}</p>
+      <p v-if="entryError" class="mt-1 text-xs text-danger">{{ entryError }}</p>
+      <p v-if="sectionError" class="mt-1 text-xs text-danger">{{ sectionError }}</p>
     </div>
     <div>
       <label :for="TEACHER_FIELD_ID" class="mb-1 block text-sm font-semibold text-ink">Teacher</label>
@@ -59,7 +59,7 @@ function updateTeacher(teacherId) {
           {{ buildAdviserOptionLabel(teacher) }}
         </option>
       </select>
-      <p v-if="teacherError" :id="TEACHER_ERROR_ID" class="mt-1 text-xs text-red-700">{{ teacherError }}</p>
+      <p v-if="teacherError" :id="TEACHER_ERROR_ID" class="mt-1 text-xs text-danger">{{ teacherError }}</p>
     </div>
   </div>
 </template>

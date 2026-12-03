@@ -17,7 +17,7 @@ const SEARCH_INPUT_ID = 'assessment-search'
 const GRADE_LEVEL_FILTER_ID = 'assessment-grade-level-filter'
 const PLAN_FILTER_ID = 'assessment-plan-filter'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   schoolYearId: { type: String, required: true },

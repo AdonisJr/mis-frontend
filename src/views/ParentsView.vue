@@ -43,7 +43,7 @@ const SEARCH_PLACEHOLDER = 'Name or mobile number'
 const ALL_STATUSES_LABEL = 'All statuses'
 const CHIP_CLASS = 'rounded-full px-2.5 py-0.5 text-xs font-bold'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 function createEmptyPageMeta() {
   return { current_page: 1, last_page: 1, per_page: 15, total: 0 }

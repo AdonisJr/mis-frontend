@@ -8,7 +8,7 @@ const END_DATE_FIELD = 'end_date'
 const FIELD_ID_PREFIX = 'term-'
 const SELECT_PLACEHOLDER = 'Select…'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -63,7 +63,7 @@ function getDescribedBy(fieldKey) {
           {{ termOption.label }}
         </option>
       </select>
-      <p v-if="getFieldError(TERM_NUMBER_FIELD)" :id="getErrorId(TERM_NUMBER_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(TERM_NUMBER_FIELD)" :id="getErrorId(TERM_NUMBER_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(TERM_NUMBER_FIELD) }}
       </p>
     </div>
@@ -82,7 +82,7 @@ function getDescribedBy(fieldKey) {
           :aria-describedby="getDescribedBy(START_DATE_FIELD)"
           @input="updateField(START_DATE_FIELD, $event.target.value)"
         />
-        <p v-if="getFieldError(START_DATE_FIELD)" :id="getErrorId(START_DATE_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(START_DATE_FIELD)" :id="getErrorId(START_DATE_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(START_DATE_FIELD) }}
         </p>
       </div>
@@ -100,7 +100,7 @@ function getDescribedBy(fieldKey) {
           :aria-describedby="getDescribedBy(END_DATE_FIELD)"
           @input="updateField(END_DATE_FIELD, $event.target.value)"
         />
-        <p v-if="getFieldError(END_DATE_FIELD)" :id="getErrorId(END_DATE_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(END_DATE_FIELD)" :id="getErrorId(END_DATE_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(END_DATE_FIELD) }}
         </p>
       </div>

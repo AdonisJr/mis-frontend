@@ -12,9 +12,9 @@ const OPTIONAL_SUFFIX = ' (optional)'
 const LOCKED_ROLE_HINT = 'You cannot remove your own admin role.'
 const LOCKED_ROLE_HINT_ID = 'employee-locked-role-hint'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const CHECKBOX_CLASS =
-  'size-4 rounded-sm border-line accent-accent focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'size-4 rounded-sm border-line accent-accent focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -95,7 +95,7 @@ function getRolesDescribedBy() {
           :aria-describedby="getDescribedBy(NAME_FIELD)"
           @input="updateField(NAME_FIELD, $event.target.value)"
         />
-        <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(NAME_FIELD)" :id="getErrorId(NAME_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(NAME_FIELD) }}
         </p>
       </div>
@@ -115,7 +115,7 @@ function getRolesDescribedBy() {
           :aria-describedby="getDescribedBy(EMAIL_FIELD)"
           @input="updateField(EMAIL_FIELD, $event.target.value)"
         />
-        <p v-if="getFieldError(EMAIL_FIELD)" :id="getErrorId(EMAIL_FIELD)" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError(EMAIL_FIELD)" :id="getErrorId(EMAIL_FIELD)" class="mt-1 text-xs text-danger">
           {{ getFieldError(EMAIL_FIELD) }}
         </p>
       </div>
@@ -136,7 +136,7 @@ function getRolesDescribedBy() {
         :aria-describedby="getDescribedBy(CONTACT_FIELD)"
         @input="updateField(CONTACT_FIELD, $event.target.value)"
       />
-      <p v-if="getFieldError(CONTACT_FIELD)" :id="getErrorId(CONTACT_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(CONTACT_FIELD)" :id="getErrorId(CONTACT_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(CONTACT_FIELD) }}
       </p>
     </div>
@@ -163,7 +163,7 @@ function getRolesDescribedBy() {
       <p v-if="lockedRoles.length > 0" :id="LOCKED_ROLE_HINT_ID" class="mt-1 text-xs text-ink-muted">
         {{ LOCKED_ROLE_HINT }}
       </p>
-      <p v-if="getFieldError(ROLES_FIELD)" :id="getErrorId(ROLES_FIELD)" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError(ROLES_FIELD)" :id="getErrorId(ROLES_FIELD)" class="mt-1 text-xs text-danger">
         {{ getFieldError(ROLES_FIELD) }}
       </p>
     </fieldset>

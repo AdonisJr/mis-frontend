@@ -15,7 +15,7 @@ const VALUE_MAX_LENGTH = 16
 const BASE_HINT = 'Tuition = the tuition fees of the schedule; Total = every fee category.'
 const STAGES_HINT = 'At least one.'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 const props = defineProps({
   modelValue: { type: Object, required: true },
@@ -75,7 +75,7 @@ function toggleStage(stage) {
         :aria-describedby="getDescribedBy('name')"
         @input="updateField('name', $event.target.value)"
       />
-      <p v-if="getFieldError('name')" :id="getErrorId('name')" class="mt-1 text-xs text-red-700">{{ getFieldError('name') }}</p>
+      <p v-if="getFieldError('name')" :id="getErrorId('name')" class="mt-1 text-xs text-danger">{{ getFieldError('name') }}</p>
     </div>
 
     <div>
@@ -93,7 +93,7 @@ function toggleStage(stage) {
         :aria-describedby="getDescribedBy('description')"
         @input="updateField('description', $event.target.value)"
       ></textarea>
-      <p v-if="getFieldError('description')" :id="getErrorId('description')" class="mt-1 text-xs text-red-700">
+      <p v-if="getFieldError('description')" :id="getErrorId('description')" class="mt-1 text-xs text-danger">
         {{ getFieldError('description') }}
       </p>
     </div>
@@ -112,7 +112,7 @@ function toggleStage(stage) {
         <option value="" disabled>{{ SELECT_PLACEHOLDER }}</option>
         <option v-for="option in DISCOUNT_SOURCE_OPTIONS" :key="option.value" :value="option.value">{{ option.label }}</option>
       </select>
-      <p v-if="getFieldError('source')" :id="getErrorId('source')" class="mt-1 text-xs text-red-700">{{ getFieldError('source') }}</p>
+      <p v-if="getFieldError('source')" :id="getErrorId('source')" class="mt-1 text-xs text-danger">{{ getFieldError('source') }}</p>
     </div>
 
     <div class="grid gap-3 sm:grid-cols-2">
@@ -130,7 +130,7 @@ function toggleStage(stage) {
           <option value="" disabled>{{ SELECT_PLACEHOLDER }}</option>
           <option v-for="option in VALUE_TYPE_OPTIONS" :key="option.value" :value="option.value">{{ option.label }}</option>
         </select>
-        <p v-if="getFieldError('value_type')" :id="getErrorId('value_type')" class="mt-1 text-xs text-red-700">
+        <p v-if="getFieldError('value_type')" :id="getErrorId('value_type')" class="mt-1 text-xs text-danger">
           {{ getFieldError('value_type') }}
         </p>
       </div>
@@ -155,7 +155,7 @@ function toggleStage(stage) {
           />
           <span v-if="modelValue.value_type === VALUE_TYPE_PERCENT" class="text-sm text-ink-muted">%</span>
         </div>
-        <p v-if="getFieldError('value')" :id="getErrorId('value')" class="mt-1 text-xs text-red-700">{{ getFieldError('value') }}</p>
+        <p v-if="getFieldError('value')" :id="getErrorId('value')" class="mt-1 text-xs text-danger">{{ getFieldError('value') }}</p>
       </div>
     </div>
 
@@ -174,7 +174,7 @@ function toggleStage(stage) {
         <option v-for="option in DISCOUNT_BASE_OPTIONS" :key="option.value" :value="option.value">{{ option.label }}</option>
       </select>
       <p class="mt-1 text-xs text-ink-muted">{{ BASE_HINT }}</p>
-      <p v-if="getFieldError('base')" :id="getErrorId('base')" class="mt-1 text-xs text-red-700">{{ getFieldError('base') }}</p>
+      <p v-if="getFieldError('base')" :id="getErrorId('base')" class="mt-1 text-xs text-danger">{{ getFieldError('base') }}</p>
     </div>
 
     <fieldset :aria-describedby="getStagesError() ? getErrorId('stages') : undefined">
@@ -185,14 +185,14 @@ function toggleStage(stage) {
             type="checkbox"
             :checked="modelValue.stages.includes(option.value)"
             :disabled="isDisabled"
-            class="size-4 rounded border-line text-accent focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1"
+            class="size-4 rounded border-line text-accent focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
             @change="toggleStage(option.value)"
           />
           {{ option.label }}
         </label>
       </div>
       <p class="mt-1 text-xs text-ink-muted">{{ STAGES_HINT }}</p>
-      <p v-if="getStagesError()" :id="getErrorId('stages')" class="mt-1 text-xs text-red-700">{{ getStagesError() }}</p>
+      <p v-if="getStagesError()" :id="getErrorId('stages')" class="mt-1 text-xs text-danger">{{ getStagesError() }}</p>
     </fieldset>
   </div>
 </template>

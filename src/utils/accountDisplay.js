@@ -67,7 +67,7 @@ export const ACCOUNT_COLUMNS = Object.freeze([
   Object.freeze({ key: 'is_active', label: 'Status' }),
 ])
 
-export const CONTRA_CHIP = Object.freeze({ label: 'Contra', colorClass: 'bg-slate-200 text-slate-700' })
+export const CONTRA_CHIP = Object.freeze({ label: 'Contra', colorClass: 'bg-neutral-soft text-neutral' })
 
 function isAccountObject(account) {
   return account !== null && typeof account === 'object'

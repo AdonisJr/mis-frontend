@@ -13,7 +13,7 @@ const SCHOOL_YEAR_FILTER_ID = 'fee-schedule-school-year-filter'
 const GRADE_LEVEL_FILTER_ID = 'fee-schedule-grade-level-filter'
 const PROGRAM_FILTER_ID = 'fee-schedule-program-filter'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 defineProps({
   schoolYearId: { type: String, required: true },

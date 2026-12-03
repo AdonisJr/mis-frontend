@@ -14,7 +14,7 @@ defineProps({
   <article class="bg-surface text-ink">
     <header class="mb-4 border-b border-line pb-3 text-center">
       <p class="text-sm font-bold">{{ schoolName }}</p>
-      <h2 class="text-lg font-bold">{{ SHEET_TITLE }}</h2>
+      <h2 class="font-display text-lg font-semibold">{{ SHEET_TITLE }}</h2>
     </header>
     <dl class="mb-4 grid grid-cols-2 gap-x-6 gap-y-1 text-sm">
       <div v-for="headerItem in reportCard.headerItems" :key="headerItem.key" class="flex gap-2">
@@ -25,7 +25,7 @@ defineProps({
     <section v-for="block in reportCard.blocks" :key="block.title" class="mb-4 break-inside-avoid">
       <h3 class="mb-1 text-sm font-bold">{{ block.title }}</h3>
       <table class="w-full text-left text-sm">
-        <thead class="bg-page">
+        <thead class="bg-parchment">
           <tr>
             <th scope="col" :class="HEADER_CELL_CLASS">Subject</th>
             <th

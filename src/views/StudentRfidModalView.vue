@@ -33,12 +33,12 @@ const CONFIRM_REPLACE = 'replace'
 const CONFIRM_UNASSIGN = 'unassign'
 
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 const DANGER_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-red-700 hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
-const NO_CARD_CHIP_CLASS = 'rounded-full bg-slate-200 px-2.5 py-0.5 text-xs font-bold text-slate-700'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-danger hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+const NO_CARD_CHIP_CLASS = 'rounded-full bg-neutral-soft px-2.5 py-0.5 text-xs font-bold text-neutral'
 
 const props = defineProps({
   student: { type: Object, default: null },
@@ -291,7 +291,7 @@ onBeforeUnmount(endScanSession)
         :countdown-text="countdownText"
         :scanned-uid="scannedUid"
       />
-      <p v-if="conflictMessage" role="alert" class="text-xs text-red-700">{{ conflictMessage }}</p>
+      <p v-if="conflictMessage" role="alert" class="text-xs text-danger">{{ conflictMessage }}</p>
     </div>
     <template #footer>
       <button v-if="hasCurrentCard" type="button" :class="DANGER_BUTTON_CLASS" @click="requestUnassign">Unassign</button>

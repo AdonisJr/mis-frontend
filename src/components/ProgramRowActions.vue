@@ -2,7 +2,7 @@
 import { Pencil, Power, PowerOff, Trash2 } from '@lucide/vue'
 
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 defineProps({
   program: { type: Object, required: true },
@@ -27,7 +27,7 @@ const emit = defineEmits(['edit', 'deactivate', 'reactivate', 'delete'])
       v-if="program.is_active"
       type="button"
       :class="SECONDARY_BUTTON_CLASS"
-      class="text-red-700"
+      class="text-danger"
       :aria-label="`Deactivate ${program.code}`"
       @click="emit('deactivate')"
     >
@@ -48,7 +48,7 @@ const emit = defineEmits(['edit', 'deactivate', 'reactivate', 'delete'])
     <button
       type="button"
       :class="SECONDARY_BUTTON_CLASS"
-      class="text-red-700"
+      class="text-danger"
       :aria-label="`Delete ${program.code}`"
       @click="emit('delete')"
     >

@@ -20,7 +20,7 @@ const TEACHER_FILTER_ID = 'schedule-teacher-filter'
 const ROOM_FILTER_ID = 'schedule-room-filter'
 const TERM_FILTER_ID = 'schedule-term-filter'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 
 defineProps({
   mode: { type: String, required: true },

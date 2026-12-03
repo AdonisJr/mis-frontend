@@ -114,8 +114,8 @@ describe('status and history', () => {
       label: 'Submitted',
       text: 'Submitted by Ana Cruz on Nov 22, 2026',
     })
-    expect(submittedInfo.chipClass).toContain('green')
-    expect(draftInfo.chipClass).toContain('slate')
+    expect(submittedInfo.chipClass).toContain('success')
+    expect(draftInfo.chipClass).toContain('neutral')
     const historyRows = buildHistoryRows([
       { id: 1, action: 'submitted', reason: null, user: { name: 'Ana Cruz' }, created_at: '2026-11-22T08:00:00Z' },
       { id: 2, action: 'reopened', reason: 'Typo', user: { name: 'Reg Admin' }, created_at: '2026-11-23T08:00:00Z' },

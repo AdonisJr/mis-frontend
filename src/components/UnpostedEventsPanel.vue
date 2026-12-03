@@ -7,7 +7,7 @@ import { ALL_POSTED_TEXT, UNPOSTED_EVENT_COLUMNS } from '@/utils/unpostedEventsD
 
 const ROW_KEY = 'key'
 const PRIMARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-white hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md bg-accent px-3 py-1.5 text-sm font-semibold text-on-accent hover:bg-accent/90 focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   rows: { type: Array, default: () => [] },
@@ -34,8 +34,8 @@ const isPostDisabled = computed(() => isBusy.value || props.pageMeta.total === 0
     </div>
     <div v-if="postSummary" class="border-b border-line px-4 py-3 text-sm" aria-live="polite">
       <p v-if="postSummary.postedText" class="text-ink">{{ postSummary.postedText }}</p>
-      <p v-if="postSummary.failedText" class="font-semibold text-red-700">{{ postSummary.failedText }}</p>
-      <ul v-if="postSummary.failedLines.length > 0" class="list-disc pl-5 text-red-700">
+      <p v-if="postSummary.failedText" class="font-semibold text-danger">{{ postSummary.failedText }}</p>
+      <ul v-if="postSummary.failedLines.length > 0" class="list-disc pl-5 text-danger">
         <li v-for="failedLine in postSummary.failedLines" :key="failedLine.key">{{ failedLine.text }}</li>
       </ul>
     </div>

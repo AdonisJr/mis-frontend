@@ -5,8 +5,8 @@ import { findDateRangeError } from '@/utils/paymentSearch.js'
 export const AS_OF_INVALID_MESSAGE = 'Enter a valid as-of date.'
 export const ALL_FILTER_TEXT = 'All'
 export const BALANCED_CHIPS = Object.freeze({
-  balanced: Object.freeze({ label: 'Balanced', colorClass: 'bg-green-100 text-green-800' }),
-  outOfBalance: Object.freeze({ label: 'Out of balance', colorClass: 'bg-red-100 text-red-800' }),
+  balanced: Object.freeze({ label: 'Balanced', colorClass: 'bg-success-soft text-success' }),
+  outOfBalance: Object.freeze({ label: 'Out of balance', colorClass: 'bg-danger-soft text-danger' }),
 })
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/

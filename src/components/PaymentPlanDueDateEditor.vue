@@ -6,9 +6,9 @@ const EMPTY_TEXT = 'No installments: a Cash plan is paid in full upon enrollment
 const ADD_HINT = `Up to ${PAYMENT_PLAN_MAX_INSTALLMENTS} installments, earliest first.`
 const DUE_DATES_ERROR_ID = 'payment-plan-due-dates-error'
 const INPUT_CLASS =
-  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink tabular-nums focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:bg-page'
+  'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink tabular-nums focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'
 const SECONDARY_BUTTON_CLASS =
-  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-page focus-visible:outline-hidden focus-visible:ring-2 ring-accent ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
+  'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
 
 const props = defineProps({
   modelValue: { type: Array, required: true },
@@ -51,7 +51,7 @@ function getDateDescribedBy(dateIndex) {
 <template>
   <fieldset class="space-y-3">
     <legend class="mb-1 text-sm font-semibold text-ink">Installments</legend>
-    <p v-if="fieldErrors.due_dates" :id="DUE_DATES_ERROR_ID" class="text-xs text-red-700">{{ fieldErrors.due_dates[0] }}</p>
+    <p v-if="fieldErrors.due_dates" :id="DUE_DATES_ERROR_ID" class="text-xs text-danger">{{ fieldErrors.due_dates[0] }}</p>
     <p v-if="modelValue.length === 0" class="text-sm text-ink-muted">{{ EMPTY_TEXT }}</p>
     <div v-for="(dueDate, dateIndex) in modelValue" :key="dateIndex" class="flex items-start gap-2">
       <div class="min-w-0 flex-1">
@@ -70,14 +70,14 @@ function getDateDescribedBy(dateIndex) {
           :aria-describedby="getDateDescribedBy(dateIndex)"
           @input="changeDueDate(dateIndex, $event.target.value)"
         />
-        <p v-if="getDateError(dateIndex)" :id="getDateErrorId(dateIndex)" class="mt-1 text-xs text-red-700">
+        <p v-if="getDateError(dateIndex)" :id="getDateErrorId(dateIndex)" class="mt-1 text-xs text-danger">
           {{ getDateError(dateIndex) }}
         </p>
       </div>
       <button
         type="button"
         :class="SECONDARY_BUTTON_CLASS"
-        class="mt-5 text-red-700"
+        class="mt-5 text-danger"
         :disabled="isDisabled"
         :aria-label="`Remove installment ${dateIndex + 1}`"
         @click="removeDueDate(dateIndex)"
