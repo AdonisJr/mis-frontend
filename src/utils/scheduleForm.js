@@ -1,4 +1,10 @@
-import { getFirstFieldError, listSelectableRooms, toIdText, toRecordId } from '@/utils/sectionForm.js'
+import {
+  getFirstFieldError,
+  listSelectableAdvisers,
+  listSelectableRooms,
+  toIdText,
+  toRecordId,
+} from '@/utils/sectionForm.js'
 
 export const SCHOOL_DAYS = Object.freeze([1, 2, 3, 4, 5, 6])
 export const SCHOOL_DAY_START = '06:00'
@@ -18,6 +24,7 @@ const MINUTES_PER_HOUR = 60
 const TEACHER_REQUIRED_MESSAGE = 'Teacher is required.'
 const DAY_INVALID_MESSAGE = 'Choose a day from Monday to Saturday.'
 const END_BEFORE_START_MESSAGE = 'End must be after start.'
+const MEETING_TEACHER_REQUIRED_MESSAGE = 'Choose a teacher for this meeting.'
 
 function isRecordObject(record) {
   return record !== null && typeof record === 'object'
@@ -39,17 +46,32 @@ export function getDefaultMeetingRoomId(section) {
 }
 
 export function createEmptyMeeting(defaultRoomId) {
-  return { id: null, day: '', start_time: '', end_time: '', room_id: toIdText(defaultRoomId) }
+  return {
+    id: null,
+    day: '',
+    start_time: '',
+    end_time: '',
+    room_id: toIdText(defaultRoomId),
+    teacher_id: '',
+    has_teacher_override: false,
+  }
 }
 
 function buildFormMeeting(meeting) {
+  const teacherIdText = toIdText(meeting.teacher_id ?? meeting.teacher?.id)
   return {
     id: meeting.id ?? null,
     day: String(meeting.day ?? ''),
     start_time: meeting.start_time ?? '',
     end_time: meeting.end_time ?? '',
     room_id: toIdText(meeting.room_id ?? meeting.room?.id),
+    teacher_id: teacherIdText,
+    has_teacher_override: teacherIdText !== '',
   }
+}
+
+export function buildTeacherOverrideChanges(isOverridden) {
+  return { has_teacher_override: isOverridden === true, teacher_id: '' }
 }
 
 export function createClassForm(section, scheduleRow) {
@@ -89,6 +111,11 @@ function findTimeError(timeText, fieldKey) {
   return ''
 }
 
+function findMeetingTeacherError(meeting) {
+  if (meeting.has_teacher_override !== true) return ''
+  return toRecordId(meeting.teacher_id) === null ? MEETING_TEACHER_REQUIRED_MESSAGE : ''
+}
+
 function findMeetingFieldErrors(meeting) {
   const startError = findTimeError(meeting.start_time, 'start_time')
   const endError = findTimeError(meeting.end_time, 'end_time')
@@ -98,6 +125,7 @@ function findMeetingFieldErrors(meeting) {
     day: findDayError(meeting.day),
     start_time: startError,
     end_time: isOrderWrong ? END_BEFORE_START_MESSAGE : endError,
+    teacher_id: findMeetingTeacherError(meeting),
   }
 }
 
@@ -115,19 +143,44 @@ export function findClassFormErrors(formValues) {
   return Object.fromEntries([...teacherEntries, ...meetingEntries])
 }
 
-function buildMeetingPayload(meeting) {
-  return {
+function findOverrideTeacherId(meeting, mainTeacherId) {
+  if (meeting.has_teacher_override !== true) return null
+  const overrideTeacherId = toRecordId(meeting.teacher_id)
+  return overrideTeacherId === mainTeacherId ? null : overrideTeacherId
+}
+
+function buildMeetingPayload(meeting, mainTeacherId) {
+  const meetingPayload = {
     day: Number(meeting.day),
     start_time: meeting.start_time,
     end_time: meeting.end_time,
     room_id: toRecordId(meeting.room_id),
   }
+  const overrideTeacherId = findOverrideTeacherId(meeting, mainTeacherId)
+  if (overrideTeacherId === null) return meetingPayload
+  return { ...meetingPayload, teacher_id: overrideTeacherId }
 }
 
 export function buildUpdateClassPayload(formValues) {
+  const mainTeacherId = toRecordId(formValues.teacher_id)
   return {
-    teacher_id: toRecordId(formValues.teacher_id),
-    meetings: toMeetingList(formValues.meetings).map(buildMeetingPayload),
+    teacher_id: mainTeacherId,
+    meetings: toMeetingList(formValues.meetings).map((meeting) => buildMeetingPayload(meeting, mainTeacherId)),
+  }
+}
+
+function collapseMatchingOverride(meeting, mainTeacherId) {
+  const isSameAsMain =
+    meeting.has_teacher_override === true && mainTeacherId !== null && toRecordId(meeting.teacher_id) === mainTeacherId
+  return isSameAsMain ? { ...meeting, ...buildTeacherOverrideChanges(false) } : meeting
+}
+
+export function applyMainTeacher(formValues, teacherIdText) {
+  const mainTeacherId = toRecordId(teacherIdText)
+  return {
+    ...formValues,
+    teacher_id: teacherIdText,
+    meetings: toMeetingList(formValues?.meetings).map((meeting) => collapseMatchingOverride(meeting, mainTeacherId)),
   }
 }
 
@@ -149,6 +202,28 @@ export function listClassRoomOptions(activeRooms, roomsInUse) {
   return toMeetingList(roomsInUse).reduce((roomOptions, room) => listSelectableRooms(roomOptions, room), activeRoomList)
 }
 
+export function listOverrideTeacherOptions(activeTeachers, scheduleRow) {
+  const storedOverrideTeachers = toMeetingList(scheduleRow?.class?.meetings)
+    .map((meeting) => meeting?.teacher)
+    .filter(isRecordObject)
+  return storedOverrideTeachers.reduce(
+    (teacherOptions, teacher) => listSelectableAdvisers(teacherOptions, teacher),
+    Array.isArray(activeTeachers) ? activeTeachers : [],
+  )
+}
+
+export function listMeetingTeacherOptions(teacherOptions, mainTeacherIdText) {
+  if (!Array.isArray(teacherOptions)) return []
+  const mainTeacherId = toRecordId(mainTeacherIdText)
+  return teacherOptions.filter((teacher) => teacher.id !== mainTeacherId)
+}
+
+export function findTeacherOption(teacherOptions, teacherIdText) {
+  if (!Array.isArray(teacherOptions)) return null
+  const teacherId = toRecordId(teacherIdText)
+  return teacherOptions.find((teacher) => teacher.id === teacherId) ?? null
+}
+
 export function getMeetingErrors(fieldErrors, meetingIndex) {
   const meetingKey = `meetings.${meetingIndex}`
   return {
@@ -157,5 +232,6 @@ export function getMeetingErrors(fieldErrors, meetingIndex) {
     start_time: getFirstFieldError(fieldErrors, `${meetingKey}.start_time`),
     end_time: getFirstFieldError(fieldErrors, `${meetingKey}.end_time`),
     room_id: getFirstFieldError(fieldErrors, `${meetingKey}.room_id`),
+    teacher_id: getFirstFieldError(fieldErrors, `${meetingKey}.teacher_id`),
   }
 }

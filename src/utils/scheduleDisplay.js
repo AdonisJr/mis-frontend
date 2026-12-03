@@ -1,4 +1,4 @@
-import { SCHOOL_DAYS } from '@/utils/scheduleForm.js'
+import { SCHOOL_DAYS, toMinutesOfDay } from '@/utils/scheduleForm.js'
 import { NO_VALUE_LABEL, buildRoomLabel } from '@/utils/sectionDisplay.js'
 
 export const SCHOOL_DAY_LABELS = Object.freeze(['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'])
@@ -27,6 +27,10 @@ const HOURS_PATTERN = /^\d+(\.\d{1,2})?$/
 const UNSCHEDULED_HOURS_TEXT = '0'
 const TIME_RANGE_SEPARATOR = '–'
 const SUMMARY_SEPARATOR = ' · '
+const OTHER_TEACHERS_PREFIX = ' +'
+const MEETING_HEADING_PREFIX = 'Meeting '
+const MEETING_WORD = 'meeting'
+const MEETINGS_WORD = 'meetings'
 
 const HOURS_STATUS_CHIPS = Object.freeze({
   [HOURS_STATUS_UNDER]: Object.freeze({ label: 'Under', colorClass: 'bg-warning-soft text-warning' }),
@@ -86,10 +90,38 @@ export function buildMeetingSummary(meeting) {
   return `${formatMeetingTime(meeting)}${SUMMARY_SEPARATOR}${buildRoomText(meeting?.room)}`
 }
 
+function countOtherMeetingTeachers(classRecord) {
+  const meetings = Array.isArray(classRecord?.meetings) ? classRecord.meetings : []
+  const otherTeacherIds = meetings
+    .map((meeting) => meeting?.teacher_id)
+    .filter((teacherId) => Number.isInteger(teacherId) && teacherId !== classRecord.teacher_id)
+  return new Set(otherTeacherIds).size
+}
+
 export function formatClassTeacher(scheduleRow) {
   const teacherName = scheduleRow?.class?.teacher?.name
   if (!isFilledText(teacherName)) return NOT_SCHEDULED_LABEL
-  return teacherName.trim()
+  const otherTeacherCount = countOtherMeetingTeachers(scheduleRow.class)
+  if (otherTeacherCount === 0) return teacherName.trim()
+  return `${teacherName.trim()}${OTHER_TEACHERS_PREFIX}${otherTeacherCount}`
+}
+
+function getMeetingTeacherName(meeting, classRecord) {
+  return meeting?.teacher?.name ?? classRecord?.teacher?.name ?? ''
+}
+
+export function buildMeetingRowHeading(meeting, meetingIndex) {
+  const headingText = `${MEETING_HEADING_PREFIX}${meetingIndex + 1}`
+  const isIncomplete =
+    getDayShortLabel(meeting?.day) === '' ||
+    toMinutesOfDay(meeting?.start_time) === null ||
+    toMinutesOfDay(meeting?.end_time) === null
+  if (isIncomplete) return headingText
+  return `${headingText}${SUMMARY_SEPARATOR}${formatMeetingTime(meeting)}`
+}
+
+export function formatMeetingCount(meetingCount) {
+  return `${meetingCount} ${meetingCount === 1 ? MEETING_WORD : MEETINGS_WORD}`
 }
 
 export function listScheduleRows(sectionTimetable) {
@@ -131,12 +163,11 @@ function buildEntryBase(meeting) {
 }
 
 function buildClassEntries(classRecord) {
-  const teacherName = classRecord.teacher?.name ?? ''
   const meetings = Array.isArray(classRecord.meetings) ? classRecord.meetings : []
   return meetings.map((meeting) => ({
     ...buildEntryBase(meeting),
     title: classRecord.subject?.code ?? '',
-    subtitle: `${teacherName}${SUMMARY_SEPARATOR}${buildRoomText(meeting.room)}`,
+    subtitle: `${getMeetingTeacherName(meeting, classRecord)}${SUMMARY_SEPARATOR}${buildRoomText(meeting.room)}`,
   }))
 }
 
@@ -151,12 +182,21 @@ function buildMeetingTitle(meeting) {
   return `${meeting.class?.subject?.code ?? ''}${SUMMARY_SEPARATOR}${meeting.class?.section?.name ?? ''}`
 }
 
+function hasOtherMeetingTeacher(meeting) {
+  return Number.isInteger(meeting?.teacher?.id) && meeting.teacher.id !== meeting.class?.teacher?.id
+}
+
+function buildTeacherEntrySubtitle(meeting) {
+  if (!hasOtherMeetingTeacher(meeting)) return buildRoomText(meeting.room)
+  return `${meeting.teacher.name}${SUMMARY_SEPARATOR}${buildRoomText(meeting.room)}`
+}
+
 export function buildTeacherTimetableEntries(meetings) {
   if (!Array.isArray(meetings)) return []
   return meetings.map((meeting) => ({
     ...buildEntryBase(meeting),
     title: buildMeetingTitle(meeting),
-    subtitle: buildRoomText(meeting.room),
+    subtitle: buildTeacherEntrySubtitle(meeting),
   }))
 }
 
@@ -165,6 +205,6 @@ export function buildRoomTimetableEntries(meetings) {
   return meetings.map((meeting) => ({
     ...buildEntryBase(meeting),
     title: buildMeetingTitle(meeting),
-    subtitle: meeting.class?.teacher?.name ?? '',
+    subtitle: getMeetingTeacherName(meeting, meeting.class),
   }))
 }
