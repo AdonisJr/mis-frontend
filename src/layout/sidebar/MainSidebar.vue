@@ -71,7 +71,7 @@ defineExpose({ focusCloseButton })
         <X :size="18" aria-hidden="true" />
       </button>
     </div>
-    <nav aria-label="Main" class="flex-1 overflow-y-auto px-2 py-2">
+    <nav aria-label="Main" class="scrollbar-on-dark flex-1 overflow-y-auto px-2 py-2">
       <template v-for="navRow in navRows" :key="navRow.key">
         <p
           v-if="navRow.kind === NAV_ROW_HEADING"
