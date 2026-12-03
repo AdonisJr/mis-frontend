@@ -130,7 +130,7 @@ src/
                         Logout emit), EmptyState.vue ("Coming in a later ticket"), SchoolEmblem.vue (placeholder SRPHS seal in currentColor, no props), LoginHeroPanel.vue (Login photo panel; prop schoolName), DashboardWelcomeBanner.vue (greeting + date over the campus photo; props greeting, dateLabel) (mis-40);
                         reusable, no service/store imports: DataTable.vue (columns/rows/rowKey/emptyText/
                         isLoading, cell-<key> + actions slots; DataTableRow.vue is internal), modal/Modal.vue
-                        (isOpen/title, close emit, default + footer slots, document-level Escape, focus
+                        (isOpen/title, size md | lg (max-w-md / max-w-2xl), close emit, default + footer slots, document-level Escape, focus
                         trap/return), modal/ConfirmDialog.vue (on Modal; confirm/cancel emits; default slot after the message (mis-25));
                         SchoolYearFormFields.vue (name/start/end/term type/description with 422 field errors; term type locked when terms_count > 0),
                         SchoolYearBadge.vue (top-bar "SY 2026–2027" / "SY 2026–2027 · 1st Sem" / "No active SY")
@@ -189,7 +189,7 @@ src/
                         PaymentHoldFilterBar.vue (note status, school year, search),
                         SubjectFilterBar.vue (search + Type "All types" + Status "All statuses"), SubjectFormFields.vue (code/name/type/weight group/weekly hours/description with 422 errors, no is_active; the weight-group select lists only the groups that fit the type and a type change clears an unfit group (mis-25)),
                         SubjectRowActions.vue (Edit / Deactivate or Reactivate, emits only), CurriculumFilterBar.vue (School year + Grade level + Strand and Term for SHS only),
-                        CurriculumRowActions.vue (Move up / Move down / Remove, emits only), CurriculumAddFields.vue (group label + subject select), CurriculumCopyFields.vue
+                        CurriculumRowActions.vue (Move up / Move down / Remove, emits only), CurriculumSubjectPicker.vue (search, select all / per type group, checkbox rows with hours), CurriculumCopyFields.vue
                         (source year, copy-into label; shows only source_school_year_id errors), CurriculumCopyResult.vue (copied + skipped texts)
                         ScheduleFilterBar.vue (School year + Section, Teacher or Room by mode + Term for SHS sections and teacher/room modes), ClassScheduleList.vue (subject rows: teacher, meeting lines, hours chip;
                         Schedule / Edit / Delete, emits only), HoursIndicator.vue (scheduled / required hours + Under/Exact/Over chip), ClassFormFields.vue (read-only class line + Teacher select),
@@ -246,7 +246,7 @@ src/
                         SubjectsView (/subjects, all staff, Academics; writes admin + registrar, cashier read-only) — paginated subject table, search, type + status filters, add/edit, deactivate/reactivate;
                         CurriculumView (/curriculum, all staff, Academics; writes admin + registrar, cashier read-only) — school year (active, else newest) + grade level (JHS/SHS) + strand and term (SHS) pickers,
                         subject table with total weekly hours, Add subject, Remove, Move up/down (sequential per-entry PUTs, reload after), Copy from previous year;
-                        CurriculumAddModalView (embedded in CurriculumView, not routed: add picker loads GET /subjects/active on every open) and
+                        CurriculumAddModalView (embedded in CurriculumView, not routed: multi-select picker loads GET /subjects/active on every open, adds one POST per subject in list order with progress, emits changed on partial failure) and
                         CurriculumCopyModalView (embedded in CurriculumView, not routed: preselects the previous year, a target-year 422 shows as a toast) (mis-21);
                         ClassSchedulesView (/class-schedules, admin + registrar, Academics) — Section / Teacher / Room tabs, school year (active, else newest) + section or teacher or room + term filters, section mode lists the curriculum subjects with teacher, meetings and hours chip and Schedule / Edit / Delete (ConfirmDialog), every mode shows the Week grid;
                         ClassFormModalView (embedded in ClassSchedulesView, not routed: teacher + meeting editor saved as one set, 422 meetings.{i} errors under each meeting, 404 closes and reloads) (mis-23);
@@ -323,7 +323,7 @@ src/
                         code 20, name 150, hours 0.5-40 in steps of 0.5, description 500; payload without is_active), subjectSearch.js (filters → page/search/type/status params),
                         curriculumForm.js (JHS/SHS groups, filters as strings, term/strand clearing, group fields without program/term keys for JHS, pickable subjects, add rule + payload,
                         previous school year), curriculumOrder.js (move up/down: swap two distinct integer orders, else renumber 1..n and send changed rows),
-                        curriculumTotals.js (group key and server total lookup), curriculumDisplay.js (columns, option/remove texts, copy result + toast text)
+                        curriculumTotals.js (group key and server total lookup), curriculumPicker.js (search, type groups, select-all state, hour sum in tenths, payloads with running sort order, picker labels), curriculumDisplay.js (columns, option/remove texts, copy result + toast text)
                         scheduleForm.js (days 1–6, bounds 06:00–18:00, 5-minute step, class form from a schedule row, meeting rules keyed meetings.{i}.{field}, payloads without meeting ids, room/teacher options keeping stale ones),
                         scheduleDisplay.js (day labels, columns, hours chip + text, meeting summaries, schedule rows, timetable entries for section/teacher/room), scheduleSearch.js (modes, filters → timetable request,
                         year change clears section + term), timetableLayout.js (time axis, Mon–Sat columns, overlap lanes) (mis-23),

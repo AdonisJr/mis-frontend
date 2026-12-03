@@ -299,7 +299,7 @@ onMounted(loadOptions)
         </button>
         <button type="button" :class="PRIMARY_BUTTON_CLASS" :disabled="!canAdd" @click="openAdd">
           <Plus :size="16" aria-hidden="true" />
-          Add subject
+          Add subjects
         </button>
       </div>
     </div>
@@ -363,6 +363,7 @@ onMounted(loadOptions)
     :group-label="groupLabel"
     @close="closeAdd"
     @added="handleAdded"
+    @changed="loadEntries"
   />
 
   <CurriculumCopyModalView

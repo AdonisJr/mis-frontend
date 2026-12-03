@@ -7,10 +7,12 @@ const TAB_KEY = 'Tab'
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 const CLOSE_LABEL = 'Close dialog'
+const SIZE_CLASSES = Object.freeze({ md: 'max-w-md', lg: 'max-w-2xl' })
 
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
   title: { type: String, required: true },
+  size: { type: String, default: 'md', validator: (sizeName) => ['md', 'lg'].includes(sizeName) },
 })
 
 const emit = defineEmits(['close'])
@@ -94,7 +96,8 @@ onBeforeUnmount(() => {
         aria-modal="true"
         :aria-labelledby="titleId"
         tabindex="-1"
-        class="w-full max-w-md max-h-full overflow-y-auto rounded-lg border border-line bg-surface outline-hidden"
+        :class="SIZE_CLASSES[size]"
+        class="w-full max-h-full overflow-y-auto rounded-lg border border-line bg-surface outline-hidden"
       >
         <div class="flex items-center justify-between border-b border-line px-4 py-3">
           <h2 :id="titleId" class="font-display text-base font-semibold text-ink">{{ title }}</h2>
@@ -108,7 +111,7 @@ onBeforeUnmount(() => {
           </button>
         </div>
         <div class="px-4 py-4"><slot /></div>
-        <div v-if="$slots.footer" class="flex justify-end gap-2 border-t border-line px-4 py-3">
+        <div v-if="$slots.footer" class="flex flex-wrap items-center justify-end gap-2 border-t border-line px-4 py-3">
           <slot name="footer" />
         </div>
       </div>

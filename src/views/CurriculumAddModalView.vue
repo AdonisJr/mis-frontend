@@ -2,24 +2,33 @@
 import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import Modal from '@/components/modal/Modal.vue'
-import CurriculumAddFields from '@/components/CurriculumAddFields.vue'
+import CurriculumSubjectPicker from '@/components/CurriculumSubjectPicker.vue'
 import { addCurriculumEntry } from '@/services/curriculumService.js'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { fetchActiveSubjects } from '@/services/subjectService.js'
+import { excludeUsedSubjects, listPickableSubjects } from '@/utils/curriculumForm.js'
 import {
-  buildAddEntryPayload,
-  excludeUsedSubjects,
-  findAddEntryErrors,
-  listPickableSubjects,
-} from '@/utils/curriculumForm.js'
+  buildAddButtonLabel,
+  buildAddEntryPayloads,
+  buildAddingLabel,
+  buildAddResultText,
+  buildSelectionSummary,
+  findAddEntriesErrors,
+  keepAvailableIds,
+  listSubjectIds,
+  pickSelectedSubjects,
+  sumWeeklyHoursText,
+} from '@/utils/curriculumPicker.js'
 
-const ADD_TITLE = 'Add subject'
+const ADD_TITLE = 'Add subjects'
 const ADD_FORM_ID = 'curriculum-add-form'
+const MODAL_SIZE = 'lg'
 const HTTP_UNPROCESSABLE_ENTITY = 422
+const PERCENT = 100
 
-const ADD_SUCCESS_MESSAGE = 'Subject added to the curriculum.'
-const ADD_FAILED_MESSAGE = 'Could not add the subject.'
+const ADD_FAILED_MESSAGE = 'Could not add the subjects.'
 const LOAD_FAILED_MESSAGE = 'Could not load the subjects.'
+const PROGRESS_LABEL = 'Adding subjects'
 
 const SECONDARY_BUTTON_CLASS =
   'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
@@ -33,13 +42,17 @@ const props = defineProps({
   groupLabel: { type: String, default: '' },
 })
 
-const emit = defineEmits(['close', 'added'])
+// changed: some subjects were added and some failed, so the parent refreshes while the modal stays open
+const emit = defineEmits(['close', 'added', 'changed'])
 
 const subjects = ref([])
-const subjectId = ref('')
+const selectedIds = ref([])
+const searchText = ref('')
 const fieldErrors = ref({})
 const isLoading = ref(false)
 const isSaving = ref(false)
+const doneCount = ref(0)
+const totalCount = ref(0)
 let loadRequestId = 0
 
 const toast = useToast()
@@ -47,19 +60,37 @@ const toast = useToast()
 const subjectOptions = computed(() =>
   excludeUsedSubjects(listPickableSubjects(subjects.value, props.gradeLevel), props.addRule),
 )
+const selectedSubjects = computed(() => pickSelectedSubjects(subjectOptions.value, selectedIds.value))
+const usedCount = computed(() => props.addRule?.usedSubjectIds?.length ?? 0)
+const summaryText = computed(() =>
+  buildSelectionSummary(selectedSubjects.value.length, sumWeeklyHoursText(selectedSubjects.value)),
+)
+const progressPercent = computed(() =>
+  totalCount.value === 0 ? 0 : Math.round((doneCount.value / totalCount.value) * PERCENT),
+)
+const submitLabel = computed(() =>
+  isSaving.value ? buildAddingLabel(doneCount.value, totalCount.value) : buildAddButtonLabel(selectedIds.value.length),
+)
+
+function isAuthError(error) {
+  const status = error?.response?.status
+  return status === HTTP_UNAUTHORIZED || status === HTTP_FORBIDDEN
+}
 
 function toastRequestError(error, fallbackMessage) {
-  const status = error.response?.status
   // http.js already toasted these (and ended the session on 401)
-  if (status === HTTP_UNAUTHORIZED || status === HTTP_FORBIDDEN) return
+  if (isAuthError(error)) return
   toast.error(error.response?.data?.message ?? fallbackMessage)
 }
 
 function resetModal() {
   subjects.value = []
-  subjectId.value = ''
+  selectedIds.value = []
+  searchText.value = ''
   fieldErrors.value = {}
   isSaving.value = false
+  doneCount.value = 0
+  totalCount.value = 0
 }
 
 function closeModal() {
@@ -67,8 +98,8 @@ function closeModal() {
   emit('close')
 }
 
-function updateSubjectId(nextSubjectId) {
-  subjectId.value = nextSubjectId
+function updateSelectedIds(nextSelectedIds) {
+  selectedIds.value = nextSelectedIds
   fieldErrors.value = {}
 }
 
@@ -87,27 +118,66 @@ async function loadSubjects() {
   }
 }
 
-function applyAddError(error) {
+// one request per subject, in order, so each row keeps its sort order; an auth error stops the rest
+async function addEach(chosenSubjects) {
+  const payloads = buildAddEntryPayloads(props.addRule, chosenSubjects)
+  const failedSubjects = []
+  let lastError = null
+  for (const [index, payload] of payloads.entries()) {
+    if (isAuthError(lastError)) {
+      failedSubjects.push(chosenSubjects[index])
+      continue
+    }
+    try {
+      await addCurriculumEntry(payload)
+    } catch (error) {
+      failedSubjects.push(chosenSubjects[index])
+      lastError = error
+    }
+    doneCount.value = index + 1
+  }
+  return { failedSubjects, lastError }
+}
+
+function applyAllFailed(error) {
   const validationErrors = error.response?.data?.errors
-  if (error.response?.status === HTTP_UNPROCESSABLE_ENTITY && validationErrors) fieldErrors.value = validationErrors
+  if (error.response?.status === HTTP_UNPROCESSABLE_ENTITY && validationErrors?.subject_id) {
+    fieldErrors.value = { subject_ids: validationErrors.subject_id }
+  }
   toastRequestError(error, ADD_FAILED_MESSAGE)
+}
+
+function finishAdd(addedCount, failedSubjects, lastError) {
+  if (failedSubjects.length === 0) {
+    toast.success(buildAddResultText(addedCount, failedSubjects))
+    emit('added')
+    return
+  }
+  selectedIds.value = listSubjectIds(failedSubjects)
+  if (addedCount === 0) return applyAllFailed(lastError)
+  toast.warning(buildAddResultText(addedCount, failedSubjects))
+  emit('changed')
 }
 
 async function submitAdd() {
   if (isSaving.value || isLoading.value || !props.addRule) return
-  fieldErrors.value = findAddEntryErrors(subjectId.value)
+  fieldErrors.value = findAddEntriesErrors(selectedIds.value)
   if (Object.keys(fieldErrors.value).length > 0) return
+  const chosenSubjects = selectedSubjects.value
+  doneCount.value = 0
+  totalCount.value = chosenSubjects.length
   isSaving.value = true
   try {
-    await addCurriculumEntry(buildAddEntryPayload(props.addRule, subjectId.value))
-    toast.success(ADD_SUCCESS_MESSAGE)
-    emit('added')
-  } catch (error) {
-    applyAddError(error)
+    const { failedSubjects, lastError } = await addEach(chosenSubjects)
+    finishAdd(chosenSubjects.length - failedSubjects.length, failedSubjects, lastError)
   } finally {
     isSaving.value = false
   }
 }
+
+watch(subjectOptions, (nextOptions) => {
+  selectedIds.value = keepAvailableIds(selectedIds.value, nextOptions)
+})
 
 watch(
   () => props.isOpen,
@@ -123,24 +193,46 @@ watch(
 </script>
 
 <template>
-  <Modal :is-open="isOpen" :title="ADD_TITLE" @close="closeModal">
-    <form :id="ADD_FORM_ID" novalidate class="space-y-4" @submit.prevent="submitAdd">
-      <CurriculumAddFields
-        :subject-id="subjectId"
+  <Modal :is-open="isOpen" :title="ADD_TITLE" :size="MODAL_SIZE" @close="closeModal">
+    <form :id="ADD_FORM_ID" novalidate @submit.prevent="submitAdd">
+      <CurriculumSubjectPicker
         :subject-options="subjectOptions"
+        :selected-ids="selectedIds"
+        :search-text="searchText"
         :group-label="groupLabel"
+        :used-count="usedCount"
         :field-errors="fieldErrors"
         :is-disabled="isSaving"
         :is-loading="isLoading"
-        @update:subject-id="updateSubjectId"
+        @update:selected-ids="updateSelectedIds"
+        @update:search-text="searchText = $event"
       />
     </form>
     <template #footer>
+      <div class="mr-auto flex min-w-0 items-center" aria-live="polite">
+        <div
+          v-if="isSaving"
+          role="progressbar"
+          :aria-label="PROGRESS_LABEL"
+          aria-valuemin="0"
+          :aria-valuemax="totalCount"
+          :aria-valuenow="doneCount"
+          class="h-1.5 w-32 overflow-hidden rounded-full bg-parchment"
+        >
+          <div class="h-full rounded-full bg-accent transition-[width]" :style="{ width: `${progressPercent}%` }" />
+        </div>
+        <p v-else class="text-sm text-ink-muted tabular-nums">{{ summaryText }}</p>
+      </div>
       <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" :disabled="isSaving" @click="closeModal">
         Cancel
       </button>
-      <button type="submit" :form="ADD_FORM_ID" :class="PRIMARY_BUTTON_CLASS" :disabled="isSaving || isLoading">
-        {{ isSaving ? 'Adding…' : 'Add' }}
+      <button
+        type="submit"
+        :form="ADD_FORM_ID"
+        :class="PRIMARY_BUTTON_CLASS"
+        :disabled="isSaving || isLoading || selectedIds.length === 0"
+      >
+        {{ submitLabel }}
       </button>
     </template>
   </Modal>
