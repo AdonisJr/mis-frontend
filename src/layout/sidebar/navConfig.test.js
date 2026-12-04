@@ -5,7 +5,10 @@ import {
   ATTENDANCE_RECORDS_ROUTE_NAME,
   ATTENDANCE_TODAY_ROUTE_NAME,
   CHART_OF_ACCOUNTS_ROUTE_NAME,
+  BANK_DEPOSITS_ROUTE_NAME,
   CLASS_SCHEDULES_ROUTE_NAME,
+  CLOSEOUTS_ROUTE_NAME,
+  DAY_END_ROUTE_NAME,
   CURRICULUM_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
   GENERAL_LEDGER_ROUTE_NAME,
@@ -115,11 +118,13 @@ describe('listVisibleNavItems', () => {
   })
 
   it('ends with the Accounting block after Payment holds', () => {
-    const accountingItems = NAV_ITEMS.slice(-8)
+    const accountingItems = NAV_ITEMS.slice(-10)
     expect(accountingItems.map((navItem) => navItem.routeName)).toEqual([
       CHART_OF_ACCOUNTS_ROUTE_NAME,
       JOURNAL_ENTRIES_ROUTE_NAME,
       GENERAL_LEDGER_ROUTE_NAME,
+      CLOSEOUTS_ROUTE_NAME,
+      BANK_DEPOSITS_ROUTE_NAME,
       POSTING_SETTINGS_ROUTE_NAME,
       TRIAL_BALANCE_ROUTE_NAME,
       INCOME_STATEMENT_ROUTE_NAME,
@@ -127,7 +132,7 @@ describe('listVisibleNavItems', () => {
       AR_AGING_ROUTE_NAME,
     ])
     expect(accountingItems.every((navItem) => navItem.group === 'Accounting')).toBe(true)
-    expect(NAV_ITEMS[NAV_ITEMS.length - 9].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
+    expect(NAV_ITEMS[NAV_ITEMS.length - 11].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
   })
 
   it('shows Journal entries and General ledger to admin and accountant only', () => {
@@ -168,6 +173,8 @@ describe('listVisibleNavItems', () => {
       CHART_OF_ACCOUNTS_ROUTE_NAME,
       JOURNAL_ENTRIES_ROUTE_NAME,
       GENERAL_LEDGER_ROUTE_NAME,
+      CLOSEOUTS_ROUTE_NAME,
+      BANK_DEPOSITS_ROUTE_NAME,
       POSTING_SETTINGS_ROUTE_NAME,
       TRIAL_BALANCE_ROUTE_NAME,
       INCOME_STATEMENT_ROUTE_NAME,
@@ -182,12 +189,26 @@ describe('listVisibleNavItems', () => {
       'ChartOfAccounts',
       'JournalEntries',
       'GeneralLedger',
+      'Closeouts',
+      'BankDeposits',
       'PostingSettings',
       'TrialBalance',
       'IncomeStatement',
       'BalanceSheet',
       'ArAging',
     ])
+  })
+
+  it('puts Day-end right after Payments in Billing, for admin and cashier only', () => {
+    const paymentsIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === PAYMENTS_ROUTE_NAME)
+    const dayEndItem = NAV_ITEMS[paymentsIndex + 1]
+    expect(dayEndItem.routeName).toBe(DAY_END_ROUTE_NAME)
+    expect(dayEndItem.group).toBe('Billing')
+    expect(listRouteNames(['admin'])).toContain(DAY_END_ROUTE_NAME)
+    expect(listRouteNames(['cashier'])).toContain(DAY_END_ROUTE_NAME)
+    for (const otherRole of ['accountant', 'registrar', 'teacher']) {
+      expect(listRouteNames([otherRole])).not.toContain(DAY_END_ROUTE_NAME)
+    }
   })
 
   it('shows the Attendance group (Today, Records) to admin and registrar only', () => {

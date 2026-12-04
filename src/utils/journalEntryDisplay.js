@@ -1,4 +1,9 @@
-import { PAYMENT_RECEIPT_ROUTE_NAME, STATEMENT_OF_ACCOUNT_ROUTE_NAME } from '@/routeNames.js'
+import {
+  BANK_DEPOSIT_DETAIL_ROUTE_NAME,
+  CLOSEOUT_DETAIL_ROUTE_NAME,
+  PAYMENT_RECEIPT_ROUTE_NAME,
+  STATEMENT_OF_ACCOUNT_ROUTE_NAME,
+} from '@/routeNames.js'
 import { compareAccountCodes } from '@/utils/accountDisplay.js'
 import { formatPesoFromCents, toCents } from '@/utils/moneyDisplay.js'
 
@@ -7,8 +12,15 @@ export const INACTIVE_SUFFIX = ' (inactive)'
 export const JOURNAL_SOURCE_MANUAL = 'manual'
 export const JOURNAL_SOURCE_ASSESSMENT = 'assessment'
 export const JOURNAL_SOURCE_PAYMENT = 'payment'
+export const JOURNAL_SOURCE_CLOSEOUT = 'cashier_closeout'
+export const JOURNAL_SOURCE_BANK_DEPOSIT = 'bank_deposit'
 
-const BILLING_SOURCES = Object.freeze([JOURNAL_SOURCE_ASSESSMENT, JOURNAL_SOURCE_PAYMENT])
+const BILLING_SOURCES = Object.freeze([
+  JOURNAL_SOURCE_ASSESSMENT,
+  JOURNAL_SOURCE_PAYMENT,
+  JOURNAL_SOURCE_CLOSEOUT,
+  JOURNAL_SOURCE_BANK_DEPOSIT,
+])
 
 export const JOURNAL_ENTRY_COLUMNS = Object.freeze(
   [
@@ -44,6 +56,8 @@ export const JOURNAL_SOURCE_CHIPS = Object.freeze({
   [JOURNAL_SOURCE_MANUAL]: Object.freeze({ label: 'Manual', colorClass: 'bg-neutral-soft text-neutral' }),
   [JOURNAL_SOURCE_ASSESSMENT]: Object.freeze({ label: 'Assessment', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_PAYMENT]: Object.freeze({ label: 'Payment', colorClass: ACCENT_CHIP_CLASS }),
+  [JOURNAL_SOURCE_CLOSEOUT]: Object.freeze({ label: 'Day-end', colorClass: ACCENT_CHIP_CLASS }),
+  [JOURNAL_SOURCE_BANK_DEPOSIT]: Object.freeze({ label: 'Deposit', colorClass: ACCENT_CHIP_CLASS }),
 })
 
 const SOURCE_LINK_TARGETS = Object.freeze({
@@ -56,6 +70,16 @@ const SOURCE_LINK_TARGETS = Object.freeze({
     label: 'Open receipt',
     routeName: PAYMENT_RECEIPT_ROUTE_NAME,
     paramKey: 'paymentId',
+  }),
+  [JOURNAL_SOURCE_CLOSEOUT]: Object.freeze({
+    label: 'Open day-end',
+    routeName: CLOSEOUT_DETAIL_ROUTE_NAME,
+    paramKey: 'closeoutId',
+  }),
+  [JOURNAL_SOURCE_BANK_DEPOSIT]: Object.freeze({
+    label: 'Open deposit',
+    routeName: BANK_DEPOSIT_DETAIL_ROUTE_NAME,
+    paramKey: 'depositId',
   }),
 })
 

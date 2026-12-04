@@ -50,3 +50,28 @@ export function formatPeso(amountValue) {
   if (cents === null) return NO_VALUE_LABEL
   return formatPesoFromCents(cents)
 }
+
+const NEGATIVE_SIGN = '-'
+const POSITIVE_SIGN = '+'
+
+export function toSignedCents(amountValue) {
+  if (!isAmountInput(amountValue)) return null
+  const amountText = String(amountValue).trim()
+  const isNegative = amountText.startsWith(NEGATIVE_SIGN)
+  const absoluteCents = toCents(isNegative ? amountText.slice(1) : amountText)
+  if (absoluteCents === null) return null
+  return isNegative && absoluteCents !== 0 ? -absoluteCents : absoluteCents
+}
+
+export function sumCents(centsValues) {
+  if (!Array.isArray(centsValues)) return null
+  if (!centsValues.every((centsValue) => Number.isSafeInteger(centsValue))) return null
+  return centsValues.reduce((runningCents, centsValue) => runningCents + centsValue, 0)
+}
+
+export function formatSignedPesoFromCents(signedCents) {
+  if (!Number.isSafeInteger(signedCents)) return ''
+  if (signedCents === 0) return formatPesoFromCents(0)
+  if (signedCents < 0) return NEGATIVE_SIGN + formatPesoFromCents(-signedCents)
+  return POSITIVE_SIGN + formatPesoFromCents(signedCents)
+}
