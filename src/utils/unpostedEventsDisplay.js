@@ -17,6 +17,9 @@ export const UNPOSTED_TYPE_LABELS = Object.freeze({
   assessment_reversal: 'Re-assessment reversal',
   payment: 'Payment',
   payment_void: 'Payment void',
+  closeout_over_short: 'Day-end over/short',
+  bank_deposit: 'Bank deposit',
+  bank_deposit_void: 'Bank deposit void',
 })
 
 export const UNPOSTED_REASON_LABELS = Object.freeze({

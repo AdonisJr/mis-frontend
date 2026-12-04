@@ -49,10 +49,12 @@ describe('entry flags', () => {
 })
 
 describe('getJournalSourceChip', () => {
-  it('maps the three sources and drops unknown or null ones', () => {
+  it('maps the five sources and drops unknown or null ones', () => {
     expect(getJournalSourceChip('manual')).toEqual({ label: 'Manual', colorClass: 'bg-neutral-soft text-neutral' })
     expect(getJournalSourceChip('assessment')).toEqual({ label: 'Assessment', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('payment')).toEqual({ label: 'Payment', colorClass: 'bg-accent-soft text-accent' })
+    expect(getJournalSourceChip('cashier_closeout')).toEqual({ label: 'Day-end', colorClass: 'bg-accent-soft text-accent' })
+    expect(getJournalSourceChip('bank_deposit')).toEqual({ label: 'Deposit', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('refund')).toBeNull()
     expect(getJournalSourceChip('toString')).toBeNull()
     expect(getJournalSourceChip(null)).toBeNull()
@@ -86,6 +88,24 @@ describe('buildSourceLinkTarget', () => {
     expect(buildSourceLinkTarget({ source: 'payment', source_link: null })).toBeNull()
     expect(buildSourceLinkTarget({ source: 'manual' })).toBeNull()
     expect(buildSourceLinkTarget({ source_link: { type: 'refund', id: 1 } })).toBeNull()
+  })
+})
+
+describe('day-end and deposit entries', () => {
+  it('locks edit and reverse and links to the closeout or the deposit', () => {
+    const closeoutEntry = { source: 'cashier_closeout', status: 'draft', can_reverse: true }
+    const depositEntry = { source: 'bank_deposit', status: 'draft', can_reverse: true }
+    expect(isBillingEntry(closeoutEntry)).toBe(true)
+    expect(canEditJournalDraft(closeoutEntry)).toBe(false)
+    expect(canReverseJournalEntry(depositEntry)).toBe(false)
+    expect(buildSourceLinkTarget({ source: 'cashier_closeout', source_link: { type: 'cashier_closeout', id: 7 } })).toEqual({
+      label: 'Open day-end',
+      to: { name: 'CloseoutDetail', params: { closeoutId: 7 } },
+    })
+    expect(buildSourceLinkTarget({ source: 'bank_deposit', source_link: { type: 'bank_deposit', id: 3 } })).toEqual({
+      label: 'Open deposit',
+      to: { name: 'BankDepositDetail', params: { depositId: 3 } },
+    })
   })
 })
 

@@ -73,6 +73,8 @@ describe('source filter', () => {
   it('sends a known source, drops an unknown one and resets the page on change', () => {
     const journalFilters = { ...createJournalEntryFilters(), page: 4 }
     expect(buildJournalEntryListParams({ ...journalFilters, source: 'payment' })).toEqual({ page: 4, source: 'payment' })
+    expect(buildJournalEntryListParams({ ...journalFilters, source: 'cashier_closeout' })).toEqual({ page: 4, source: 'cashier_closeout' })
+    expect(buildJournalEntryListParams({ ...journalFilters, source: 'bank_deposit' })).toEqual({ page: 4, source: 'bank_deposit' })
     expect(buildJournalEntryListParams({ ...journalFilters, source: 'refund' })).toEqual({ page: 4 })
     expect(applyJournalSourceChange(journalFilters, 'assessment')).toMatchObject({ source: 'assessment', page: 1 })
     expect(applyJournalSourceChange(journalFilters, null)).toMatchObject({ source: '', page: 1 })

@@ -1,5 +1,13 @@
 import { describe, it, expect } from 'vitest'
-import { formatCentsAsAmount, formatPeso, formatPesoFromCents, toCents } from '@/utils/moneyDisplay.js'
+import {
+  formatCentsAsAmount,
+  formatPeso,
+  formatPesoFromCents,
+  formatSignedPesoFromCents,
+  sumCents,
+  toCents,
+  toSignedCents,
+} from '@/utils/moneyDisplay.js'
 
 describe('toCents', () => {
   it('converts whole, one-decimal, two-decimal and padded strings', () => {
@@ -38,5 +46,35 @@ describe('format helpers', () => {
   it('formatPeso formats an amount and shows a dash for an invalid one', () => {
     expect(formatPeso('1500.5')).toBe('₱1,500.50')
     expect(formatPeso('abc')).toBe('—')
+  })
+})
+
+describe('toSignedCents', () => {
+  it('reads an optional leading minus and rejects bad input', () => {
+    expect(toSignedCents('-50.00')).toBe(-5000)
+    expect(toSignedCents('12.5')).toBe(1250)
+    expect(toSignedCents('0')).toBe(0)
+    expect(toSignedCents('-0.00')).toBe(0)
+    for (const badValue of ['--1', '-', '', 'abc', null, undefined]) {
+      expect(toSignedCents(badValue)).toBeNull()
+    }
+  })
+})
+
+describe('sumCents', () => {
+  it('sums safe integers and rejects anything else', () => {
+    expect(sumCents([])).toBe(0)
+    expect(sumCents([100000, -25, 5])).toBe(99980)
+    expect(sumCents('1')).toBeNull()
+    expect(sumCents([1, 1.5])).toBeNull()
+  })
+})
+
+describe('formatSignedPesoFromCents', () => {
+  it('shows the sign, zero plainly, and nothing for bad input', () => {
+    expect(formatSignedPesoFromCents(-123450)).toBe('-₱1,234.50')
+    expect(formatSignedPesoFromCents(5000)).toBe('+₱50.00')
+    expect(formatSignedPesoFromCents(0)).toBe('₱0.00')
+    expect(formatSignedPesoFromCents(1.5)).toBe('')
   })
 })

@@ -3,14 +3,18 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import DataTable from '@/components/DataTable.vue'
+import DayClosedNotice from '@/components/DayClosedNotice.vue'
 import PaymentFilterBar from '@/components/PaymentFilterBar.vue'
 import PaymentRowActions from '@/components/PaymentRowActions.vue'
 import TablePagination from '@/components/TablePagination.vue'
 import PaymentStudentSearchView from '@/views/PaymentStudentSearchView.vue'
 import PaymentVoidModalView from '@/views/PaymentVoidModalView.vue'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
+import { fetchMyDayCloseout } from '@/services/closeoutService.js'
 import { fetchPaymentRecorders, fetchPayments } from '@/services/paymentService.js'
 import { PAYMENT_RECEIPT_ROUTE_NAME, STUDENT_LEDGER_ROUTE_NAME } from '@/routeNames.js'
+import { useAuthStore } from '@/stores/authStore.js'
+import { buildDayClosedText, isCloseoutClosed, isDayCloseGated } from '@/utils/closeoutDisplay.js'
 import { formatDisplayDate } from '@/utils/dateDisplay.js'
 import { formatEnrollmentStudentName } from '@/utils/enrollmentDisplay.js'
 import { toIsoDate } from '@/utils/enrollmentForm.js'
@@ -50,6 +54,7 @@ const CHIP_CLASS = 'rounded-full px-2.5 py-0.5 text-xs font-bold'
 
 const LOAD_FAILED_MESSAGE = 'Could not load payments.'
 const RECORDERS_FAILED_MESSAGE = 'Could not load the cashier list.'
+const DAY_STATUS_FAILED_MESSAGE = 'Could not check the day-end status.'
 
 function createEmptyPageMeta() {
   return { current_page: 1, last_page: 1, per_page: 15, total: 0 }
@@ -63,11 +68,14 @@ const searchInput = ref('')
 const isListLoading = ref(false)
 const recorders = ref([])
 const voidingPayment = ref(null)
+const closedDayText = ref('')
 let listRequestId = 0
+let dayStatusRequestId = 0
 let searchDebounceTimer = null
 
 const toast = useToast()
 const router = useRouter()
+const authStore = useAuthStore()
 
 const dateRangeError = computed(() => findDateRangeError(filters.value))
 const isVoidOpen = computed(() => voidingPayment.value !== null)
@@ -117,14 +125,31 @@ async function loadRecorders() {
   }
 }
 
+async function loadDayStatus() {
+  const requestId = ++dayStatusRequestId
+  closedDayText.value = ''
+  const { dateFrom, dateTo } = filters.value
+  if (!isDayCloseGated(authStore.userRoles) || dateFrom !== dateTo || dateFrom === '') return
+  try {
+    const dayResponse = await fetchMyDayCloseout(dateFrom)
+    if (requestId !== dayStatusRequestId) return
+    if (isCloseoutClosed(dayResponse?.cashier_closeout)) closedDayText.value = buildDayClosedText(dateFrom)
+  } catch (error) {
+    if (requestId !== dayStatusRequestId) return
+    toastRequestError(error, DAY_STATUS_FAILED_MESSAGE)
+  }
+}
+
 function changeDateFrom(nextDate) {
   filters.value = applyDateFromChange(filters.value, nextDate)
   loadPayments()
+  loadDayStatus()
 }
 
 function changeDateTo(nextDate) {
   filters.value = applyDateToChange(filters.value, nextDate)
   loadPayments()
+  loadDayStatus()
 }
 
 function changeMethod(nextMethod) {
@@ -183,6 +208,7 @@ function handleVoidChanged() {
 onMounted(() => {
   loadPayments()
   loadRecorders()
+  loadDayStatus()
 })
 onBeforeUnmount(cancelPendingSearch)
 </script>
@@ -190,6 +216,8 @@ onBeforeUnmount(cancelPendingSearch)
 <template>
   <div class="space-y-4">
     <PaymentStudentSearchView />
+
+    <DayClosedNotice v-if="closedDayText !== ''" :text="closedDayText" />
 
     <section class="rounded-lg border border-line bg-surface">
       <div class="border-b border-line px-4 py-3">

@@ -1,8 +1,9 @@
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
 import { FilePen, FileText, Plus, TriangleAlert } from '@lucide/vue'
+import DayClosedNotice from '@/components/DayClosedNotice.vue'
 import PaymentHistoryList from '@/components/PaymentHistoryList.vue'
 import PaymentLedgerSummary from '@/components/PaymentLedgerSummary.vue'
 import PromissoryNoteList from '@/components/PromissoryNoteList.vue'
@@ -11,6 +12,7 @@ import PaymentVoidModalView from '@/views/PaymentVoidModalView.vue'
 import PromissoryNoteCancelModalView from '@/views/PromissoryNoteCancelModalView.vue'
 import PromissoryNoteGrantModalView from '@/views/PromissoryNoteGrantModalView.vue'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
+import { fetchMyDayCloseout } from '@/services/closeoutService.js'
 import { fetchStudentLedger } from '@/services/paymentService.js'
 import {
   PAYMENTS_ROUTE_NAME,
@@ -20,6 +22,7 @@ import {
 import { PAYMENT_RECORDER_ROLES } from '@/routeRoles.js'
 import { useAuthStore } from '@/stores/authStore.js'
 import { formatAssessmentGradeLevel } from '@/utils/assessmentDisplay.js'
+import { buildDayClosedText, isCloseoutClosed, isDayCloseGated } from '@/utils/closeoutDisplay.js'
 import { formatEnrollmentStudentName } from '@/utils/enrollmentDisplay.js'
 import { toIsoDate } from '@/utils/enrollmentForm.js'
 import { isFullyPaid } from '@/utils/paymentDisplay.js'
@@ -43,6 +46,7 @@ const NOTES_TITLE = 'Promissory notes'
 const HOLD_CHIP_LABEL = 'Payment hold'
 const ACTIVE_NOTE_TEXT = 'An active note already covers this balance.'
 const LOAD_FAILED_MESSAGE = 'Could not load the ledger.'
+const DAY_STATUS_FAILED_MESSAGE = 'Could not check the day-end status.'
 
 const LINK_CLASS =
   'text-sm font-semibold text-accent hover:underline focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
@@ -65,6 +69,7 @@ const isRecordOpen = ref(false)
 const voidingPayment = ref(null)
 const isGrantOpen = ref(false)
 const cancellingNote = ref(null)
+const isTodayClosed = ref(false)
 let ledgerRequestId = 0
 
 const studentId = computed(() => toRecordId(route.params.studentId))
@@ -74,6 +79,7 @@ const isLedgerPaid = computed(() => ledger.value !== null && isFullyPaid(ledger.
 const isVoidOpen = computed(() => voidingPayment.value !== null)
 const isCancelOpen = computed(() => cancellingNote.value !== null)
 const canWriteNotes = computed(() => canRecord.value)
+const closedDayText = computed(() => (isTodayClosed.value ? buildDayClosedText(toIsoDate(new Date())) : ''))
 const noteRows = computed(() => {
   const statusRule = buildNoteStatusRule(ledger.value?.balance, toIsoDate(new Date()))
   return buildNoteRows(ledger.value?.promissory_notes ?? [], statusRule)
@@ -99,6 +105,17 @@ function toastRequestError(error, fallbackMessage) {
   // http.js already toasted these (and ended the session on 401)
   if (status === HTTP_UNAUTHORIZED || status === HTTP_FORBIDDEN) return
   toast.error(error.response?.data?.message ?? fallbackMessage)
+}
+
+async function loadTodayStatus() {
+  isTodayClosed.value = false
+  if (!isDayCloseGated(authStore.userRoles)) return
+  try {
+    const dayResponse = await fetchMyDayCloseout(toIsoDate(new Date()))
+    isTodayClosed.value = isCloseoutClosed(dayResponse?.cashier_closeout)
+  } catch (error) {
+    toastRequestError(error, DAY_STATUS_FAILED_MESSAGE)
+  }
 }
 
 function isMissingLedgerStatus(status) {
@@ -184,6 +201,7 @@ function handleCancelChanged() {
 }
 
 watch([studentId, schoolYearId], loadLedger, { immediate: true })
+onMounted(loadTodayStatus)
 </script>
 
 <template>
@@ -208,12 +226,14 @@ watch([studentId, schoolYearId], loadLedger, { immediate: true })
           Statement
         </RouterLink>
         <span v-if="canRecord && isLedgerPaid" class="text-sm text-ink-muted">{{ FULLY_PAID_TEXT }}</span>
-        <button v-if="canRecord" type="button" :class="PRIMARY_BUTTON_CLASS" :disabled="isLedgerPaid" @click="openRecord">
+        <button v-if="canRecord" type="button" :class="PRIMARY_BUTTON_CLASS" :disabled="isLedgerPaid || isTodayClosed" @click="openRecord">
           <Plus :size="16" aria-hidden="true" />
           Record payment
         </button>
       </div>
     </div>
+
+    <DayClosedNotice v-if="closedDayText !== ''" :text="closedDayText" />
 
     <section class="rounded-lg border border-line bg-surface p-4">
       <dl class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2">
