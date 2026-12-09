@@ -6,6 +6,9 @@ import {
   ATTENDANCE_TODAY_ROUTE_NAME,
   BANK_DEPOSITS_ROUTE_NAME,
   BANK_DEPOSIT_DETAIL_ROUTE_NAME,
+  GOVERNMENT_CLAIMS_ROUTE_NAME,
+  GOVERNMENT_CLAIM_DETAIL_ROUTE_NAME,
+  GOVERNMENT_RECEIVABLES_ROUTE_NAME,
   CHART_OF_ACCOUNTS_ROUTE_NAME,
   CLASS_LIST_ROUTE_NAME,
   CLASS_RECORD_ROUTE_NAME,
@@ -283,6 +286,18 @@ const routes = [
         meta: { roles: ROUTE_ROLES[BANK_DEPOSIT_DETAIL_ROUTE_NAME], title: 'Deposit record', isPrintable: true },
       },
       {
+        path: 'accounting/government-claims',
+        name: GOVERNMENT_CLAIMS_ROUTE_NAME,
+        component: () => import('@/views/GovernmentClaimsView.vue'),
+        meta: { roles: ROUTE_ROLES[GOVERNMENT_CLAIMS_ROUTE_NAME], title: 'Government claims' },
+      },
+      {
+        path: 'accounting/government-claims/:claimId(\\d+)',
+        name: GOVERNMENT_CLAIM_DETAIL_ROUTE_NAME,
+        component: () => import('@/views/GovernmentClaimDetailView.vue'),
+        meta: { roles: ROUTE_ROLES[GOVERNMENT_CLAIM_DETAIL_ROUTE_NAME], title: 'Government claim', isPrintable: true },
+      },
+      {
         path: 'accounting/posting-settings',
         name: POSTING_SETTINGS_ROUTE_NAME,
         component: () => import('@/views/PostingSettingsView.vue'),
@@ -311,6 +326,12 @@ const routes = [
         name: AR_AGING_ROUTE_NAME,
         component: () => import('@/views/ArAgingView.vue'),
         meta: { roles: ROUTE_ROLES[AR_AGING_ROUTE_NAME], title: 'AR aging', isPrintable: true },
+      },
+      {
+        path: 'accounting/government-receivables',
+        name: GOVERNMENT_RECEIVABLES_ROUTE_NAME,
+        component: () => import('@/views/GovernmentReceivablesView.vue'),
+        meta: { roles: ROUTE_ROLES[GOVERNMENT_RECEIVABLES_ROUTE_NAME], title: 'Government receivables', isPrintable: true },
       },
       {
         path: 'my-classes',

@@ -49,12 +49,14 @@ describe('entry flags', () => {
 })
 
 describe('getJournalSourceChip', () => {
-  it('maps the five sources and drops unknown or null ones', () => {
+  it('maps the seven sources and drops unknown or null ones', () => {
     expect(getJournalSourceChip('manual')).toEqual({ label: 'Manual', colorClass: 'bg-neutral-soft text-neutral' })
     expect(getJournalSourceChip('assessment')).toEqual({ label: 'Assessment', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('payment')).toEqual({ label: 'Payment', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('cashier_closeout')).toEqual({ label: 'Day-end', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('bank_deposit')).toEqual({ label: 'Deposit', colorClass: 'bg-accent-soft text-accent' })
+    expect(getJournalSourceChip('government_collection')).toEqual({ label: 'Gov. collection', colorClass: 'bg-accent-soft text-accent' })
+    expect(getJournalSourceChip('government_disallowance')).toEqual({ label: 'Gov. disallowance', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('refund')).toBeNull()
     expect(getJournalSourceChip('toString')).toBeNull()
     expect(getJournalSourceChip(null)).toBeNull()
@@ -105,6 +107,25 @@ describe('day-end and deposit entries', () => {
     expect(buildSourceLinkTarget({ source: 'bank_deposit', source_link: { type: 'bank_deposit', id: 3 } })).toEqual({
       label: 'Open deposit',
       to: { name: 'BankDepositDetail', params: { depositId: 3 } },
+    })
+  })
+})
+
+describe('government entries', () => {
+  it('locks edit and reverse and links to the claim', () => {
+    const collectionEntry = { source: 'government_collection', status: 'draft', can_reverse: true }
+    const disallowanceEntry = { source: 'government_disallowance', status: 'draft', can_reverse: true }
+    const claimLink = { type: 'government_claim', id: 5 }
+    expect(isBillingEntry(collectionEntry)).toBe(true)
+    expect(canEditJournalDraft(collectionEntry)).toBe(false)
+    expect(canReverseJournalEntry(disallowanceEntry)).toBe(false)
+    expect(buildSourceLinkTarget({ source: 'government_collection', source_link: claimLink })).toEqual({
+      label: 'Open claim',
+      to: { name: 'GovernmentClaimDetail', params: { claimId: 5 } },
+    })
+    expect(buildSourceLinkTarget({ source: 'government_disallowance', source_link: claimLink })).toEqual({
+      label: 'Open claim',
+      to: { name: 'GovernmentClaimDetail', params: { claimId: 5 } },
     })
   })
 })

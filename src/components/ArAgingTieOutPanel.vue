@@ -1,7 +1,6 @@
 <script setup>
 import { POSTING_SETTINGS_ROUTE_NAME } from '@/routeNames.js'
 
-const GL_BALANCE_LABEL = 'GL AR – Students'
 const DIFFERENCE_LABEL = 'Difference'
 const SETTINGS_LINK_TEXT = 'Open Posting settings'
 const LINK_CLASS =
@@ -10,6 +9,7 @@ const TERM_CLASS = 'text-xs font-semibold uppercase tracking-wider text-ink-mute
 
 defineProps({
   tieOut: { type: Object, required: true },
+  glBalanceLabel: { type: String, default: 'GL AR – Students' },
 })
 </script>
 
@@ -30,7 +30,7 @@ defineProps({
         <dd class="font-bold text-ink">{{ tieOut.agingTotalText }}</dd>
       </div>
       <div>
-        <dt :class="TERM_CLASS">{{ GL_BALANCE_LABEL }}</dt>
+        <dt :class="TERM_CLASS">{{ glBalanceLabel }}</dt>
         <dd class="font-bold text-ink">{{ tieOut.glBalanceText }}</dd>
       </div>
       <div>

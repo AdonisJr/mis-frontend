@@ -1,6 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import http from '@/services/http.js'
-import { fetchArAging, fetchBalanceSheet, fetchIncomeStatement, fetchTrialBalance } from '@/services/reportService.js'
+import {
+  fetchArAging,
+  fetchBalanceSheet,
+  fetchGovernmentReceivables,
+  fetchIncomeStatement,
+  fetchTrialBalance,
+} from '@/services/reportService.js'
 
 vi.mock('@/services/http.js', () => ({
   default: { get: vi.fn() },
@@ -16,6 +22,12 @@ const REPORT_CASES = [
   },
   { name: 'fetchBalanceSheet', fetchReport: fetchBalanceSheet, path: '/reports/balance-sheet', params: { as_of: '2026-11-26' } },
   { name: 'fetchArAging', fetchReport: fetchArAging, path: '/reports/ar-aging', params: { as_of: '2026-11-26', school_year_id: 2 } },
+  {
+    name: 'fetchGovernmentReceivables',
+    fetchReport: fetchGovernmentReceivables,
+    path: '/reports/government-receivables',
+    params: { as_of: '2026-12-09', discount_type_id: 3 },
+  },
 ]
 
 beforeEach(() => {

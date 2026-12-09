@@ -6,6 +6,8 @@ import {
   ATTENDANCE_TODAY_ROUTE_NAME,
   CHART_OF_ACCOUNTS_ROUTE_NAME,
   BANK_DEPOSITS_ROUTE_NAME,
+  GOVERNMENT_CLAIMS_ROUTE_NAME,
+  GOVERNMENT_RECEIVABLES_ROUTE_NAME,
   CLASS_SCHEDULES_ROUTE_NAME,
   CLOSEOUTS_ROUTE_NAME,
   DAY_END_ROUTE_NAME,
@@ -118,21 +120,23 @@ describe('listVisibleNavItems', () => {
   })
 
   it('ends with the Accounting block after Payment holds', () => {
-    const accountingItems = NAV_ITEMS.slice(-10)
+    const accountingItems = NAV_ITEMS.slice(-12)
     expect(accountingItems.map((navItem) => navItem.routeName)).toEqual([
       CHART_OF_ACCOUNTS_ROUTE_NAME,
       JOURNAL_ENTRIES_ROUTE_NAME,
       GENERAL_LEDGER_ROUTE_NAME,
       CLOSEOUTS_ROUTE_NAME,
       BANK_DEPOSITS_ROUTE_NAME,
+      GOVERNMENT_CLAIMS_ROUTE_NAME,
       POSTING_SETTINGS_ROUTE_NAME,
       TRIAL_BALANCE_ROUTE_NAME,
       INCOME_STATEMENT_ROUTE_NAME,
       BALANCE_SHEET_ROUTE_NAME,
       AR_AGING_ROUTE_NAME,
+      GOVERNMENT_RECEIVABLES_ROUTE_NAME,
     ])
     expect(accountingItems.every((navItem) => navItem.group === 'Accounting')).toBe(true)
-    expect(NAV_ITEMS[NAV_ITEMS.length - 11].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
+    expect(NAV_ITEMS[NAV_ITEMS.length - 13].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
   })
 
   it('shows Journal entries and General ledger to admin and accountant only', () => {
@@ -152,6 +156,17 @@ describe('listVisibleNavItems', () => {
     expect(listRouteNames(['cashier'])).not.toContain(POSTING_SETTINGS_ROUTE_NAME)
     expect(listRouteNames(['teacher'])).not.toContain(POSTING_SETTINGS_ROUTE_NAME)
     expect(listRouteNames(['registrar', 'teacher'])).not.toContain(POSTING_SETTINGS_ROUTE_NAME)
+  })
+
+  it('shows Government claims and Government receivables to admin and accountant only', () => {
+    for (const routeName of [GOVERNMENT_CLAIMS_ROUTE_NAME, GOVERNMENT_RECEIVABLES_ROUTE_NAME]) {
+      expect(listRouteNames(['admin'])).toContain(routeName)
+      expect(listRouteNames(['accountant'])).toContain(routeName)
+      expect(listRouteNames(['registrar'])).not.toContain(routeName)
+      expect(listRouteNames(['cashier'])).not.toContain(routeName)
+      expect(listRouteNames(['teacher'])).not.toContain(routeName)
+      expect(listRouteNames(['registrar', 'cashier'])).not.toContain(routeName)
+    }
   })
 
   it('shows the four report items to admin and accountant only', () => {
@@ -175,11 +190,13 @@ describe('listVisibleNavItems', () => {
       GENERAL_LEDGER_ROUTE_NAME,
       CLOSEOUTS_ROUTE_NAME,
       BANK_DEPOSITS_ROUTE_NAME,
+      GOVERNMENT_CLAIMS_ROUTE_NAME,
       POSTING_SETTINGS_ROUTE_NAME,
       TRIAL_BALANCE_ROUTE_NAME,
       INCOME_STATEMENT_ROUTE_NAME,
       BALANCE_SHEET_ROUTE_NAME,
       AR_AGING_ROUTE_NAME,
+      GOVERNMENT_RECEIVABLES_ROUTE_NAME,
     ])
     expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual([
       'heading-Billing',
@@ -191,11 +208,13 @@ describe('listVisibleNavItems', () => {
       'GeneralLedger',
       'Closeouts',
       'BankDeposits',
+      'GovernmentClaims',
       'PostingSettings',
       'TrialBalance',
       'IncomeStatement',
       'BalanceSheet',
       'ArAging',
+      'GovernmentReceivables',
     ])
   })
 

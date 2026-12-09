@@ -10,6 +10,7 @@ import {
   Calculator,
   ClipboardCheck,
   ClipboardList,
+  FileCheck,
   ClipboardPen,
   DoorOpen,
   GraduationCap,
@@ -23,6 +24,7 @@ import {
   NotebookPen,
   ListTree,
   PiggyBank,
+  ReceiptText,
   Presentation,
   Receipt,
   Scale,
@@ -39,6 +41,8 @@ import {
   ATTENDANCE_RECORDS_ROUTE_NAME,
   ATTENDANCE_TODAY_ROUTE_NAME,
   BANK_DEPOSITS_ROUTE_NAME,
+  GOVERNMENT_CLAIMS_ROUTE_NAME,
+  GOVERNMENT_RECEIVABLES_ROUTE_NAME,
   CHART_OF_ACCOUNTS_ROUTE_NAME,
   CLASS_SCHEDULES_ROUTE_NAME,
   CLOSEOUTS_ROUTE_NAME,
@@ -113,11 +117,13 @@ export const NAV_ITEMS = [
   { label: 'General ledger', group: ACCOUNTING_GROUP, icon: ScrollText, routeName: GENERAL_LEDGER_ROUTE_NAME, roles: ROUTE_ROLES[GENERAL_LEDGER_ROUTE_NAME] },
   { label: 'Closeouts', group: ACCOUNTING_GROUP, icon: ClipboardCheck, routeName: CLOSEOUTS_ROUTE_NAME, roles: ROUTE_ROLES[CLOSEOUTS_ROUTE_NAME] },
   { label: 'Deposits', group: ACCOUNTING_GROUP, icon: PiggyBank, routeName: BANK_DEPOSITS_ROUTE_NAME, roles: ROUTE_ROLES[BANK_DEPOSITS_ROUTE_NAME] },
+  { label: 'Government claims', group: ACCOUNTING_GROUP, icon: FileCheck, routeName: GOVERNMENT_CLAIMS_ROUTE_NAME, roles: ROUTE_ROLES[GOVERNMENT_CLAIMS_ROUTE_NAME] },
   { label: 'Posting settings', group: ACCOUNTING_GROUP, icon: Settings2, routeName: POSTING_SETTINGS_ROUTE_NAME, roles: ROUTE_ROLES[POSTING_SETTINGS_ROUTE_NAME] },
   { label: 'Trial balance', group: ACCOUNTING_GROUP, icon: Scale, routeName: TRIAL_BALANCE_ROUTE_NAME, roles: ROUTE_ROLES[TRIAL_BALANCE_ROUTE_NAME] },
   { label: 'Income statement', group: ACCOUNTING_GROUP, icon: TrendingUp, routeName: INCOME_STATEMENT_ROUTE_NAME, roles: ROUTE_ROLES[INCOME_STATEMENT_ROUTE_NAME] },
   { label: 'Balance sheet', group: ACCOUNTING_GROUP, icon: Landmark, routeName: BALANCE_SHEET_ROUTE_NAME, roles: ROUTE_ROLES[BALANCE_SHEET_ROUTE_NAME] },
   { label: 'AR aging', group: ACCOUNTING_GROUP, icon: Hourglass, routeName: AR_AGING_ROUTE_NAME, roles: ROUTE_ROLES[AR_AGING_ROUTE_NAME] },
+  { label: 'Government receivables', group: ACCOUNTING_GROUP, icon: ReceiptText, routeName: GOVERNMENT_RECEIVABLES_ROUTE_NAME, roles: ROUTE_ROLES[GOVERNMENT_RECEIVABLES_ROUTE_NAME] },
 ]
 
 export function listVisibleNavItems(navItems, userRoles) {
