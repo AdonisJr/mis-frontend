@@ -24,7 +24,7 @@ describe('columns and labels', () => {
     expect(UNPOSTED_EVENT_COLUMNS.map((column) => column.key)).toEqual(['type', 'date', 'student', 'amount', 'reason'])
   })
 
-  it('labels the seven event types and falls back to the raw value', () => {
+  it('labels the eleven event types and falls back to the raw value', () => {
     expect(formatUnpostedType('assessment')).toBe('Assessment')
     expect(formatUnpostedType('assessment_reversal')).toBe('Re-assessment reversal')
     expect(formatUnpostedType('payment')).toBe('Payment')
@@ -32,6 +32,10 @@ describe('columns and labels', () => {
     expect(formatUnpostedType('closeout_over_short')).toBe('Day-end over/short')
     expect(formatUnpostedType('bank_deposit')).toBe('Bank deposit')
     expect(formatUnpostedType('bank_deposit_void')).toBe('Bank deposit void')
+    expect(formatUnpostedType('government_collection')).toBe('Government collection')
+    expect(formatUnpostedType('government_collection_void')).toBe('Government collection void')
+    expect(formatUnpostedType('government_disallowance')).toBe('Government disallowance')
+    expect(formatUnpostedType('government_disallowance_undo')).toBe('Government disallowance undo')
     expect(formatUnpostedType('refund')).toBe('refund')
   })
 

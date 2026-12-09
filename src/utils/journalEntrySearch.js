@@ -2,6 +2,8 @@ import {
   JOURNAL_SOURCE_ASSESSMENT,
   JOURNAL_SOURCE_BANK_DEPOSIT,
   JOURNAL_SOURCE_CLOSEOUT,
+  JOURNAL_SOURCE_GOVERNMENT_COLLECTION,
+  JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE,
   JOURNAL_SOURCE_MANUAL,
   JOURNAL_SOURCE_PAYMENT,
 } from '@/utils/journalEntryDisplay.js'
@@ -26,6 +28,8 @@ export const JOURNAL_SOURCE_OPTIONS = Object.freeze(
     { value: JOURNAL_SOURCE_PAYMENT, label: 'Payment' },
     { value: JOURNAL_SOURCE_CLOSEOUT, label: 'Day-end' },
     { value: JOURNAL_SOURCE_BANK_DEPOSIT, label: 'Deposit' },
+    { value: JOURNAL_SOURCE_GOVERNMENT_COLLECTION, label: 'Gov. collection' },
+    { value: JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE, label: 'Gov. disallowance' },
   ].map((sourceOption) => Object.freeze(sourceOption)),
 )
 

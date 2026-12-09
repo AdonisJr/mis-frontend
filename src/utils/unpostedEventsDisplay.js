@@ -20,6 +20,10 @@ export const UNPOSTED_TYPE_LABELS = Object.freeze({
   closeout_over_short: 'Day-end over/short',
   bank_deposit: 'Bank deposit',
   bank_deposit_void: 'Bank deposit void',
+  government_collection: 'Government collection',
+  government_collection_void: 'Government collection void',
+  government_disallowance: 'Government disallowance',
+  government_disallowance_undo: 'Government disallowance undo',
 })
 
 export const UNPOSTED_REASON_LABELS = Object.freeze({

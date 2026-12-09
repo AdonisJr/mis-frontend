@@ -1,6 +1,7 @@
 import {
   BANK_DEPOSIT_DETAIL_ROUTE_NAME,
   CLOSEOUT_DETAIL_ROUTE_NAME,
+  GOVERNMENT_CLAIM_DETAIL_ROUTE_NAME,
   PAYMENT_RECEIPT_ROUTE_NAME,
   STATEMENT_OF_ACCOUNT_ROUTE_NAME,
 } from '@/routeNames.js'
@@ -14,12 +15,19 @@ export const JOURNAL_SOURCE_ASSESSMENT = 'assessment'
 export const JOURNAL_SOURCE_PAYMENT = 'payment'
 export const JOURNAL_SOURCE_CLOSEOUT = 'cashier_closeout'
 export const JOURNAL_SOURCE_BANK_DEPOSIT = 'bank_deposit'
+export const JOURNAL_SOURCE_GOVERNMENT_COLLECTION = 'government_collection'
+export const JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE = 'government_disallowance'
+
+// mirrors JournalEntry::SOURCE_LINK_GOVERNMENT_CLAIM
+const SOURCE_LINK_GOVERNMENT_CLAIM = 'government_claim'
 
 const BILLING_SOURCES = Object.freeze([
   JOURNAL_SOURCE_ASSESSMENT,
   JOURNAL_SOURCE_PAYMENT,
   JOURNAL_SOURCE_CLOSEOUT,
   JOURNAL_SOURCE_BANK_DEPOSIT,
+  JOURNAL_SOURCE_GOVERNMENT_COLLECTION,
+  JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE,
 ])
 
 export const JOURNAL_ENTRY_COLUMNS = Object.freeze(
@@ -58,6 +66,8 @@ export const JOURNAL_SOURCE_CHIPS = Object.freeze({
   [JOURNAL_SOURCE_PAYMENT]: Object.freeze({ label: 'Payment', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_CLOSEOUT]: Object.freeze({ label: 'Day-end', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_BANK_DEPOSIT]: Object.freeze({ label: 'Deposit', colorClass: ACCENT_CHIP_CLASS }),
+  [JOURNAL_SOURCE_GOVERNMENT_COLLECTION]: Object.freeze({ label: 'Gov. collection', colorClass: ACCENT_CHIP_CLASS }),
+  [JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE]: Object.freeze({ label: 'Gov. disallowance', colorClass: ACCENT_CHIP_CLASS }),
 })
 
 const SOURCE_LINK_TARGETS = Object.freeze({
@@ -80,6 +90,11 @@ const SOURCE_LINK_TARGETS = Object.freeze({
     label: 'Open deposit',
     routeName: BANK_DEPOSIT_DETAIL_ROUTE_NAME,
     paramKey: 'depositId',
+  }),
+  [SOURCE_LINK_GOVERNMENT_CLAIM]: Object.freeze({
+    label: 'Open claim',
+    routeName: GOVERNMENT_CLAIM_DETAIL_ROUTE_NAME,
+    paramKey: 'claimId',
   }),
 })
 
