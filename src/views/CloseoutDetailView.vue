@@ -25,11 +25,25 @@ import {
 } from '@/utils/closeoutDisplay.js'
 import { formatPeso } from '@/utils/moneyDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonPanel from '@/components/SkeletonPanel.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
+import { SKELETON_ALIGN_END, buildBlankSkeletonColumns } from '@/utils/skeletonLayout.js'
 
 const HTTP_NOT_FOUND = 404
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const NOT_FOUND_TEXT = 'This closeout does not exist.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_EXPECTED_COLUMNS = buildBlankSkeletonColumns(3)
+const SKELETON_DEPOSIT_COLUMNS = buildBlankSkeletonColumns(6)
+const SKELETON_CELL_CLASS = 'px-4 py-2'
+const SKELETON_EXPECTED_ALIGN_BY_KEY = { 'column-1': SKELETON_ALIGN_END, 'column-2': SKELETON_ALIGN_END }
+const SKELETON_DEPOSIT_ALIGN_BY_KEY = {
+  'column-2': SKELETON_ALIGN_END,
+  'column-3': SKELETON_ALIGN_END,
+  'column-4': SKELETON_ALIGN_END,
+}
 const BACK_LABEL = 'Back to closeouts'
 const EXPECTED_TITLE = 'Expected collections'
 const DEPOSITS_TITLE = 'Bank deposits'
@@ -129,7 +143,30 @@ watch(closeoutId, loadCloseout, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isCloseoutLoading && !closeout" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isCloseoutLoading && !closeout" class="space-y-4">
+    <SkeletonActionRow :action-count="2" />
+    <SkeletonFieldList
+      :field-count="3"
+      grid-class="grid grid-cols-1 gap-3 sm:grid-cols-3"
+      item-class="rounded-lg border border-line bg-surface px-4 py-3"
+    />
+    <SkeletonPanel>
+      <SkeletonTable
+        :columns="SKELETON_EXPECTED_COLUMNS"
+        :align-by-key="SKELETON_EXPECTED_ALIGN_BY_KEY"
+        :cell-class="SKELETON_CELL_CLASS"
+        :row-count="4"
+      />
+    </SkeletonPanel>
+    <SkeletonPanel>
+      <SkeletonTable
+        :columns="SKELETON_DEPOSIT_COLUMNS"
+        :align-by-key="SKELETON_DEPOSIT_ALIGN_BY_KEY"
+        :cell-class="SKELETON_CELL_CLASS"
+        :row-count="3"
+      />
+    </SkeletonPanel>
+  </SkeletonRegion>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

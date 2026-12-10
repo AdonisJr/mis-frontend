@@ -28,11 +28,14 @@ import {
 } from '@/utils/accountSearch.js'
 import { getStatusChip } from '@/utils/employeeDisplay.js'
 import { normalizeSearchText } from '@/utils/studentSearch.js'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
 
 const ACCOUNT_ROW_KEY = 'id'
 const EMPTY_TEXT = 'No accounts yet.'
 const NO_MATCH_TEXT = 'No accounts match the search or filters.'
-const LOADING_TEXT = 'Loading…'
+
 const DEACTIVATE_TITLE = 'Deactivate account'
 const REACTIVATE_TITLE = 'Reactivate account'
 const DEACTIVATE_CONFIRM_LABEL = 'Deactivate'
@@ -78,7 +81,6 @@ const statusMessage = computed(() => {
 const isDeleteConfirmOpen = computed(() => deletingAccount.value !== null)
 const deleteMessage = computed(() => buildAccountDeleteMessage(deletingAccount.value))
 const emptyText = computed(() => {
-  if (isListLoading.value) return LOADING_TEXT
   const { search, type, status } = accountFilters.value
   const hasActiveFilter = search !== '' || type !== '' || status !== ''
   return hasActiveFilter ? NO_MATCH_TEXT : EMPTY_TEXT
@@ -228,7 +230,14 @@ onBeforeUnmount(cancelPendingSearch)
       @update:type="changeType"
       @update:status="changeStatus"
     />
-    <p v-if="accountGroups.length === 0" class="px-4 py-8 text-center text-sm text-ink-muted">{{ emptyText }}</p>
+    <SkeletonRegion v-if="isListLoading && accountGroups.length === 0">
+      <div class="flex items-baseline justify-between gap-3 border-t border-line bg-page px-4 py-2">
+        <span class="flex h-5 items-center"><SkeletonBlock width-class="w-24" color-class="bg-line" /></span>
+        <SkeletonBlock width-class="w-6" height-class="h-3" color-class="bg-line" />
+      </div>
+      <SkeletonTable :columns="ACCOUNT_COLUMNS" has-actions />
+    </SkeletonRegion>
+    <p v-else-if="accountGroups.length === 0" class="px-4 py-8 text-center text-sm text-ink-muted">{{ emptyText }}</p>
     <section v-for="accountGroup in accountGroups" :key="accountGroup.type" :aria-label="accountGroup.label">
       <div class="flex items-baseline justify-between gap-3 border-t border-line bg-page px-4 py-2">
         <h2 class="text-sm font-bold text-ink">{{ accountGroup.label }}</h2>

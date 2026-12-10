@@ -6,6 +6,7 @@ import DashboardAttendanceGroup from '@/components/DashboardAttendanceGroup.vue'
 import DashboardCollectionsGroup from '@/components/DashboardCollectionsGroup.vue'
 import DashboardEnrollmentGroup from '@/components/DashboardEnrollmentGroup.vue'
 import DashboardGroupPanel from '@/components/DashboardGroupPanel.vue'
+import DashboardGroupSkeleton from '@/components/DashboardGroupSkeleton.vue'
 import DashboardWelcomeBanner from '@/components/DashboardWelcomeBanner.vue'
 import {
   fetchDashboardAccounting,
@@ -132,10 +133,15 @@ onMounted(refreshVisibleGroups)
         :is-busy="groupStates[groupKey].isLoading"
         @retry="retryGroup(groupKey)"
       >
-        <DashboardAttendanceGroup v-if="groupKey === ATTENDANCE_GROUP_KEY" :attendance="groupStates[groupKey].payload" />
-        <DashboardEnrollmentGroup v-else-if="groupKey === ENROLLMENT_GROUP_KEY" :enrollment="groupStates[groupKey].payload" />
-        <DashboardCollectionsGroup v-else-if="groupKey === COLLECTIONS_GROUP_KEY" :collections="groupStates[groupKey].payload" />
-        <DashboardAccountingGroup v-else :accounting="groupStates[groupKey].payload" />
+        <template #loading>
+          <DashboardGroupSkeleton :group-key="groupKey" />
+        </template>
+        <template #default>
+          <DashboardAttendanceGroup v-if="groupKey === ATTENDANCE_GROUP_KEY" :attendance="groupStates[groupKey].payload" />
+          <DashboardEnrollmentGroup v-else-if="groupKey === ENROLLMENT_GROUP_KEY" :enrollment="groupStates[groupKey].payload" />
+          <DashboardCollectionsGroup v-else-if="groupKey === COLLECTIONS_GROUP_KEY" :collections="groupStates[groupKey].payload" />
+          <DashboardAccountingGroup v-else :accounting="groupStates[groupKey].payload" />
+        </template>
       </DashboardGroupPanel>
     </div>
   </div>

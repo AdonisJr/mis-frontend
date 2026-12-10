@@ -21,6 +21,8 @@ import {
   getAllowedTermNumbers,
   listOtherTerms,
 } from '@/utils/termForm.js'
+import SkeletonItemList from '@/components/SkeletonItemList.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 
 const TERM_FORM_ID = 'term-form'
 const LIST_TITLE_PREFIX = 'Terms — '
@@ -32,7 +34,7 @@ const ACTIVATE_TITLE = 'Set active term'
 const ACTIVATE_CONFIRM_LABEL = 'Set active'
 const ADD_LABEL = 'Add term'
 const CLOSE_LABEL = 'Close'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_TERM_ITEM_CLASS = 'flex items-center justify-between gap-3 border-t border-line py-2.5 first:border-t-0'
 const EMPTY_TEXT = 'No terms yet.'
 const INACTIVE_YEAR_HINT = 'Only terms of the active school year can be set active.'
 const ALL_TERMS_ADDED_TITLE = 'Every term of this school year is already added.'
@@ -271,7 +273,14 @@ watch(
 <template>
   <Modal :is-open="isListOpen" :title="listTitle" @close="emit('close')">
     <p v-if="!canSetActive" class="mb-3 text-xs text-ink-muted">{{ INACTIVE_YEAR_HINT }}</p>
-    <p v-if="isTermsLoading && terms.length === 0" class="py-6 text-center text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isTermsLoading && terms.length === 0">
+      <SkeletonItemList
+        :item-count="3"
+        :item-class="SKELETON_TERM_ITEM_CLASS"
+        has-sub-line
+        has-trailing
+      />
+    </SkeletonRegion>
     <p v-else-if="terms.length === 0" class="py-6 text-center text-sm text-ink-muted">{{ EMPTY_TEXT }}</p>
     <ul v-else :aria-busy="isTermsLoading">
       <li

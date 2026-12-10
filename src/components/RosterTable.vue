@@ -1,8 +1,9 @@
 <script setup>
 import { computed, useSlots } from 'vue'
+import SkeletonTableRows from '@/components/SkeletonTableRows.vue'
 import { PRINT_ROW_CLASS } from '@/utils/classListPrint.js'
 
-const LOADING_TEXT = 'Loading…'
+const SKELETON_CELL_CLASS = 'px-4 py-2.5'
 const ACTIONS_HEADER_LABEL = 'Actions'
 const ACTIONS_CELL_CLASS = 'px-4 py-2.5 text-right print:hidden'
 const CHIP_CLASS = 'rounded-full px-2.5 py-0.5 text-xs font-bold'
@@ -48,11 +49,13 @@ function buildCellClass(column) {
         </tr>
       </thead>
       <tbody>
-        <tr v-if="isLoading && isEmpty">
-          <td :colspan="columnCount" class="border-t border-line px-4 py-8 text-center text-ink-muted">
-            {{ LOADING_TEXT }}
-          </td>
-        </tr>
+        <SkeletonTableRows
+          v-if="isLoading && isEmpty"
+          :columns="columns"
+          :has-actions="hasActions"
+          :cell-class="SKELETON_CELL_CLASS"
+          has-loading-label
+        />
         <tr v-else-if="isEmpty">
           <td :colspan="columnCount" class="border-t border-line px-4 py-8 text-center text-ink-muted">
             {{ emptyText }}

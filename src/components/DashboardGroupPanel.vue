@@ -1,7 +1,7 @@
 <script setup>
 import { DASHBOARD_GROUP_STATUS } from '@/utils/dashboardGroups.js'
+import { SKELETON_LOADING_LABEL } from '@/utils/skeletonLayout.js'
 
-const LOADING_TEXT = 'Loading…'
 const RETRY_LABEL = 'Retry'
 const RETRY_CLASS =
   'mt-3 inline-flex items-center rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1'
@@ -25,7 +25,9 @@ defineEmits(['retry'])
       <p v-if="subtitle" class="text-xs text-ink-muted">{{ subtitle }}</p>
     </div>
     <div class="p-4">
-      <p v-if="status === DASHBOARD_GROUP_STATUS.LOADING" role="status" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+      <slot v-if="status === DASHBOARD_GROUP_STATUS.LOADING" name="loading">
+        <p role="status" class="sr-only">{{ SKELETON_LOADING_LABEL }}</p>
+      </slot>
       <div v-else-if="status === DASHBOARD_GROUP_STATUS.ERROR">
         <p role="alert" class="text-sm text-danger">{{ errorMessage }}</p>
         <button type="button" :class="RETRY_CLASS" @click="$emit('retry')">{{ RETRY_LABEL }}</button>

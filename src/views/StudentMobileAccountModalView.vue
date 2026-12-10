@@ -2,6 +2,8 @@
 import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import Modal from '@/components/modal/Modal.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 import ConfirmDialog from '@/components/modal/ConfirmDialog.vue'
 import MobileAccountStatusActions from '@/components/MobileAccountStatusActions.vue'
 import MobileAccountPasswordReveal from '@/components/MobileAccountPasswordReveal.vue'
@@ -29,7 +31,6 @@ import {
 
 const PANEL_TITLE = 'Mobile account'
 const REVEAL_TITLE = 'Temporary password'
-const LOADING_TEXT = 'Loading…'
 const LOAD_FAILED_MESSAGE = 'Could not load the mobile account.'
 const ACTION_FAILED_MESSAGE = 'Could not update the mobile account.'
 const COPY_SUCCESS_MESSAGE = 'Password copied.'
@@ -179,7 +180,16 @@ watch(
         <p class="text-sm font-bold text-ink">{{ studentName }}</p>
         <p class="text-xs text-ink-muted">LRN <span class="font-mono">{{ student?.lrn }}</span></p>
       </div>
-      <p v-if="isStatusLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+      <SkeletonRegion v-if="isStatusLoading" class="flex flex-col gap-3">
+        <div class="flex h-5 items-center gap-2">
+          <SkeletonBlock width-class="w-24" />
+          <SkeletonBlock width-class="w-16" height-class="h-5" radius-class="rounded-full" />
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <SkeletonBlock width-class="w-32" height-class="h-8" />
+          <SkeletonBlock width-class="w-32" height-class="h-8" />
+        </div>
+      </SkeletonRegion>
       <p v-else-if="hasStatusLoadFailed" class="text-sm text-danger">{{ LOAD_FAILED_MESSAGE }}</p>
       <MobileAccountStatusActions
         v-else-if="account !== null"
@@ -192,7 +202,7 @@ watch(
       />
     </div>
     <template #footer>
-      <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isActionBusy" @click="closePanel">Close</button>
+      <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isActionBusy || isStatusLoading" @click="closePanel">Close</button>
     </template>
   </Modal>
 

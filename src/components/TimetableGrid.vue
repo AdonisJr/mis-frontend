@@ -1,8 +1,11 @@
 <script setup>
 import { computed } from 'vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import { SKELETON_LOADING_LABEL } from '@/utils/skeletonLayout.js'
 import { buildTimeAxisLabels, buildTimetableColumns } from '@/utils/timetableLayout.js'
 
-const LOADING_TEXT = 'Loading…'
+const SKELETON_SLOT_CLASSES = Object.freeze(['top-12', 'top-60'])
+const SKELETON_SLOT_BASE_CLASS = 'absolute inset-x-1 h-24'
 const TIME_RANGE_SEPARATOR = '–'
 const PERCENT_UNIT = '%'
 
@@ -15,6 +18,7 @@ const props = defineProps({
 const timeAxisLabels = buildTimeAxisLabels()
 const columns = computed(() => buildTimetableColumns(props.entries))
 const isEmpty = computed(() => props.entries.length === 0)
+const isShowingSkeleton = computed(() => props.isLoading && isEmpty.value)
 
 function buildBlockStyle(block) {
   return {
@@ -36,9 +40,9 @@ function buildBlockTitle(block) {
 
 <template>
   <div>
-    <p v-if="isLoading" class="px-4 py-3 text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
-    <p v-else-if="isEmpty" class="px-4 py-3 text-sm text-ink-muted">{{ emptyText }}</p>
+    <p v-if="!isLoading && isEmpty" class="px-4 py-3 text-sm text-ink-muted">{{ emptyText }}</p>
     <div class="overflow-x-auto" :aria-busy="isLoading">
+      <span v-if="isShowingSkeleton" role="status" class="sr-only">{{ SKELETON_LOADING_LABEL }}</span>
       <div class="flex min-w-160">
         <div class="w-14 shrink-0">
           <div class="h-8 bg-page"></div>
@@ -56,6 +60,11 @@ function buildBlockTitle(block) {
           </div>
           <div class="relative h-288">
             <div v-for="axisLabel in timeAxisLabels" :key="axisLabel" class="h-12 border-t border-line"></div>
+            <template v-if="isShowingSkeleton">
+              <div v-for="slotClass in SKELETON_SLOT_CLASSES" :key="slotClass" :class="[SKELETON_SLOT_BASE_CLASS, slotClass]">
+                <SkeletonBlock width-class="w-full" height-class="h-full" />
+              </div>
+            </template>
             <div
               v-for="block in column.blocks"
               :key="block.key"

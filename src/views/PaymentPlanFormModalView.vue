@@ -2,6 +2,9 @@
 import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import Modal from '@/components/modal/Modal.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 import PaymentPlanDueDateEditor from '@/components/PaymentPlanDueDateEditor.vue'
 import PaymentPlanFormFields from '@/components/PaymentPlanFormFields.vue'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
@@ -19,7 +22,6 @@ import { toRecordId } from '@/utils/sectionForm.js'
 const FORM_ID = 'payment-plan-form'
 const ADD_TITLE = 'Add payment plan'
 const EDIT_TITLE = 'Edit payment plan'
-const LOADING_TEXT = 'Loading…'
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const HTTP_NOT_FOUND = 404
 
@@ -163,7 +165,14 @@ watch(
 
 <template>
   <Modal :is-open="isOpen" :title="formTitle" @close="closeModal">
-    <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isLoading" class="space-y-4">
+      <SkeletonFormFields :field-count="1" />
+      <SkeletonFormFields :field-count="1" grid-class="space-y-4" input-height-class="h-14.5" />
+      <div class="space-y-3">
+        <span class="flex h-5 items-center"><SkeletonBlock width-class="w-32" /></span>
+        <SkeletonFormFields :field-count="2" grid-class="grid gap-3 sm:grid-cols-2" />
+      </div>
+    </SkeletonRegion>
     <form v-else :id="FORM_ID" novalidate class="space-y-4" @submit.prevent="savePaymentPlan">
       <PaymentPlanFormFields
         :model-value="formValues"
@@ -185,7 +194,7 @@ watch(
       </PaymentPlanFormFields>
     </form>
     <template #footer>
-      <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" :disabled="isSaving" @click="closeModal">
+      <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" :disabled="isBusy" @click="closeModal">
         Cancel
       </button>
       <button type="submit" :form="FORM_ID" :class="PRIMARY_BUTTON_CLASS" :disabled="isBusy">

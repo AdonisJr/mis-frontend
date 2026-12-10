@@ -44,6 +44,11 @@ import {
   listChangedScores,
 } from '@/utils/scoreGrid.js'
 import { toIdText, toRecordId } from '@/utils/sectionForm.js'
+import SheetHeaderSkeleton from '@/components/SheetHeaderSkeleton.vue'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
+import { SKELETON_ALIGN_END, buildBlankSkeletonColumns } from '@/utils/skeletonLayout.js'
 
 const HTTP_NOT_FOUND = 404
 const HTTP_UNPROCESSABLE_ENTITY = 422
@@ -51,7 +56,8 @@ const VALID_QUARTERS = ['1', '2', '3', '4']
 const PAGE_TITLE = 'Class record'
 const TITLE_SEPARATOR = ' · '
 const BACK_LABEL = 'Back to my classes'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_GRID_COLUMNS = buildBlankSkeletonColumns(7)
+const SKELETON_GRID_ALIGN_BY_KEY = { 'column-6': SKELETON_ALIGN_END }
 const NOT_FOUND_TEXT = 'This class does not exist.'
 const FORBIDDEN_TEXT = 'You cannot open this class record.'
 const UNSAVED_TEXT = 'Save or discard your score changes first.'
@@ -361,7 +367,13 @@ watch(classId, loadClassHeader, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isLoading && !classRecord" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isLoading && !classRecord" class="flex flex-col gap-4">
+    <SkeletonActionRow :action-count="3" />
+    <div class="rounded-lg border border-line bg-surface p-4">
+      <SheetHeaderSkeleton :field-count="4" />
+      <SkeletonTable :columns="SKELETON_GRID_COLUMNS" :align-by-key="SKELETON_GRID_ALIGN_BY_KEY" cell-class="px-3 py-1.5" />
+    </div>
+  </SkeletonRegion>
 
   <section
     v-if="isNotFound || isForbidden || isTrimester || recordErrorText"

@@ -17,6 +17,10 @@ import {
   buildNetIncomeLine,
 } from '@/utils/incomeStatementDisplay.js'
 import { createReportRange, findReportRangeError } from '@/utils/reportDisplay.js'
+import ReportSectionSkeleton from '@/components/ReportSectionSkeleton.vue'
+import SkeletonAmountLines from '@/components/SkeletonAmountLines.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import { buildSkeletonKeys } from '@/utils/skeletonLayout.js'
 
 const REPORT_TITLE = 'Income statement'
 const REPORT_SLUG = 'income-statement'
@@ -24,7 +28,7 @@ const FROM_ID = 'income-from'
 const TO_ID = 'income-to'
 const RANGE_ERROR_ID = 'income-range-error'
 const EMPTY_TEXT = 'Pick a valid period to see the income statement.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_SECTION_KEYS = buildSkeletonKeys(2)
 const LOAD_FAILED_MESSAGE = 'Could not load the income statement.'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
 const INPUT_CLASS =
@@ -126,7 +130,10 @@ onMounted(loadIncomeStatement)
     </div>
     <ReportPrintHeader :title="REPORT_TITLE" :items="printItems" />
 
-    <p v-if="isLoading && !incomeStatement" class="px-4 py-8 text-center text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isLoading && !incomeStatement">
+      <ReportSectionSkeleton v-for="sectionKey in SKELETON_SECTION_KEYS" :key="sectionKey" />
+      <SkeletonAmountLines :line-count="1" list-class="" line-class="border-t border-line px-4 py-2" />
+    </SkeletonRegion>
     <p v-else-if="!incomeStatement" class="px-4 py-8 text-center text-sm text-ink-muted">{{ EMPTY_TEXT }}</p>
 
     <template v-if="incomeStatement">

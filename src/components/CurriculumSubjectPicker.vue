@@ -11,6 +11,8 @@ import {
   SELECTION_SOME,
   toggleSubjectIds,
 } from '@/utils/curriculumPicker.js'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import { SKELETON_LOADING_LABEL } from '@/utils/skeletonLayout.js'
 import { formatWeeklyHours } from '@/utils/subjectDisplay.js'
 
 const SEARCH_FIELD_ID = 'curriculum-add-search'
@@ -18,7 +20,6 @@ const LIST_ERROR_ID = 'curriculum-add-subjects-error'
 const SEARCH_LABEL = 'Search subjects'
 const SEARCH_PLACEHOLDER = 'Search by code or name'
 const LIST_LABEL = 'Subjects you can add'
-const LOADING_TEXT = 'Loading subjects…'
 const CLEAR_SELECTION_LABEL = 'Clear selection'
 const CLEAR_SEARCH_LABEL = 'Clear search'
 const ALL_ADDED_TITLE = 'Everything is already here'
@@ -125,11 +126,11 @@ function countSelected(subjects) {
       :class="{ 'border-danger': listError }"
     >
       <div v-if="isLoading" class="space-y-px">
-        <span class="sr-only">{{ LOADING_TEXT }}</span>
+        <span class="sr-only">{{ SKELETON_LOADING_LABEL }}</span>
         <div v-for="row in SKELETON_ROWS" :key="row" class="flex items-center gap-3 px-3 py-3" aria-hidden="true">
-          <span class="size-4 rounded bg-parchment" />
-          <span class="h-3 w-14 animate-pulse rounded bg-parchment" />
-          <span class="h-3 flex-1 animate-pulse rounded bg-parchment" />
+          <SkeletonBlock width-class="w-4" height-class="h-4" />
+          <SkeletonBlock width-class="w-14" height-class="h-3" />
+          <SkeletonBlock width-class="flex-1" height-class="h-3" />
         </div>
       </div>
 

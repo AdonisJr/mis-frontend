@@ -24,11 +24,20 @@ import {
 } from '@/utils/generalLedgerDisplay.js'
 import { formatAccountLabel, listAccountOptions } from '@/utils/journalEntryDisplay.js'
 import { NO_VALUE_LABEL } from '@/utils/sectionDisplay.js'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
+import { SKELETON_ALIGN_END } from '@/utils/skeletonLayout.js'
 
 const LEDGER_ROW_KEY = 'key'
 const NO_ACCOUNT_TEXT = 'Select an account to see its ledger.'
 const NO_LINES_TEXT = 'No posted entries for this account in this period.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_LEDGER_ALIGN_BY_KEY = {
+  debit: SKELETON_ALIGN_END,
+  credit: SKELETON_ALIGN_END,
+  running_balance: SKELETON_ALIGN_END,
+}
 
 const LOAD_FAILED_MESSAGE = 'Could not load the general ledger.'
 const ACCOUNTS_FAILED_MESSAGE = 'Could not load accounts.'
@@ -131,7 +140,14 @@ onMounted(applyRouteQuery)
     />
 
     <p v-if="!hasAccount" class="px-4 py-8 text-center text-sm text-ink-muted">{{ NO_ACCOUNT_TEXT }}</p>
-    <p v-else-if="isLoading && !ledger" class="px-4 py-8 text-center text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-else-if="isLoading && !ledger">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-4 py-3">
+        <SkeletonBlock width-class="w-48" />
+        <SkeletonBlock width-class="w-32" height-class="h-3" />
+      </div>
+      <SkeletonTable :columns="LEDGER_COLUMNS" :align-by-key="SKELETON_LEDGER_ALIGN_BY_KEY" />
+      <SkeletonFieldList :field-count="3" grid-class="grid gap-3 border-t border-line px-4 py-3 text-sm sm:grid-cols-3" />
+    </SkeletonRegion>
 
     <template v-if="ledger">
       <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-4 py-3">

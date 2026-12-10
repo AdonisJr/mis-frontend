@@ -9,10 +9,13 @@ import { fetchPaymentReceipt } from '@/services/paymentService.js'
 import { PAYMENTS_ROUTE_NAME, STUDENT_LEDGER_ROUTE_NAME } from '@/routeNames.js'
 import { buildStatementSchoolName } from '@/utils/assessmentDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonAmountLines from '@/components/SkeletonAmountLines.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 
 const HTTP_NOT_FOUND = 404
 const NOT_FOUND_TEXT = 'This receipt does not exist.'
-const LOADING_TEXT = 'Loading…'
 const BACK_TO_PAYMENTS_LABEL = 'Back to payments'
 const BACK_TO_LEDGER_LABEL = 'Back to ledger'
 const LOAD_FAILED_MESSAGE = 'Could not load the receipt.'
@@ -70,7 +73,16 @@ watch(paymentId, loadReceipt, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isReceiptLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isReceiptLoading && !receipt" class="flex flex-col gap-4">
+    <SkeletonActionRow :action-count="1" />
+    <div class="rounded-lg border border-line bg-surface p-6">
+      <div class="mb-4 border-b border-line pb-3">
+        <span class="flex h-5 items-center justify-center"><SkeletonBlock width-class="w-40" /></span>
+        <span class="flex h-5 items-center justify-center"><SkeletonBlock width-class="w-40" /></span>
+      </div>
+      <SkeletonAmountLines :line-count="8" list-class="space-y-2" />
+    </div>
+  </SkeletonRegion>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

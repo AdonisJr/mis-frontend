@@ -2,6 +2,11 @@
 import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import Modal from '@/components/modal/Modal.vue'
+import SkeletonAmountLines from '@/components/SkeletonAmountLines.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import { buildSkeletonKeys } from '@/utils/skeletonLayout.js'
 import FeeScheduleFormFields from '@/components/FeeScheduleFormFields.vue'
 import FeeScheduleLineEditor from '@/components/FeeScheduleLineEditor.vue'
 import FeeScheduleTotals from '@/components/FeeScheduleTotals.vue'
@@ -28,7 +33,8 @@ import { findGradeLevel } from '@/utils/sectionForm.js'
 const FORM_ID = 'fee-schedule-form'
 const ADD_TITLE = 'Add fee schedule'
 const EDIT_TITLE = 'Edit fee schedule'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_LINE_KEYS = buildSkeletonKeys(3)
+const SKELETON_TOTALS_CLASS = 'space-y-1 rounded-md border border-line bg-page px-3 py-2'
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const HTTP_NOT_FOUND = 404
 
@@ -189,7 +195,19 @@ watch(
 
 <template>
   <Modal :is-open="isOpen" :title="formTitle" @close="closeModal">
-    <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isLoading" class="space-y-4">
+      <SkeletonFormFields :field-count="2" grid-class="grid gap-4 sm:grid-cols-2" />
+      <SkeletonFormFields :field-count="1" />
+      <div class="space-y-3">
+        <span class="mb-1 flex h-5 items-center"><SkeletonBlock width-class="w-24" /></span>
+        <div v-for="lineKey in SKELETON_LINE_KEYS" :key="lineKey" class="flex items-start gap-2">
+          <SkeletonBlock width-class="flex-1" height-class="h-9.5" />
+          <SkeletonBlock width-class="w-32" height-class="h-9.5" />
+          <SkeletonBlock width-class="w-9.5" height-class="h-9.5" />
+        </div>
+      </div>
+      <SkeletonAmountLines :line-count="3" :list-class="SKELETON_TOTALS_CLASS" block-color-class="bg-line" />
+    </SkeletonRegion>
     <form v-else :id="FORM_ID" novalidate class="space-y-4" @submit.prevent="saveFeeSchedule">
       <FeeScheduleFormFields
         :model-value="formValues"
@@ -212,7 +230,7 @@ watch(
       <FeeScheduleTotals :line-totals="lineTotals" />
     </form>
     <template #footer>
-      <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" :disabled="isSaving" @click="closeModal">
+      <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" :disabled="isBusy" @click="closeModal">
         Cancel
       </button>
       <button type="submit" :form="FORM_ID" :class="PRIMARY_BUTTON_CLASS" :disabled="isBusy">

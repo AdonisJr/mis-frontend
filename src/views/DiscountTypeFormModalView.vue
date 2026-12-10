@@ -3,6 +3,10 @@ import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import DiscountTypeFormFields from '@/components/DiscountTypeFormFields.vue'
 import Modal from '@/components/modal/Modal.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import { buildSkeletonKeys } from '@/utils/skeletonLayout.js'
 import { createDiscountType, fetchDiscountType, updateDiscountType } from '@/services/discountTypeService.js'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import {
@@ -15,7 +19,7 @@ import {
 const FORM_ID = 'discount-type-form'
 const ADD_TITLE = 'Add discount type'
 const EDIT_TITLE = 'Edit discount type'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_STAGE_KEYS = buildSkeletonKeys(3)
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const HTTP_NOT_FOUND = 404
 
@@ -143,12 +147,24 @@ watch(
 
 <template>
   <Modal :is-open="isOpen" :title="formTitle" @close="closeModal">
-    <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isLoading" class="space-y-4">
+      <SkeletonFormFields :field-count="1" />
+      <SkeletonFormFields :field-count="1" grid-class="space-y-4" input-height-class="h-14.5" />
+      <SkeletonFormFields :field-count="1" />
+      <SkeletonFormFields :field-count="2" grid-class="grid gap-3 sm:grid-cols-2" />
+      <SkeletonFormFields :field-count="1" />
+      <div>
+        <span class="mb-1 flex h-5 items-center"><SkeletonBlock width-class="w-24" /></span>
+        <div class="flex gap-4">
+          <SkeletonBlock v-for="stageKey in SKELETON_STAGE_KEYS" :key="stageKey" width-class="w-20" />
+        </div>
+      </div>
+    </SkeletonRegion>
     <form v-else :id="FORM_ID" novalidate class="space-y-4" @submit.prevent="saveDiscountType">
       <DiscountTypeFormFields v-model="formValues" :field-errors="fieldErrors" :is-disabled="isSaving" />
     </form>
     <template #footer>
-      <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" :disabled="isSaving" @click="closeModal">
+      <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" :disabled="isBusy" @click="closeModal">
         Cancel
       </button>
       <button type="submit" :form="FORM_ID" :class="PRIMARY_BUTTON_CLASS" :disabled="isBusy">

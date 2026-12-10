@@ -30,10 +30,14 @@ import {
 } from '@/utils/journalEntryDisplay.js'
 import { NO_VALUE_LABEL } from '@/utils/sectionDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonPanel from '@/components/SkeletonPanel.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
 
 const HTTP_NOT_FOUND = 404
 const LINE_ROW_KEY = 'id'
-const LOADING_TEXT = 'Loading…'
 const NOT_FOUND_TEXT = 'Journal entry not found.'
 const BACK_LABEL = 'Journal entries'
 const DELETE_TITLE = 'Delete draft'
@@ -161,7 +165,15 @@ watch(entryId, loadEntry, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isLoading && !journalEntry" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isLoading && !journalEntry" class="space-y-4">
+    <SkeletonActionRow :action-count="1" />
+    <SkeletonPanel has-chip>
+      <SkeletonFieldList :field-count="6" grid-class="grid gap-x-6 gap-y-2 px-4 py-3 text-sm sm:grid-cols-2" />
+    </SkeletonPanel>
+    <SkeletonPanel>
+      <SkeletonTable :columns="JOURNAL_LINE_COLUMNS" />
+    </SkeletonPanel>
+  </SkeletonRegion>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

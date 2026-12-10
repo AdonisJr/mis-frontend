@@ -9,10 +9,16 @@ import { fetchBankDeposit } from '@/services/bankDepositService.js'
 import { BANK_DEPOSITS_ROUTE_NAME } from '@/routeNames.js'
 import { buildStatementSchoolName } from '@/utils/assessmentDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonAmountLines from '@/components/SkeletonAmountLines.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
+import { buildBlankSkeletonColumns } from '@/utils/skeletonLayout.js'
 
 const HTTP_NOT_FOUND = 404
 const NOT_FOUND_TEXT = 'This deposit does not exist.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_SLIP_COLUMNS = buildBlankSkeletonColumns(3)
 const BACK_LABEL = 'Back to deposits'
 const LOAD_FAILED_MESSAGE = 'Could not load the deposit.'
 
@@ -69,7 +75,19 @@ watch(depositId, loadDeposit, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isDepositLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isDepositLoading && !bankDeposit" class="flex flex-col gap-4">
+    <SkeletonActionRow :action-count="1" />
+    <div class="rounded-lg border border-line bg-surface p-6">
+      <div class="mb-4 border-b border-line pb-3">
+        <span class="flex h-5 items-center justify-center"><SkeletonBlock width-class="w-40" /></span>
+        <span class="flex h-5 items-center justify-center"><SkeletonBlock width-class="w-40" /></span>
+      </div>
+      <SkeletonAmountLines :line-count="5" list-class="space-y-1.5" />
+      <div class="mt-4">
+        <SkeletonTable :columns="SKELETON_SLIP_COLUMNS" :row-count="4" />
+      </div>
+    </div>
+  </SkeletonRegion>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

@@ -12,11 +12,12 @@ import { buildClassListQuery, readClassListQuery } from '@/utils/classListSearch
 import { REPORT_CARD_BREAK_CLASS } from '@/utils/gradingPrint.js'
 import { buildSectionReportCards } from '@/utils/reportCardDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import ReportCardSheetSkeleton from '@/components/ReportCardSheetSkeleton.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 
 const HTTP_NOT_FOUND = 404
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const BACK_LABEL = 'Back to my classes'
-const LOADING_TEXT = 'Loading…'
 const NOT_FOUND_TEXT = 'This section does not exist.'
 const FORBIDDEN_TEXT = 'You cannot open these report cards.'
 const EMPTY_TEXT = 'No students in this section yet.'
@@ -116,7 +117,9 @@ watch(sectionId, loadReportCards, { immediate: true })
     </button>
   </div>
 
-  <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isLoading && reportCards.length === 0" class="rounded-lg border border-line bg-surface p-4">
+    <ReportCardSheetSkeleton />
+  </SkeletonRegion>
 
   <section v-if="blockedText" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ blockedText }}</p>

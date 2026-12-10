@@ -20,13 +20,18 @@ import {
 import { buildCsvFileName, downloadCsvFile } from '@/utils/csvExport.js'
 import { toIsoDate } from '@/utils/enrollmentForm.js'
 import { findAsOfError } from '@/utils/reportDisplay.js'
+import ReportSectionSkeleton from '@/components/ReportSectionSkeleton.vue'
+import SkeletonAmountLines from '@/components/SkeletonAmountLines.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import { buildSkeletonKeys } from '@/utils/skeletonLayout.js'
 
 const REPORT_TITLE = 'Balance sheet'
 const REPORT_SLUG = 'balance-sheet'
 const AS_OF_ID = 'balance-sheet-as-of'
 const AS_OF_ERROR_ID = 'balance-sheet-as-of-error'
 const EMPTY_TEXT = 'Pick a valid date to see the balance sheet.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_SECTION_KEYS = buildSkeletonKeys(2)
 const LOAD_FAILED_MESSAGE = 'Could not load the balance sheet.'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
 const INPUT_CLASS =
@@ -113,7 +118,11 @@ onMounted(loadBalanceSheet)
     </div>
     <ReportPrintHeader :title="REPORT_TITLE" :items="printItems" />
 
-    <p v-if="isLoading && !balanceSheet" class="px-4 py-8 text-center text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isLoading && !balanceSheet" class="border-t border-line pt-3">
+      <div class="flex h-6 items-center px-4"><SkeletonBlock width-class="w-32" /></div>
+      <ReportSectionSkeleton v-for="sectionKey in SKELETON_SECTION_KEYS" :key="sectionKey" />
+      <SkeletonAmountLines :line-count="1" list-class="" line-class="border-t border-line px-4 py-2" />
+    </SkeletonRegion>
     <p v-else-if="!balanceSheet" class="px-4 py-8 text-center text-sm text-ink-muted">{{ EMPTY_TEXT }}</p>
 
     <template v-if="balanceSheet">
