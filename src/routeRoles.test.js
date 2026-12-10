@@ -55,6 +55,8 @@ import {
   SECTION_REPORT_CARDS_ROUTE_NAME,
   STATEMENT_OF_ACCOUNT_ROUTE_NAME,
   STUDENT_LEDGER_ROUTE_NAME,
+  MISSING_REQUIREMENTS_ROUTE_NAME,
+  REQUIREMENT_TYPES_ROUTE_NAME,
 } from '@/routeNames.js'
 
 const GRADING_ROUTES = [CLASS_RECORD_ROUTE_NAME, REPORT_CARD_ROUTE_NAME, SECTION_REPORT_CARDS_ROUTE_NAME]
@@ -234,6 +236,15 @@ describe('ROUTE_ROLES', () => {
 
   it('gives both Attendance pages to admin and registrar only', () => {
     for (const routeName of [ATTENDANCE_TODAY_ROUTE_NAME, ATTENDANCE_RECORDS_ROUTE_NAME]) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'registrar'])
+      for (const otherRole of ['cashier', 'teacher', 'accountant']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
+  })
+
+  it('gives Missing requirements and Requirement types to admin and registrar only', () => {
+    for (const routeName of [MISSING_REQUIREMENTS_ROUTE_NAME, REQUIREMENT_TYPES_ROUTE_NAME]) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'registrar'])
       for (const otherRole of ['cashier', 'teacher', 'accountant']) {
         expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)

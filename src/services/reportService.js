@@ -6,6 +6,7 @@ const BALANCE_SHEET_PATH = '/reports/balance-sheet'
 const AR_AGING_PATH = '/reports/ar-aging'
 const GOVERNMENT_RECEIVABLES_PATH = '/reports/government-receivables'
 const CHECK_REGISTER_PATH = '/reports/check-register'
+const MISSING_REQUIREMENTS_PATH = '/reports/missing-requirements'
 
 export async function fetchTrialBalance(trialBalanceParams) {
   const response = await http.get(TRIAL_BALANCE_PATH, { params: trialBalanceParams })
@@ -34,5 +35,10 @@ export async function fetchGovernmentReceivables(governmentReceivablesParams) {
 
 export async function fetchCheckRegister(checkRegisterParams) {
   const response = await http.get(CHECK_REGISTER_PATH, { params: checkRegisterParams })
+  return response.data
+}
+
+export async function fetchMissingRequirements(missingRequirementsParams) {
+  const response = await http.get(MISSING_REQUIREMENTS_PATH, { params: missingRequirementsParams })
   return response.data
 }

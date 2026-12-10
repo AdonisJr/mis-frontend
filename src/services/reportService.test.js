@@ -6,6 +6,7 @@ import {
   fetchCheckRegister,
   fetchGovernmentReceivables,
   fetchIncomeStatement,
+  fetchMissingRequirements,
   fetchTrialBalance,
 } from '@/services/reportService.js'
 
@@ -34,6 +35,12 @@ const REPORT_CASES = [
     fetchReport: fetchCheckRegister,
     path: '/reports/check-register',
     params: { from: '2026-01-01', to: '2026-12-10', payment_method: 'check' },
+  },
+  {
+    name: 'fetchMissingRequirements',
+    fetchReport: fetchMissingRequirements,
+    path: '/reports/missing-requirements',
+    params: { school_year_id: 2, term_id: 5, requirement_type_id: 9 },
   },
 ]
 

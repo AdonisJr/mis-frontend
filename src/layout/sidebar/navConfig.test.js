@@ -17,6 +17,9 @@ import {
   DAY_END_ROUTE_NAME,
   CURRICULUM_ROUTE_NAME,
   DASHBOARD_ROUTE_NAME,
+  ENROLLMENT_ROUTE_NAME,
+  MISSING_REQUIREMENTS_ROUTE_NAME,
+  REQUIREMENT_TYPES_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
   GENERAL_LEDGER_ROUTE_NAME,
   JOURNAL_ENTRIES_ROUTE_NAME,
@@ -293,6 +296,24 @@ describe('listVisibleNavItems', () => {
       const visibleNames = listRouteNames([otherRole])
       expect(visibleNames).not.toContain(ATTENDANCE_TODAY_ROUTE_NAME)
       expect(visibleNames).not.toContain(ATTENDANCE_RECORDS_ROUTE_NAME)
+    }
+  })
+
+  it('puts Missing requirements then Requirement types right after Enrollment in People, for admin and registrar only', () => {
+    const enrollmentIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === ENROLLMENT_ROUTE_NAME)
+    expect(NAV_ITEMS[enrollmentIndex + 1].routeName).toBe(MISSING_REQUIREMENTS_ROUTE_NAME)
+    expect(NAV_ITEMS[enrollmentIndex + 2].routeName).toBe(REQUIREMENT_TYPES_ROUTE_NAME)
+    expect(NAV_ITEMS[enrollmentIndex + 1].group).toBe('People')
+    expect(NAV_ITEMS[enrollmentIndex + 2].group).toBe('People')
+    for (const allowedRole of ['admin', 'registrar']) {
+      expect(listRouteNames([allowedRole])).toEqual(
+        expect.arrayContaining([MISSING_REQUIREMENTS_ROUTE_NAME, REQUIREMENT_TYPES_ROUTE_NAME]),
+      )
+    }
+    for (const otherRole of ['cashier', 'teacher', 'accountant']) {
+      const visibleNames = listRouteNames([otherRole])
+      expect(visibleNames).not.toContain(MISSING_REQUIREMENTS_ROUTE_NAME)
+      expect(visibleNames).not.toContain(REQUIREMENT_TYPES_ROUTE_NAME)
     }
   })
 })

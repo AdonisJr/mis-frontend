@@ -8,6 +8,16 @@ export const STUDENT_GENDER_OPTIONS = Object.freeze([
   { value: 'female', label: 'Female' },
 ])
 
+// mirrors the backend Student::ADMISSION_TYPES
+export const STUDENT_ADMISSION_TYPE_OPTIONS = Object.freeze([
+  Object.freeze({ value: 'new', label: 'New' }),
+  Object.freeze({ value: 'transferee', label: 'Transferee' }),
+  Object.freeze({ value: 'returning', label: 'Returning' }),
+])
+export const DEFAULT_ADMISSION_TYPE = 'new'
+const ADMISSION_TYPE_VALUES = STUDENT_ADMISSION_TYPE_OPTIONS.map((option) => option.value)
+const ADMISSION_TYPE_MESSAGE = 'Choose an admission type.'
+
 export const STUDENT_FIELD_LABELS = Object.freeze({
   lrn: 'LRN',
   first_name: 'First name',
@@ -20,6 +30,7 @@ export const STUDENT_FIELD_LABELS = Object.freeze({
   guardian_name: 'Guardian name',
   guardian_relationship: 'Guardian relationship',
   guardian_contact: 'Guardian contact',
+  admission_type: 'Admission type',
 })
 
 export const STUDENT_FORM_FIELDS = Object.freeze(Object.keys(STUDENT_FIELD_LABELS))
@@ -45,12 +56,14 @@ function toPayloadValue(formValues, fieldKey) {
 }
 
 export function createEmptyStudentForm() {
-  return Object.fromEntries(STUDENT_FORM_FIELDS.map((fieldKey) => [fieldKey, '']))
+  const emptyForm = Object.fromEntries(STUDENT_FORM_FIELDS.map((fieldKey) => [fieldKey, '']))
+  return { ...emptyForm, admission_type: DEFAULT_ADMISSION_TYPE }
 }
 
 export function buildFormFromStudent(student) {
   if (student === null || typeof student !== 'object') return createEmptyStudentForm()
-  return Object.fromEntries(STUDENT_FORM_FIELDS.map((fieldKey) => [fieldKey, student[fieldKey] ?? '']))
+  const studentForm = Object.fromEntries(STUDENT_FORM_FIELDS.map((fieldKey) => [fieldKey, student[fieldKey] ?? '']))
+  return { ...studentForm, admission_type: student.admission_type || DEFAULT_ADMISSION_TYPE }
 }
 
 export function findStudentFormErrors(formValues) {
@@ -60,6 +73,7 @@ export function findStudentFormErrors(formValues) {
   }
   const trimmedLrn = toTrimmedText(formValues?.lrn)
   if (trimmedLrn !== '' && !LRN_PATTERN.test(trimmedLrn)) formErrors.lrn = [LRN_FORMAT_MESSAGE]
+  if (!ADMISSION_TYPE_VALUES.includes(formValues?.admission_type)) formErrors.admission_type = [ADMISSION_TYPE_MESSAGE]
   return formErrors
 }
 

@@ -3,6 +3,7 @@ import {
   CONTACT_MAX_LENGTH,
   LRN_LENGTH,
   OPTIONAL_STUDENT_FIELDS,
+  STUDENT_ADMISSION_TYPE_OPTIONS,
   STUDENT_FIELD_LABELS,
   STUDENT_GENDER_OPTIONS,
   TEXT_MAX_LENGTH,
@@ -14,6 +15,7 @@ const MIDDLE_NAME_FIELD = 'middle_name'
 const LAST_NAME_FIELD = 'last_name'
 const BIRTH_DATE_FIELD = 'birth_date'
 const GENDER_FIELD = 'gender'
+const ADMISSION_TYPE_FIELD = 'admission_type'
 const ADDRESS_FIELD = 'address'
 const CONTACT_FIELD = 'contact'
 const GUARDIAN_NAME_FIELD = 'guardian_name'
@@ -185,6 +187,27 @@ function getFieldLabel(fieldKey) {
           </select>
           <p v-if="getFieldError(GENDER_FIELD)" :id="getErrorId(GENDER_FIELD)" class="mt-1 text-xs text-danger">
             {{ getFieldError(GENDER_FIELD) }}
+          </p>
+        </div>
+        <div>
+          <label :for="getFieldId(ADMISSION_TYPE_FIELD)" class="mb-1 block text-sm font-semibold text-ink">
+            {{ getFieldLabel(ADMISSION_TYPE_FIELD) }}
+          </label>
+          <select
+            :id="getFieldId(ADMISSION_TYPE_FIELD)"
+            :value="modelValue[ADMISSION_TYPE_FIELD]"
+            :class="INPUT_CLASS"
+            :disabled="isDisabled"
+            :aria-invalid="Boolean(getFieldError(ADMISSION_TYPE_FIELD))"
+            :aria-describedby="getDescribedBy(ADMISSION_TYPE_FIELD)"
+            @change="updateField(ADMISSION_TYPE_FIELD, $event.target.value)"
+          >
+            <option v-for="admissionOption in STUDENT_ADMISSION_TYPE_OPTIONS" :key="admissionOption.value" :value="admissionOption.value">
+              {{ admissionOption.label }}
+            </option>
+          </select>
+          <p v-if="getFieldError(ADMISSION_TYPE_FIELD)" :id="getErrorId(ADMISSION_TYPE_FIELD)" class="mt-1 text-xs text-danger">
+            {{ getFieldError(ADMISSION_TYPE_FIELD) }}
           </p>
         </div>
       </div>
