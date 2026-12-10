@@ -28,6 +28,8 @@ import {
   DISCOUNT_TYPES_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
   ENROLLMENT_ROUTE_NAME,
+  MISSING_REQUIREMENTS_ROUTE_NAME,
+  REQUIREMENT_TYPES_ROUTE_NAME,
   FEE_SCHEDULES_ROUTE_NAME,
   GENERAL_LEDGER_ROUTE_NAME,
   JOURNAL_ENTRIES_ROUTE_NAME,
@@ -93,6 +95,18 @@ const routes = [
         name: ENROLLMENT_ROUTE_NAME,
         component: () => import('@/views/EnrollmentView.vue'),
         meta: { roles: ROUTE_ROLES[ENROLLMENT_ROUTE_NAME], title: 'Enrollment' },
+      },
+      {
+        path: 'missing-requirements',
+        name: MISSING_REQUIREMENTS_ROUTE_NAME,
+        component: () => import('@/views/MissingRequirementsView.vue'),
+        meta: { roles: ROUTE_ROLES[MISSING_REQUIREMENTS_ROUTE_NAME], title: 'Missing requirements', isPrintable: true },
+      },
+      {
+        path: 'requirement-types',
+        name: REQUIREMENT_TYPES_ROUTE_NAME,
+        component: () => import('@/views/RequirementTypesView.vue'),
+        meta: { roles: ROUTE_ROLES[REQUIREMENT_TYPES_ROUTE_NAME], title: 'Requirement types' },
       },
       {
         path: 'employees',

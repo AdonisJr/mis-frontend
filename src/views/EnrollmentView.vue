@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import { CalendarArrowRight, CheckCheck, FileText, KeyRound, Plus } from '@lucide/vue'
 import DataTable from '@/components/DataTable.vue'
+import IncompleteRequirementsBadge from '@/components/IncompleteRequirementsBadge.vue'
 import TablePagination from '@/components/TablePagination.vue'
 import ConfirmDialog from '@/components/modal/ConfirmDialog.vue'
 import EnrollmentFilterBar from '@/components/EnrollmentFilterBar.vue'
@@ -404,9 +405,12 @@ onBeforeUnmount(cancelPendingSearch)
         <span class="whitespace-nowrap font-mono text-xs tabular-nums">{{ row.student?.lrn }}</span>
       </template>
       <template #cell-student="{ row }">
-        <span class="block max-w-64 truncate font-semibold" :title="formatEnrollmentStudentName(row.student)">
-          {{ formatEnrollmentStudentName(row.student) }}
-        </span>
+        <div class="flex items-center gap-2">
+          <span class="block max-w-64 truncate font-semibold" :title="formatEnrollmentStudentName(row.student)">
+            {{ formatEnrollmentStudentName(row.student) }}
+          </span>
+          <IncompleteRequirementsBadge :count="row.student?.incomplete_requirements_count" />
+        </div>
       </template>
       <template #cell-grade_level="{ row }">
         <span class="whitespace-nowrap">{{ formatEnrollmentGradeLevel(row) }}</span>

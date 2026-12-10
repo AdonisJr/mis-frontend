@@ -1,6 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
+import { TriangleAlert } from '@lucide/vue'
+import IncompleteRequirementsBadge from '@/components/IncompleteRequirementsBadge.vue'
 import Modal from '@/components/modal/Modal.vue'
 import EnrollmentFormFields from '@/components/EnrollmentFormFields.vue'
 import PaymentHoldNotice from '@/components/PaymentHoldNotice.vue'
@@ -26,6 +28,7 @@ import {
 import { buildHoldNoticeRows, buildHoldNoticeSummary, listGrantableYears } from '@/utils/paymentHoldDisplay.js'
 import { buildHoldCheckParams } from '@/utils/paymentHoldSearch.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import { buildEnrollWarningText } from '@/utils/studentRequirementDisplay.js'
 import {
   applySearchChange,
   buildStudentListParams,
@@ -83,6 +86,9 @@ const authStore = useAuthStore()
 
 const noticeRows = computed(() => buildHoldNoticeRows(holdCheck.value?.unpaid_years))
 const isOnHold = computed(() => holdCheck.value?.on_hold === true || guardMessage.value !== '')
+const requirementWarningText = computed(() =>
+  buildEnrollWarningText(pickedStudent.value?.incomplete_requirements_count),
+)
 const canGrant = computed(() => authStore.hasAnyRole(PAYMENT_RECORDER_ROLES))
 const grantYears = computed(() => listGrantableYears(holdCheck.value?.unpaid_years))
 const isNoticeShown = computed(() => noticeRows.value.length > 0 || guardMessage.value !== '')
@@ -307,6 +313,13 @@ onBeforeUnmount(cancelPendingStudentSearch)
         :is-on-hold="isOnHold"
         @grant="openGrant"
       />
+      <div v-if="requirementWarningText !== ''" role="status" class="rounded-lg border border-line bg-surface p-3">
+        <div class="flex flex-wrap items-center gap-2 text-sm text-ink">
+          <TriangleAlert :size="16" class="text-warning" aria-hidden="true" />
+          <IncompleteRequirementsBadge :count="pickedStudent.incomplete_requirements_count" />
+          <span>{{ requirementWarningText }}</span>
+        </div>
+      </div>
     </form>
     <template #footer>
       <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" :disabled="isSaving" @click="closeModal">

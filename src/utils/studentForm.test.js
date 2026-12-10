@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  STUDENT_ADMISSION_TYPE_OPTIONS,
   STUDENT_FORM_FIELDS,
   STUDENT_GENDER_OPTIONS,
   buildFormFromStudent,
@@ -23,6 +24,7 @@ function buildCompleteForm() {
     guardian_name: 'Maria Dela Cruz',
     guardian_relationship: 'Mother',
     guardian_contact: '09181234567',
+    admission_type: 'transferee',
   }
 }
 
@@ -35,16 +37,29 @@ describe('STUDENT_GENDER_OPTIONS', () => {
   })
 })
 
+describe('STUDENT_ADMISSION_TYPE_OPTIONS', () => {
+  it('mirrors the backend admission types', () => {
+    expect(STUDENT_ADMISSION_TYPE_OPTIONS.map((option) => option.value)).toEqual(['new', 'transferee', 'returning'])
+  })
+})
+
 describe('createEmptyStudentForm', () => {
-  it('returns the eleven form fields as empty strings', () => {
+  it('returns the twelve form fields empty except the admission type, which defaults to new', () => {
     const emptyForm = createEmptyStudentForm()
     expect(Object.keys(emptyForm)).toEqual([...STUDENT_FORM_FIELDS])
-    expect(Object.keys(emptyForm)).toHaveLength(11)
-    expect(Object.values(emptyForm).every((fieldValue) => fieldValue === '')).toBe(true)
+    expect(Object.keys(emptyForm)).toHaveLength(12)
+    expect(emptyForm.admission_type).toBe('new')
+    const { admission_type: _admissionType, ...otherFields } = emptyForm
+    expect(Object.values(otherFields).every((fieldValue) => fieldValue === '')).toBe(true)
   })
 })
 
 describe('buildFormFromStudent', () => {
+  it('falls back to new when the row has no admission type', () => {
+    const { admission_type: _admissionType, ...rowWithoutType } = buildCompleteForm()
+    expect(buildFormFromStudent(rowWithoutType).admission_type).toBe('new')
+  })
+
   it('copies the editable fields and turns null into an empty string', () => {
     const student = { ...buildCompleteForm(), middle_name: null, address: null, contact: null }
     expect(buildFormFromStudent(student)).toEqual({ ...buildCompleteForm(), middle_name: '', address: '', contact: '' })
@@ -69,6 +84,16 @@ describe('buildFormFromStudent', () => {
 })
 
 describe('findStudentFormErrors', () => {
+  it('flags an admission type that is not listed', () => {
+    const formErrors = findStudentFormErrors({ ...buildCompleteForm(), admission_type: 'visitor' })
+    expect(formErrors).toEqual({ admission_type: ['Choose an admission type.'] })
+  })
+
+  it('flags an admission type that is not listed', () => {
+    const formErrors = findStudentFormErrors({ ...buildCompleteForm(), admission_type: 'visitor' })
+    expect(formErrors).toEqual({ admission_type: ['Choose an admission type.'] })
+  })
+
   it('returns no errors for a complete form', () => {
     expect(findStudentFormErrors(buildCompleteForm())).toEqual({})
   })

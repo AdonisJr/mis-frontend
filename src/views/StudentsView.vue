@@ -1,8 +1,9 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useToast } from 'vue-toastification'
-import { IdCard, Pencil, Plus, Smartphone, Trash2, UsersRound } from '@lucide/vue'
+import { IdCard, ListChecks, Pencil, Plus, Smartphone, Trash2, UsersRound } from '@lucide/vue'
 import DataTable from '@/components/DataTable.vue'
+import IncompleteRequirementsBadge from '@/components/IncompleteRequirementsBadge.vue'
 import Modal from '@/components/modal/Modal.vue'
 import ConfirmDialog from '@/components/modal/ConfirmDialog.vue'
 import StudentFilterBar from '@/components/StudentFilterBar.vue'
@@ -10,6 +11,7 @@ import StudentFormFields from '@/components/StudentFormFields.vue'
 import TablePagination from '@/components/TablePagination.vue'
 import StudentMobileAccountModalView from '@/views/StudentMobileAccountModalView.vue'
 import StudentParentsModalView from '@/views/StudentParentsModalView.vue'
+import StudentRequirementsModalView from '@/views/StudentRequirementsModalView.vue'
 import StudentRfidModalView from '@/views/StudentRfidModalView.vue'
 import { createStudent, deleteStudent, fetchStudents, updateStudent } from '@/services/studentService.js'
 import { fetchGradeLevels } from '@/services/gradeLevelService.js'
@@ -40,6 +42,7 @@ const STUDENT_COLUMNS = [
   { key: 'current_enrollment', label: 'Current section' },
   { key: 'guardian_contact', label: 'Guardian contact' },
   { key: 'rfid', label: 'RFID' },
+  { key: 'incomplete_requirements_count', label: 'Requirements' },
 ]
 const STUDENT_ROW_KEY = 'id'
 const STUDENT_FORM_ID = 'student-form'
@@ -102,6 +105,7 @@ const authStore = useAuthStore()
 const canUseRegistryActions = computed(() => authStore.hasAnyRole(ADMIN_REGISTRAR_ROLES))
 const mobileAccountStudent = ref(null)
 const parentsStudent = ref(null)
+const requirementsStudent = ref(null)
 
 function openMobileAccount(student) {
   mobileAccountStudent.value = student
@@ -109,6 +113,10 @@ function openMobileAccount(student) {
 
 function openParents(student) {
   parentsStudent.value = student
+}
+
+function openRequirements(student) {
+  requirementsStudent.value = student
 }
 
 const rfidStudent = ref(null)
@@ -339,6 +347,9 @@ onBeforeUnmount(cancelPendingSearch)
           {{ NO_CARD_TEXT }}
         </span>
       </template>
+      <template #cell-incomplete_requirements_count="{ value }">
+        <IncompleteRequirementsBadge :count="value" />
+      </template>
       <template #actions="{ row }">
         <div class="flex justify-end gap-2">
           <button
@@ -373,6 +384,17 @@ onBeforeUnmount(cancelPendingSearch)
           >
             <UsersRound :size="16" aria-hidden="true" />
             <span class="hidden sm:inline">Parents</span>
+          </button>
+          <button
+            v-if="canUseRegistryActions"
+            type="button"
+            :class="SECONDARY_BUTTON_CLASS"
+            class="text-ink"
+            :aria-label="`Requirements of ${formatStudentName(row)}`"
+            @click="openRequirements(row)"
+          >
+            <ListChecks :size="16" aria-hidden="true" />
+            <span class="hidden sm:inline">Requirements</span>
           </button>
           <button
             type="button"
@@ -441,6 +463,12 @@ onBeforeUnmount(cancelPendingSearch)
   <StudentMobileAccountModalView :student="mobileAccountStudent" @close="mobileAccountStudent = null" />
 
   <StudentParentsModalView :student="parentsStudent" @close="parentsStudent = null" />
+
+  <StudentRequirementsModalView
+    :student="requirementsStudent"
+    @close="requirementsStudent = null"
+    @changed="loadStudents"
+  />
 
   <StudentRfidModalView :student="rfidStudent" @close="rfidStudent = null" @changed="loadStudents" />
 </template>
