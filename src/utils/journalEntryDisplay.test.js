@@ -15,6 +15,7 @@ import {
   getJournalStatusChip,
   isBillingEntry,
   isJournalDraft,
+  isSystemEntry,
   listAccountOptions,
 } from '@/utils/journalEntryDisplay.js'
 
@@ -210,6 +211,24 @@ describe('disbursement entries', () => {
     expect(buildSourceLinkTarget(voucherEntry)).toEqual({
       label: 'Open voucher',
       to: { name: 'DisbursementVoucherDetail', params: { voucherId: 8 } },
+    })
+  })
+})
+
+describe('year-end close entries', () => {
+  it('shows the Year-end close chip', () => {
+    expect(getJournalSourceChip('year_end_close').label).toBe('Year-end close')
+  })
+
+  it('locks edit and reverse and links to the periods page with the year', () => {
+    const closingEntry = { source: 'year_end_close', status: 'draft', can_reverse: true, source_link: { type: 'year_end_close', id: 2030 } }
+    expect(isBillingEntry(closingEntry)).toBe(false)
+    expect(isSystemEntry(closingEntry)).toBe(true)
+    expect(canEditJournalDraft(closingEntry)).toBe(false)
+    expect(canReverseJournalEntry(closingEntry)).toBe(false)
+    expect(buildSourceLinkTarget(closingEntry)).toEqual({
+      label: 'Open accounting periods',
+      to: { name: 'AccountingPeriods', query: { year: '2030' } },
     })
   })
 })

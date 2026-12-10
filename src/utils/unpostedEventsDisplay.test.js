@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import {
   UNPOSTED_EVENT_COLUMNS,
   buildPostPendingSummary,
+  buildPostPendingToastText,
   buildUnpostedRows,
   formatUnpostedReason,
   formatUnpostedType,
@@ -75,6 +76,7 @@ describe('buildPostPendingSummary', () => {
     expect(buildPostPendingSummary({ posted_count: 1, failed_count: 0, failures: [] })).toEqual({
       postedText: 'Posted 1 event.',
       failedText: '',
+      skippedText: '',
       failedLines: [],
     })
     expect(buildPostPendingSummary({ posted_count: 3, failed_count: 0, failures: [] }).postedText).toBe('Posted 3 events.')
@@ -92,10 +94,39 @@ describe('buildPostPendingSummary', () => {
   })
 
   it('says nothing to post for zero, empty and non-object responses', () => {
-    const empty = { postedText: 'Nothing to post.', failedText: '', failedLines: [] }
+    const empty = { postedText: 'Nothing to post.', failedText: '', skippedText: '', failedLines: [] }
     expect(buildPostPendingSummary({ posted_count: 0, failed_count: 0, failures: [] })).toEqual(empty)
     expect(buildPostPendingSummary(null)).toEqual(empty)
     expect(buildPostPendingSummary('x')).toEqual(empty)
+  })
+})
+
+describe('period_closed events', () => {
+  it('words the closed-period reason from the event date and falls back on a malformed date', () => {
+    const closedEvent = { ...EVENT, reason: 'period_closed', reason_message: 'Its accounting period is closed.' }
+    expect(formatUnpostedReason({ ...closedEvent, date: '2030-03-14' })).toBe(
+      'Period closed — reopen March 2030 or post a manual adjustment',
+    )
+    expect(formatUnpostedReason({ ...closedEvent, date: 'soon' })).toBe('Its accounting period is closed.')
+  })
+
+  it('words the skipped count in singular and plural and drops the nothing-to-post text', () => {
+    const oneSkipped = buildPostPendingSummary({ posted_count: 0, failed_count: 0, skipped_count: 1, failures: [] })
+    expect(oneSkipped.skippedText).toBe('Skipped 1 event in a closed period.')
+    expect(oneSkipped.postedText).toBe('')
+    expect(buildPostPendingSummary({ posted_count: 2, skipped_count: 3 }).skippedText).toBe('Skipped 3 events in closed periods.')
+  })
+
+  it('joins the non-empty summary parts into the toast text', () => {
+    const toastText = buildPostPendingToastText({ postedText: 'Posted 2 events.', failedText: '1 could not be posted:', skippedText: '' })
+    expect(toastText).toBe('Posted 2 events. 1 could not be posted:')
+    expect(buildPostPendingToastText({ postedText: '', failedText: '', skippedText: 'Skipped 1 event in a closed period.' })).toBe(
+      'Skipped 1 event in a closed period.',
+    )
+    expect(buildPostPendingToastText({ postedText: 'Nothing to post.', failedText: '', skippedText: '' })).toBe('Nothing to post.')
+    expect(buildPostPendingToastText({ postedText: '', failedText: '2 could not be posted:', skippedText: '' })).toBe(
+      '2 could not be posted:',
+    )
   })
 })
 

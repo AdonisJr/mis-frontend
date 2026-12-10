@@ -18,6 +18,8 @@ export const ALL_TYPES_LABEL = 'All types'
 
 const ZERO_SHOWN_TEXT = 'Shown'
 const ZERO_HIDDEN_TEXT = 'Hidden'
+const CLOSING_EXCLUDED_TEXT = 'Excluded'
+const CLOSING_INCLUDED_TEXT = 'Included'
 const TOTAL_ROW_LABEL = 'Total'
 const TYPE_VALUES = ACCOUNT_TYPE_OPTIONS.map((typeOption) => typeOption.value)
 
@@ -26,7 +28,7 @@ function isRecordObject(record) {
 }
 
 export function createTrialBalanceFilters(todayIso) {
-  return { asOf: todayIso, type: '', isZeroIncluded: false }
+  return { asOf: todayIso, type: '', isZeroIncluded: false, isClosingExcluded: false }
 }
 
 export function buildTrialBalanceParams(trialBalanceFilters) {
@@ -34,6 +36,7 @@ export function buildTrialBalanceParams(trialBalanceFilters) {
   const trialBalanceParams = { as_of: trialBalanceFilters.asOf }
   if (TYPE_VALUES.includes(trialBalanceFilters.type)) trialBalanceParams.type = trialBalanceFilters.type
   if (trialBalanceFilters.isZeroIncluded === true) trialBalanceParams.include_zero = 1
+  if (trialBalanceFilters.isClosingExcluded === true) trialBalanceParams.exclude_closing = 1
   return trialBalanceParams
 }
 
@@ -75,6 +78,7 @@ export function buildTrialBalancePrintItems(trialBalanceFilters) {
     buildPrintItem('As of', formatDisplayDate(trialBalanceFilters?.asOf)),
     buildPrintItem('Type', getAccountTypeLabel(trialBalanceFilters?.type)),
     buildPrintItem('Zero-balance accounts', trialBalanceFilters?.isZeroIncluded ? ZERO_SHOWN_TEXT : ZERO_HIDDEN_TEXT),
+    buildPrintItem('Closing entries', trialBalanceFilters?.isClosingExcluded ? CLOSING_EXCLUDED_TEXT : CLOSING_INCLUDED_TEXT),
   ]
 }
 

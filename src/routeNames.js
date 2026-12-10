@@ -51,6 +51,7 @@ export const DISBURSEMENT_VOUCHER_CREATE_ROUTE_NAME = 'DisbursementVoucherCreate
 export const DISBURSEMENT_VOUCHER_DETAIL_ROUTE_NAME = 'DisbursementVoucherDetail'
 export const DISBURSEMENT_VOUCHER_EDIT_ROUTE_NAME = 'DisbursementVoucherEdit'
 export const CHECK_REGISTER_ROUTE_NAME = 'CheckRegister'
+export const ACCOUNTING_PERIODS_ROUTE_NAME = 'AccountingPeriods'
 export const MY_CLASSES_ROUTE_NAME = 'MyClasses'
 export const CLASS_LIST_ROUTE_NAME = 'ClassList'
 export const CLASS_RECORD_ROUTE_NAME = 'ClassRecord'

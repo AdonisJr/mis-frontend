@@ -25,7 +25,12 @@ const TRIAL_BALANCE = {
 
 describe('createTrialBalanceFilters', () => {
   it('starts as of today with all types and zero accounts hidden', () => {
-    expect(createTrialBalanceFilters('2026-11-26')).toEqual({ asOf: '2026-11-26', type: '', isZeroIncluded: false })
+    expect(createTrialBalanceFilters('2026-11-26')).toEqual({
+      asOf: '2026-11-26',
+      type: '',
+      isZeroIncluded: false,
+      isClosingExcluded: false,
+    })
   })
 })
 
@@ -42,6 +47,13 @@ describe('buildTrialBalanceParams', () => {
   it('drops an unknown type', () => {
     const trialBalanceFilters = { asOf: '2026-11-26', type: 'bogus', isZeroIncluded: false }
     expect(buildTrialBalanceParams(trialBalanceFilters)).toEqual({ as_of: '2026-11-26' })
+  })
+
+  it('sends exclude_closing as the number 1 only when on', () => {
+    const onFilters = { asOf: '2026-11-26', type: '', isZeroIncluded: false, isClosingExcluded: true }
+    const offFilters = { asOf: '2026-11-26', type: '', isZeroIncluded: false, isClosingExcluded: false }
+    expect(buildTrialBalanceParams(onFilters)).toEqual({ as_of: '2026-11-26', exclude_closing: 1 })
+    expect(buildTrialBalanceParams(offFilters)).not.toHaveProperty('exclude_closing')
   })
 
   it('sends include_zero as the number 1 when on and omits it when off', () => {
@@ -114,9 +126,9 @@ describe('buildLedgerLinkTarget', () => {
 })
 
 describe('buildTrialBalancePrintItems', () => {
-  it('lists the as-of date, type and zero-balance toggle', () => {
+  it('lists the as-of date, type, zero-balance toggle and closing entries', () => {
     const printItems = buildTrialBalancePrintItems({ asOf: '2026-11-26', type: 'asset', isZeroIncluded: true })
-    expect(printItems.map((printItem) => printItem.text)).toEqual(['Nov 26, 2026', 'Asset', 'Shown'])
+    expect(printItems.map((printItem) => printItem.text)).toEqual(['Nov 26, 2026', 'Asset', 'Shown', 'Included'])
     expect(buildTrialBalancePrintItems(createTrialBalanceFilters('2026-11-26'))[1].text).toBe('All')
   })
 })

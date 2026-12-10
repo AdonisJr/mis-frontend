@@ -26,13 +26,13 @@ import {
   buildJournalEntryPayload,
   createEmptyJournalEntryForm,
   findJournalEntryFormErrors,
+  pickPostRefusalErrors,
 } from '@/utils/journalEntryForm.js'
 import { buildLineAccountOptions, canPostJournalEntry, sumJournalLines } from '@/utils/journalLineGrid.js'
 import { toRecordId } from '@/utils/sectionForm.js'
 
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const HTTP_NOT_FOUND = 404
-const LINES_ERROR_PREFIX = 'lines'
 const LOADING_TEXT = 'Loading…'
 const NOT_FOUND_TEXT = 'Journal entry not found.'
 const BACK_LABEL = 'Journal entries'
@@ -188,16 +188,8 @@ function closePostConfirm() {
   isPostConfirmOpen.value = false
 }
 
-function pickLineErrors(validationErrors) {
-  const lineErrors = {}
-  for (const [errorKey, messages] of Object.entries(validationErrors ?? {})) {
-    if (errorKey.startsWith(LINES_ERROR_PREFIX)) lineErrors[errorKey] = messages
-  }
-  return lineErrors
-}
-
 function applyPostError(error, draftEntryId) {
-  const lineErrors = pickLineErrors(error.response?.data?.errors)
+  const lineErrors = pickPostRefusalErrors(error.response?.data?.errors)
   toastRequestError(error, POST_FAILED_MESSAGE)
   if (isEditing.value) {
     fieldErrors.value = lineErrors

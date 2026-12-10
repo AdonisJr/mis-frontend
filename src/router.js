@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/authStore.js'
 import {
+  ACCOUNTING_PERIODS_ROUTE_NAME,
   ASSESSMENTS_ROUTE_NAME,
   ATTENDANCE_RECORDS_ROUTE_NAME,
   ATTENDANCE_TODAY_ROUTE_NAME,
@@ -374,6 +375,12 @@ const routes = [
         name: CHECK_REGISTER_ROUTE_NAME,
         component: () => import('@/views/CheckRegisterView.vue'),
         meta: { roles: ROUTE_ROLES[CHECK_REGISTER_ROUTE_NAME], title: 'Check register', isPrintable: true },
+      },
+      {
+        path: 'accounting/periods',
+        name: ACCOUNTING_PERIODS_ROUTE_NAME,
+        component: () => import('@/views/AccountingPeriodsView.vue'),
+        meta: { roles: ROUTE_ROLES[ACCOUNTING_PERIODS_ROUTE_NAME], title: 'Accounting periods' },
       },
       {
         path: 'my-classes',

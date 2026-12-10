@@ -5,9 +5,11 @@ import { ALL_TYPES_LABEL } from '@/utils/trialBalanceDisplay.js'
 const AS_OF_LABEL = 'As of'
 const TYPE_LABEL = 'Type'
 const ZERO_LABEL = 'Include zero-balance accounts'
+const CLOSING_LABEL = 'Exclude year-end closing entries'
 const AS_OF_ID = 'trial-balance-as-of'
 const TYPE_ID = 'trial-balance-type'
 const ZERO_ID = 'trial-balance-include-zero'
+const CLOSING_ID = 'trial-balance-exclude-closing'
 const AS_OF_ERROR_ID = 'trial-balance-as-of-error'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
 const INPUT_CLASS =
@@ -17,11 +19,12 @@ defineProps({
   asOf: { type: String, required: true },
   type: { type: String, required: true },
   isZeroIncluded: { type: Boolean, required: true },
+  isClosingExcluded: { type: Boolean, required: true },
   asOfError: { type: String, default: '' },
   isDisabled: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['update:asOf', 'update:type', 'update:isZeroIncluded'])
+const emit = defineEmits(['update:asOf', 'update:type', 'update:isZeroIncluded', 'update:isClosingExcluded'])
 </script>
 
 <template>
@@ -65,6 +68,17 @@ const emit = defineEmits(['update:asOf', 'update:type', 'update:isZeroIncluded']
           @change="emit('update:isZeroIncluded', $event.target.checked)"
         />
         {{ ZERO_LABEL }}
+      </label>
+      <label :for="CLOSING_ID" class="flex items-center gap-2 pb-2 text-sm font-semibold text-ink">
+        <input
+          :id="CLOSING_ID"
+          type="checkbox"
+          :checked="isClosingExcluded"
+          :disabled="isDisabled"
+          class="size-4 rounded-md border-line focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
+          @change="emit('update:isClosingExcluded', $event.target.checked)"
+        />
+        {{ CLOSING_LABEL }}
       </label>
     </div>
     <p v-if="asOfError" :id="AS_OF_ERROR_ID" role="alert" class="mt-2 text-xs text-danger">{{ asOfError }}</p>

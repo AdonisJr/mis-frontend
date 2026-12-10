@@ -11,6 +11,7 @@ import {
   PAYEES_ROUTE_NAME,
   DISBURSEMENT_VOUCHERS_ROUTE_NAME,
   CHECK_REGISTER_ROUTE_NAME,
+  ACCOUNTING_PERIODS_ROUTE_NAME,
   CLASS_SCHEDULES_ROUTE_NAME,
   CLOSEOUTS_ROUTE_NAME,
   DAY_END_ROUTE_NAME,
@@ -135,7 +136,7 @@ describe('listVisibleNavItems', () => {
   })
 
   it('ends with the Accounting block after Payment holds', () => {
-    const accountingItems = NAV_ITEMS.slice(-15)
+    const accountingItems = NAV_ITEMS.slice(-16)
     expect(accountingItems.map((navItem) => navItem.routeName)).toEqual([
       CHART_OF_ACCOUNTS_ROUTE_NAME,
       JOURNAL_ENTRIES_ROUTE_NAME,
@@ -152,9 +153,10 @@ describe('listVisibleNavItems', () => {
       AR_AGING_ROUTE_NAME,
       GOVERNMENT_RECEIVABLES_ROUTE_NAME,
       CHECK_REGISTER_ROUTE_NAME,
+      ACCOUNTING_PERIODS_ROUTE_NAME,
     ])
     expect(accountingItems.every((navItem) => navItem.group === 'Accounting')).toBe(true)
-    expect(NAV_ITEMS[NAV_ITEMS.length - 16].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
+    expect(NAV_ITEMS[NAV_ITEMS.length - 17].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
   })
 
   it('shows Journal entries and General ledger to admin and accountant only', () => {
@@ -198,6 +200,14 @@ describe('listVisibleNavItems', () => {
     }
   })
 
+  it('shows Periods to admin and accountant only', () => {
+    expect(listRouteNames(['admin'])).toContain(ACCOUNTING_PERIODS_ROUTE_NAME)
+    expect(listRouteNames(['accountant'])).toContain(ACCOUNTING_PERIODS_ROUTE_NAME)
+    for (const otherRole of ['registrar', 'cashier', 'teacher']) {
+      expect(listRouteNames([otherRole])).not.toContain(ACCOUNTING_PERIODS_ROUTE_NAME)
+    }
+  })
+
   it('shows the four report items to admin and accountant only', () => {
     for (const routeName of REPORT_ROUTE_NAMES) {
       expect(listRouteNames(['admin'])).toContain(routeName)
@@ -230,6 +240,7 @@ describe('listVisibleNavItems', () => {
       AR_AGING_ROUTE_NAME,
       GOVERNMENT_RECEIVABLES_ROUTE_NAME,
       CHECK_REGISTER_ROUTE_NAME,
+      ACCOUNTING_PERIODS_ROUTE_NAME,
     ])
     expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual([
       'Dashboard',
@@ -252,6 +263,7 @@ describe('listVisibleNavItems', () => {
       'ArAging',
       'GovernmentReceivables',
       'CheckRegister',
+      'AccountingPeriods',
     ])
   })
 

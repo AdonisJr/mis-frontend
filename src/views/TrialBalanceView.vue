@@ -98,10 +98,12 @@ onMounted(loadTrialBalance)
       :as-of="filters.asOf"
       :type="filters.type"
       :is-zero-included="filters.isZeroIncluded"
+      :is-closing-excluded="filters.isClosingExcluded"
       :as-of-error="asOfError"
       @update:as-of="changeFilter('asOf', $event)"
       @update:type="changeFilter('type', $event)"
       @update:is-zero-included="changeFilter('isZeroIncluded', $event)"
+      @update:is-closing-excluded="changeFilter('isClosingExcluded', $event)"
     />
     <ReportPrintHeader :title="REPORT_TITLE" :items="printItems" />
 

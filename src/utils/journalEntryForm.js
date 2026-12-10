@@ -1,9 +1,14 @@
+import { isClosedPeriodMessage } from '@/utils/accountingPeriodDisplay.js'
 import { createEmptyJournalLine, createStartingLines, findJournalLinesErrors, JOURNAL_LINES_MIN } from '@/utils/journalLineGrid.js'
 import { formatCentsAsAmount, toCents } from '@/utils/moneyDisplay.js'
 import { toIdText, toRecordId } from '@/utils/sectionForm.js'
 
 export const JOURNAL_DESCRIPTION_MAX_LENGTH = 500
 export const JOURNAL_REFERENCE_MAX_LENGTH = 100
+
+const LINES_ERROR_PREFIX = 'lines'
+const ENTRY_ERROR_KEY = 'entry'
+const ENTRY_DATE_FIELD = 'entry_date'
 
 export const JOURNAL_FIELD_LABELS = Object.freeze({
   entry_date: 'Date',
@@ -111,4 +116,14 @@ export function buildJournalEntryPayload(formValues) {
     reference: referenceText === '' ? null : referenceText,
     lines: formValues.lines.map(buildPayloadLine),
   }
+}
+
+export function pickPostRefusalErrors(validationErrors) {
+  const refusalErrors = {}
+  for (const [errorKey, messages] of Object.entries(validationErrors ?? {})) {
+    if (errorKey.startsWith(LINES_ERROR_PREFIX)) refusalErrors[errorKey] = messages
+  }
+  const entryMessages = validationErrors?.[ENTRY_ERROR_KEY]
+  if (isClosedPeriodMessage(entryMessages?.[0])) refusalErrors[ENTRY_DATE_FIELD] = entryMessages
+  return refusalErrors
 }

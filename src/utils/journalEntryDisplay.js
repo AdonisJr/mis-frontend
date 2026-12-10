@@ -1,4 +1,5 @@
 import {
+  ACCOUNTING_PERIODS_ROUTE_NAME,
   BANK_DEPOSIT_DETAIL_ROUTE_NAME,
   CLOSEOUT_DETAIL_ROUTE_NAME,
   DISBURSEMENT_VOUCHER_DETAIL_ROUTE_NAME,
@@ -19,6 +20,7 @@ export const JOURNAL_SOURCE_BANK_DEPOSIT = 'bank_deposit'
 export const JOURNAL_SOURCE_GOVERNMENT_COLLECTION = 'government_collection'
 export const JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE = 'government_disallowance'
 export const JOURNAL_SOURCE_DISBURSEMENT_VOUCHER = 'disbursement_voucher'
+export const JOURNAL_SOURCE_YEAR_END_CLOSE = 'year_end_close'
 
 // mirrors JournalEntry::SOURCE_LINK_GOVERNMENT_CLAIM
 const SOURCE_LINK_GOVERNMENT_CLAIM = 'government_claim'
@@ -72,6 +74,7 @@ export const JOURNAL_SOURCE_CHIPS = Object.freeze({
   [JOURNAL_SOURCE_GOVERNMENT_COLLECTION]: Object.freeze({ label: 'Gov. collection', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE]: Object.freeze({ label: 'Gov. disallowance', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_DISBURSEMENT_VOUCHER]: Object.freeze({ label: 'Disbursement', colorClass: ACCENT_CHIP_CLASS }),
+  [JOURNAL_SOURCE_YEAR_END_CLOSE]: Object.freeze({ label: 'Year-end close', colorClass: ACCENT_CHIP_CLASS }),
 })
 
 const SOURCE_LINK_TARGETS = Object.freeze({
@@ -105,6 +108,11 @@ const SOURCE_LINK_TARGETS = Object.freeze({
     routeName: DISBURSEMENT_VOUCHER_DETAIL_ROUTE_NAME,
     paramKey: 'voucherId',
   }),
+  [JOURNAL_SOURCE_YEAR_END_CLOSE]: Object.freeze({
+    label: 'Open accounting periods',
+    routeName: ACCOUNTING_PERIODS_ROUTE_NAME,
+    queryKey: 'year',
+  }),
 })
 
 const REVERSAL_OF_LABEL = 'Reversal of'
@@ -134,23 +142,28 @@ export function isBillingEntry(journalEntry) {
   return BILLING_SOURCES.includes(journalEntry?.source)
 }
 
+export function isSystemEntry(journalEntry) {
+  return isBillingEntry(journalEntry) || journalEntry?.source === JOURNAL_SOURCE_YEAR_END_CLOSE
+}
+
 export function isJournalDraft(journalEntry) {
   return journalEntry?.status === JOURNAL_STATUS_DRAFT
 }
 
 export function canEditJournalDraft(journalEntry) {
-  return isJournalDraft(journalEntry) && !isBillingEntry(journalEntry)
+  return isJournalDraft(journalEntry) && !isSystemEntry(journalEntry)
 }
 
 export function canReverseJournalEntry(journalEntry) {
-  return journalEntry?.can_reverse === true && !isBillingEntry(journalEntry)
+  return journalEntry?.can_reverse === true && !isSystemEntry(journalEntry)
 }
 
 export function buildSourceLinkTarget(journalEntry) {
   const sourceLink = journalEntry?.source_link
   if (!isRecordObject(sourceLink)) return null
   if (!Object.hasOwn(SOURCE_LINK_TARGETS, sourceLink.type)) return null
-  const { label, routeName, paramKey } = SOURCE_LINK_TARGETS[sourceLink.type]
+  const { label, routeName, paramKey, queryKey } = SOURCE_LINK_TARGETS[sourceLink.type]
+  if (queryKey) return { label, to: { name: routeName, query: { [queryKey]: String(sourceLink.id) } } }
   return { label, to: { name: routeName, params: { [paramKey]: sourceLink.id } } }
 }
 
