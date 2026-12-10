@@ -23,9 +23,8 @@ import { FIRST_PAGE, isPageBeyondLast } from '@/utils/studentSearch.js'
 import {
   POST_PENDING_CONFIRM_MESSAGE,
   POST_PENDING_TITLE,
-  TOAST_KIND_ERROR,
-  TOAST_KIND_WARNING,
   buildPostPendingSummary,
+  buildPostPendingToastText,
   buildUnpostedRows,
   pickPostPendingToastKind,
 } from '@/utils/unpostedEventsDisplay.js'
@@ -165,16 +164,10 @@ function changeUnpostedPage(nextPage) {
   loadUnpostedEvents()
 }
 
-function buildPostToastText(toastKind, summary) {
-  if (toastKind === TOAST_KIND_ERROR) return summary.failedText
-  if (toastKind === TOAST_KIND_WARNING) return `${summary.postedText} ${summary.failedText}`
-  return summary.postedText
-}
-
 function showPostResult(postPendingResponse) {
   postSummary.value = buildPostPendingSummary(postPendingResponse)
   const toastKind = pickPostPendingToastKind(postPendingResponse)
-  toast[toastKind](buildPostToastText(toastKind, postSummary.value))
+  toast[toastKind](buildPostPendingToastText(postSummary.value))
 }
 
 async function confirmPostPending() {

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
+  JOURNAL_SOURCE_OPTIONS,
   applyJournalAccountChange,
   applyJournalDateFromChange,
   applyJournalDateToChange,
@@ -81,6 +82,14 @@ describe('source filter', () => {
     expect(buildJournalEntryListParams({ ...journalFilters, source: 'refund' })).toEqual({ page: 4 })
     expect(applyJournalSourceChange(journalFilters, 'assessment')).toMatchObject({ source: 'assessment', page: 1 })
     expect(applyJournalSourceChange(journalFilters, null)).toMatchObject({ source: '', page: 1 })
+  })
+})
+
+describe('year-end close source', () => {
+  it('sends the year_end_close source and lists it as an option', () => {
+    const journalFilters = { ...createJournalEntryFilters(), page: 4, source: 'year_end_close' }
+    expect(buildJournalEntryListParams(journalFilters)).toEqual({ page: 4, source: 'year_end_close' })
+    expect(JOURNAL_SOURCE_OPTIONS).toContainEqual({ value: 'year_end_close', label: 'Year-end close' })
   })
 })
 

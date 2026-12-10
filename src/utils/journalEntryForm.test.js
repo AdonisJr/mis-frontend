@@ -4,6 +4,7 @@ import {
   buildJournalEntryPayload,
   createEmptyJournalEntryForm,
   findJournalEntryFormErrors,
+  pickPostRefusalErrors,
 } from '@/utils/journalEntryForm.js'
 
 const TODAY = '2026-11-26'
@@ -103,5 +104,15 @@ describe('buildJournalEntryPayload', () => {
         { account_id: null, debit: '0.00', credit: '0.00', memo: 'note' },
       ],
     })
+  })
+})
+
+describe('pickPostRefusalErrors', () => {
+  it('moves the closed-period message to the date, keeps line errors and ignores other entry messages', () => {
+    const closedMessage = 'The accounting period March 2030 is closed.'
+    const closedErrors = pickPostRefusalErrors({ entry: [closedMessage], 'lines.0.account_id': ['Pick an account.'] })
+    expect(closedErrors).toEqual({ entry_date: [closedMessage], 'lines.0.account_id': ['Pick an account.'] })
+    expect(pickPostRefusalErrors({ entry: ['Only drafts can be posted.'] })).toEqual({})
+    expect(pickPostRefusalErrors(undefined)).toEqual({})
   })
 })

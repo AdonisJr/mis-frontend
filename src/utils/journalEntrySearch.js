@@ -7,6 +7,7 @@ import {
   JOURNAL_SOURCE_DISBURSEMENT_VOUCHER,
   JOURNAL_SOURCE_MANUAL,
   JOURNAL_SOURCE_PAYMENT,
+  JOURNAL_SOURCE_YEAR_END_CLOSE,
 } from '@/utils/journalEntryDisplay.js'
 import { findDateRangeError } from '@/utils/paymentSearch.js'
 import { toIdText, toRecordId } from '@/utils/sectionForm.js'
@@ -32,6 +33,7 @@ export const JOURNAL_SOURCE_OPTIONS = Object.freeze(
     { value: JOURNAL_SOURCE_GOVERNMENT_COLLECTION, label: 'Gov. collection' },
     { value: JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE, label: 'Gov. disallowance' },
     { value: JOURNAL_SOURCE_DISBURSEMENT_VOUCHER, label: 'Disbursement' },
+    { value: JOURNAL_SOURCE_YEAR_END_CLOSE, label: 'Year-end close' },
   ].map((sourceOption) => Object.freeze(sourceOption)),
 )
 

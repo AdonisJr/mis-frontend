@@ -5,6 +5,7 @@ import {
   BookCheck,
   BookText,
   CalendarCheck,
+  CalendarCheck2,
   CalendarClock,
   CalendarDays,
   CalendarRange,
@@ -48,6 +49,7 @@ import {
   GOVERNMENT_RECEIVABLES_ROUTE_NAME,
   PAYEES_ROUTE_NAME,
   DISBURSEMENT_VOUCHERS_ROUTE_NAME,
+  ACCOUNTING_PERIODS_ROUTE_NAME,
   CHECK_REGISTER_ROUTE_NAME,
   CHART_OF_ACCOUNTS_ROUTE_NAME,
   CLASS_SCHEDULES_ROUTE_NAME,
@@ -133,6 +135,7 @@ export const NAV_ITEMS = [
   { label: 'AR aging', group: ACCOUNTING_GROUP, icon: Hourglass, routeName: AR_AGING_ROUTE_NAME, roles: ROUTE_ROLES[AR_AGING_ROUTE_NAME] },
   { label: 'Government receivables', group: ACCOUNTING_GROUP, icon: ReceiptText, routeName: GOVERNMENT_RECEIVABLES_ROUTE_NAME, roles: ROUTE_ROLES[GOVERNMENT_RECEIVABLES_ROUTE_NAME] },
   { label: 'Check register', group: ACCOUNTING_GROUP, icon: BookCheck, routeName: CHECK_REGISTER_ROUTE_NAME, roles: ROUTE_ROLES[CHECK_REGISTER_ROUTE_NAME] },
+  { label: 'Periods', group: ACCOUNTING_GROUP, icon: CalendarCheck2, routeName: ACCOUNTING_PERIODS_ROUTE_NAME, roles: ROUTE_ROLES[ACCOUNTING_PERIODS_ROUTE_NAME] },
 ]
 
 export function listVisibleNavItems(navItems, userRoles) {

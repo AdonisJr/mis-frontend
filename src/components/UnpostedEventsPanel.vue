@@ -34,6 +34,7 @@ const isPostDisabled = computed(() => isBusy.value || props.pageMeta.total === 0
     </div>
     <div v-if="postSummary" class="border-b border-line px-4 py-3 text-sm" aria-live="polite">
       <p v-if="postSummary.postedText" class="text-ink">{{ postSummary.postedText }}</p>
+      <p v-if="postSummary.skippedText" class="text-ink-muted">{{ postSummary.skippedText }}</p>
       <p v-if="postSummary.failedText" class="font-semibold text-danger">{{ postSummary.failedText }}</p>
       <ul v-if="postSummary.failedLines.length > 0" class="list-disc pl-5 text-danger">
         <li v-for="failedLine in postSummary.failedLines" :key="failedLine.key">{{ failedLine.text }}</li>
