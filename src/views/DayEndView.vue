@@ -38,6 +38,10 @@ import {
 } from '@/utils/closeoutForm.js'
 import { toIsoDate } from '@/utils/enrollmentForm.js'
 import { getFirstFieldError } from '@/utils/sectionForm.js'
+import SkeletonPanel from '@/components/SkeletonPanel.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
+import { SKELETON_ALIGN_END, buildBlankSkeletonColumns } from '@/utils/skeletonLayout.js'
 
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const REMARK_FIELD = 'remark'
@@ -52,7 +56,10 @@ const SAVE_LABEL = 'Save draft'
 const SUBMIT_LABEL = 'Submit'
 const PRINT_LABEL = 'Print'
 const PRINT_HINT = 'Save the count before printing.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_EXPECTED_COLUMNS = buildBlankSkeletonColumns(3)
+const SKELETON_COUNT_COLUMNS = buildBlankSkeletonColumns(3)
+const SKELETON_CELL_CLASS = 'px-4 py-2'
+const SKELETON_EXPECTED_ALIGN_BY_KEY = { 'column-1': SKELETON_ALIGN_END, 'column-2': SKELETON_ALIGN_END }
 const REOPENED_PREFIX = 'Reopened by the accountant:'
 const SAVED_MESSAGE = 'Day-end count saved.'
 const SUBMITTED_MESSAGE = 'Day-end submitted.'
@@ -270,7 +277,19 @@ onMounted(loadDay)
         <p v-if="reopenText !== ''" role="status" class="px-4 py-2 text-sm text-warning">{{ reopenText }}</p>
       </section>
 
-      <p v-if="isDayLoading && closeout === null" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+      <SkeletonRegion v-if="isDayLoading && closeout === null" class="space-y-4">
+        <SkeletonPanel>
+          <SkeletonTable
+            :columns="SKELETON_EXPECTED_COLUMNS"
+            :align-by-key="SKELETON_EXPECTED_ALIGN_BY_KEY"
+            :cell-class="SKELETON_CELL_CLASS"
+            :row-count="4"
+          />
+        </SkeletonPanel>
+        <SkeletonPanel>
+          <SkeletonTable :columns="SKELETON_COUNT_COLUMNS" :cell-class="SKELETON_CELL_CLASS" :row-count="6" />
+        </SkeletonPanel>
+      </SkeletonRegion>
 
       <template v-if="closeout !== null">
         <section class="rounded-lg border border-line bg-surface">

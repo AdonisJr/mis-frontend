@@ -33,6 +33,12 @@ import {
 } from '@/utils/governmentClaimDisplay.js'
 import { NO_VALUE_LABEL } from '@/utils/sectionDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonPanel from '@/components/SkeletonPanel.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
+import { buildBlankSkeletonColumns } from '@/utils/skeletonLayout.js'
 
 const HTTP_NOT_FOUND = 404
 const HTTP_UNPROCESSABLE_ENTITY = 422
@@ -47,7 +53,9 @@ const LINE_MODE_DISALLOW = 'disallow'
 const LINE_MODE_UNDO = 'undo'
 const NOT_FOUND_TEXT = 'This government claim does not exist.'
 const BACK_LABEL = 'Back to government claims'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_LINE_COLUMNS = buildBlankSkeletonColumns(6)
+const SKELETON_COLLECTION_COLUMNS = buildBlankSkeletonColumns(8)
+const SKELETON_CELL_CLASS = 'px-4 py-2'
 const LOAD_FAILED_MESSAGE = 'Could not load the government claim.'
 const ACTION_FAILED_MESSAGE = 'Could not update the claim.'
 const SUBMITTED_MESSAGE = 'Claim submitted.'
@@ -197,7 +205,22 @@ watch(claimId, loadClaim, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isClaimLoading && !claim" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isClaimLoading && !claim" class="space-y-4">
+    <SkeletonActionRow :action-count="0" />
+    <SkeletonPanel has-chip :action-count="2">
+      <SkeletonFieldList :field-count="3" grid-class="grid grid-cols-1 gap-3 px-4 py-3 text-sm sm:grid-cols-3" />
+      <SkeletonFieldList
+        :field-count="4"
+        grid-class="grid grid-cols-2 gap-3 border-t border-line px-4 py-3 text-sm sm:grid-cols-4"
+      />
+    </SkeletonPanel>
+    <SkeletonPanel>
+      <SkeletonTable :columns="SKELETON_LINE_COLUMNS" :cell-class="SKELETON_CELL_CLASS" />
+    </SkeletonPanel>
+    <SkeletonPanel>
+      <SkeletonTable :columns="SKELETON_COLLECTION_COLUMNS" :cell-class="SKELETON_CELL_CLASS" :row-count="3" />
+    </SkeletonPanel>
+  </SkeletonRegion>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

@@ -28,10 +28,15 @@ import {
   findRequirementItemErrors,
   readRequirementFieldErrors,
 } from '@/utils/studentRequirementForm.js'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import { buildSkeletonKeys } from '@/utils/skeletonLayout.js'
 
 const TITLE_PREFIX = 'Requirements — '
 const EMPTY_TEXT = 'No requirements apply to this student.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_ITEM_KEYS = buildSkeletonKeys(3)
+const SKELETON_ITEM_CLASS = 'space-y-3 border-t border-line px-4 py-3 first:border-t-0'
 const REMOVE_TITLE = 'Remove file'
 const REMOVE_MESSAGE = 'Remove the attached file?'
 const REMOVE_CONFIRM_LABEL = 'Remove'
@@ -308,7 +313,19 @@ onBeforeUnmount(revokeObjectUrls)
       <span>{{ gradeLevelText }}</span>
       <IncompleteRequirementsBadge :count="incompleteCount" />
     </div>
-    <p v-if="isLoading" class="mt-3 text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isLoading" class="mt-3">
+      <div class="rounded-lg border border-line">
+        <div v-for="itemKey in SKELETON_ITEM_KEYS" :key="itemKey" :class="SKELETON_ITEM_CLASS">
+          <div class="flex h-5 items-center gap-2">
+            <SkeletonBlock width-class="w-40" />
+            <SkeletonBlock width-class="w-12" height-class="h-3" />
+            <SkeletonBlock width-class="w-16" height-class="h-5" radius-class="rounded-full" />
+            <SkeletonBlock width-class="w-16" height-class="h-5" radius-class="rounded-full" />
+          </div>
+          <SkeletonFormFields :field-count="2" grid-class="grid gap-3 sm:grid-cols-2" />
+        </div>
+      </div>
+    </SkeletonRegion>
     <p v-else-if="hasLoadFailed" class="mt-3 text-sm text-danger">{{ LOAD_FAILED_MESSAGE }}</p>
     <p v-else-if="requirements.length === 0" class="mt-3 text-sm text-ink-muted">{{ EMPTY_TEXT }}</p>
     <ul v-else class="mt-3 rounded-lg border border-line">

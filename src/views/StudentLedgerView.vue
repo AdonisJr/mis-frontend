@@ -25,7 +25,7 @@ import { formatAssessmentGradeLevel } from '@/utils/assessmentDisplay.js'
 import { buildDayClosedText, isCloseoutClosed, isDayCloseGated } from '@/utils/closeoutDisplay.js'
 import { formatEnrollmentStudentName } from '@/utils/enrollmentDisplay.js'
 import { toIsoDate } from '@/utils/enrollmentForm.js'
-import { isFullyPaid } from '@/utils/paymentDisplay.js'
+import { PAYMENT_HISTORY_COLUMNS, isFullyPaid } from '@/utils/paymentDisplay.js'
 import {
   buildLedgerHoldBannerText,
   buildNoteRows,
@@ -34,12 +34,16 @@ import {
 } from '@/utils/paymentHoldDisplay.js'
 import { NO_VALUE_LABEL } from '@/utils/sectionDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonPanel from '@/components/SkeletonPanel.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
 
 const HTTP_NOT_FOUND = 404
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const NO_LEDGER_TEXT = 'This student has no current assessment in this school year.'
 const FULLY_PAID_TEXT = 'Fully paid.'
-const LOADING_TEXT = 'Loading…'
 const BACK_LABEL = 'Back to payments'
 const HISTORY_TITLE = 'Payment history'
 const NOTES_TITLE = 'Promissory notes'
@@ -205,7 +209,24 @@ onMounted(loadTodayStatus)
 </script>
 
 <template>
-  <p v-if="isLedgerLoading && !ledger" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isLedgerLoading && !ledger" class="flex flex-col gap-4">
+    <SkeletonActionRow :action-count="2" />
+    <div class="rounded-lg border border-line bg-surface p-4">
+      <SkeletonFieldList
+        :field-count="4"
+        grid-class="grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2"
+        inline-label-class="w-28"
+      />
+    </div>
+    <SkeletonFieldList
+      :field-count="3"
+      grid-class="grid grid-cols-1 gap-3 sm:grid-cols-3"
+      item-class="rounded-lg border border-line bg-surface px-4 py-3"
+    />
+    <SkeletonPanel>
+      <SkeletonTable :columns="PAYMENT_HISTORY_COLUMNS" has-actions />
+    </SkeletonPanel>
+  </SkeletonRegion>
 
   <section v-if="isNoLedger" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NO_LEDGER_TEXT }}</p>

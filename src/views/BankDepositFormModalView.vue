@@ -3,6 +3,10 @@ import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import BankDepositCloseoutPicker from '@/components/BankDepositCloseoutPicker.vue'
 import Modal from '@/components/modal/Modal.vue'
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
+import SkeletonItemList from '@/components/SkeletonItemList.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { fetchAllAccounts } from '@/services/accountService.js'
 import { createBankDeposit, fetchUndepositedCollections } from '@/services/bankDepositService.js'
@@ -35,7 +39,7 @@ const BANK_LABEL = 'Bank account'
 const BANK_PLACEHOLDER = 'Choose a bank account'
 const SLIP_LABEL = 'Slip no.'
 const REMARKS_LABEL = 'Remarks'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_ITEM_CLASS = 'flex items-center gap-3 rounded-md border border-line px-3 py-2'
 const LOAD_FAILED_MESSAGE = 'Could not load the deposit options.'
 const SAVE_FAILED_MESSAGE = 'Could not record the deposit.'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
@@ -167,7 +171,15 @@ watch(
 
 <template>
   <Modal :is-open="isOpen" :title="MODAL_TITLE" size="lg" @close="closeModal">
-    <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isLoading" class="space-y-4">
+      <SkeletonFormFields :field-count="4" grid-class="grid grid-cols-1 gap-3 sm:grid-cols-2" />
+      <SkeletonItemList :item-count="3" list-class="space-y-2" :item-class="SKELETON_ITEM_CLASS" has-checkbox />
+      <SkeletonFieldList
+        :field-count="3"
+        grid-class="grid grid-cols-3 gap-3 rounded-md bg-parchment px-4 py-3 text-sm"
+        block-color-class="bg-line"
+      />
+    </SkeletonRegion>
     <form v-else :id="FORM_ID" novalidate class="space-y-4" @submit.prevent="saveDeposit">
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
@@ -255,7 +267,7 @@ watch(
       </dl>
     </form>
     <template #footer>
-      <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isSaving" @click="closeModal">Cancel</button>
+      <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isSaving || isLoading" @click="closeModal">Cancel</button>
       <button type="submit" :form="FORM_ID" :class="PRIMARY_BUTTON_CLASS" :disabled="isSaving || isLoading">
         <template v-if="isSaving">Saving…</template>
         <template v-else>Record deposit</template>

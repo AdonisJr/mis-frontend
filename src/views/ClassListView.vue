@@ -12,13 +12,17 @@ import { buildClassHeaderItems, buildScheduleSummaryLines, buildSubjectText } fr
 import { buildClassPrintHeaderItems } from '@/utils/classListPrint.js'
 import { buildRosterColumns, buildRosterGroups, hasGuardianFields } from '@/utils/rosterDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SheetHeaderSkeleton from '@/components/SheetHeaderSkeleton.vue'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
 
 const HTTP_NOT_FOUND = 404
 const PAGE_TITLE = 'Class list'
 const TITLE_SEPARATOR = ' · '
 const BACK_LABEL = 'Back to my classes'
 const CLASS_RECORD_LABEL = 'Class record'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_ROSTER_COLUMNS = buildRosterColumns(true)
 const NOT_FOUND_TEXT = 'This class does not exist.'
 const FORBIDDEN_TEXT = 'You cannot open this class list.'
 const EMPTY_ROSTER_TEXT = 'No students in this class yet.'
@@ -95,7 +99,13 @@ watch(classId, loadRoster, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isRosterLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isRosterLoading && !rosterClass" class="flex flex-col gap-4">
+    <SkeletonActionRow :action-count="2" />
+    <div class="rounded-lg border border-line bg-surface p-4">
+      <SheetHeaderSkeleton :field-count="5" />
+      <SkeletonTable :columns="SKELETON_ROSTER_COLUMNS" cell-class="px-4 py-2.5" />
+    </div>
+  </SkeletonRegion>
 
   <section
     v-if="isNotFound || isForbidden"

@@ -32,6 +32,13 @@ import {
   readVoucherActions,
 } from '@/utils/disbursementVoucherDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonAmountLines from '@/components/SkeletonAmountLines.vue'
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonPanel from '@/components/SkeletonPanel.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
+import { SKELETON_ALIGN_END } from '@/utils/skeletonLayout.js'
 
 const HTTP_NOT_FOUND = 404
 const DIALOG_APPROVE = 'approve'
@@ -40,7 +47,7 @@ const DIALOG_RELEASE = 'release'
 const DIALOG_VOID = 'void'
 const NO_DIALOG = ''
 const NOT_FOUND_TEXT = 'This voucher does not exist.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_LINE_ALIGN_BY_KEY = { amount: SKELETON_ALIGN_END }
 const BACK_LABEL = 'Back to disbursements'
 const APPROVE_TITLE = 'Approve voucher'
 const CANCEL_TITLE = 'Cancel voucher'
@@ -182,7 +189,22 @@ watch(voucherId, loadVoucher, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isLoading && !voucher" class="space-y-4">
+    <SkeletonActionRow :action-count="0" />
+    <SkeletonPanel has-chip :action-count="2">
+      <SkeletonFieldList :field-count="6" grid-class="grid gap-3 px-4 py-3 text-sm sm:grid-cols-2" />
+      <div class="overflow-x-auto border-t border-line">
+        <SkeletonTable
+          :columns="VOUCHER_LINE_COLUMNS"
+          :align-by-key="SKELETON_LINE_ALIGN_BY_KEY"
+          cell-class="px-4 py-2"
+          head-cell-class="px-4 py-2 text-xs uppercase tracking-wider text-ink-muted"
+        />
+      </div>
+      <SkeletonAmountLines :line-count="3" list-class="space-y-1 border-t border-line px-4 py-3" />
+      <SkeletonFieldList :field-count="4" grid-class="grid gap-3 border-t border-line px-4 py-3 text-sm sm:grid-cols-2" />
+    </SkeletonPanel>
+  </SkeletonRegion>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

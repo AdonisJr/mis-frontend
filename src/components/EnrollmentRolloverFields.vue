@@ -1,4 +1,8 @@
 <script setup>
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonItemList from '@/components/SkeletonItemList.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 import { buildSeatsLeftText } from '@/utils/enrollmentRollover.js'
 
 const SECTION_FIELD = 'section_id'
@@ -8,7 +12,10 @@ const SECTION_LABEL = 'Section'
 const TERM_LABEL = 'Source term'
 const SELECT_PLACEHOLDER = 'Select…'
 const NO_SECTION_TEXT = 'No SHS or college sections in this school year.'
-const LOADING_TEXT = 'Loading students…'
+const SKELETON_SUMMARY_FIELD_COUNT = 2
+const SKELETON_STUDENT_COUNT = 5
+const SKELETON_LIST_CLASS = 'max-h-72 overflow-y-auto rounded-md border border-line px-3'
+const SKELETON_ITEM_CLASS = 'flex items-start gap-2 py-1.5'
 const NO_STUDENTS_TEXT = 'No enrolled students in this section for this term.'
 const NO_TARGET_TEXT = 'None'
 const INPUT_CLASS =
@@ -71,7 +78,17 @@ function getFieldId(fieldKey) {
       </select>
     </div>
 
-    <p v-if="isPreviewLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isPreviewLoading" class="space-y-4">
+      <SkeletonFieldList :field-count="SKELETON_SUMMARY_FIELD_COUNT" grid-class="grid grid-cols-2 gap-3 text-sm" />
+      <span class="mb-1 flex h-5 items-center"><SkeletonBlock width-class="w-40" /></span>
+      <SkeletonItemList
+        :item-count="SKELETON_STUDENT_COUNT"
+        :list-class="SKELETON_LIST_CLASS"
+        :item-class="SKELETON_ITEM_CLASS"
+        has-checkbox
+        has-sub-line
+      />
+    </SkeletonRegion>
 
     <template v-if="preview !== null">
       <dl class="grid grid-cols-2 gap-3 text-sm">

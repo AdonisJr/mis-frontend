@@ -3,6 +3,10 @@ import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import GovernmentCollectionAllocationPreview from '@/components/GovernmentCollectionAllocationPreview.vue'
 import Modal from '@/components/modal/Modal.vue'
+import SkeletonAmountLines from '@/components/SkeletonAmountLines.vue'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
+import SkeletonItemList from '@/components/SkeletonItemList.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 import { fetchAllAccounts } from '@/services/accountService.js'
 import { recordGovernmentCollection } from '@/services/governmentClaimService.js'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
@@ -39,7 +43,7 @@ const REFERENCE_LABEL = 'Check, LDDAP or bank reference'
 const BANK_LABEL = 'Bank account'
 const BANK_PLACEHOLDER = 'Use the default Cash in bank account'
 const REMARKS_LABEL = 'Remarks'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_ITEM_CLASS = 'flex items-center gap-3 rounded-md border border-line px-3 py-2'
 const LOAD_FAILED_MESSAGE = 'Could not load the collection options.'
 const SAVE_FAILED_MESSAGE = 'Could not record the collection.'
 const LABEL_CLASS = 'mb-1 block text-sm font-semibold text-ink'
@@ -194,7 +198,14 @@ watch(
 
 <template>
   <Modal :is-open="isOpen" :title="MODAL_TITLE" size="lg" @close="closeModal">
-    <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+    <SkeletonRegion v-if="isLoading" class="space-y-4">
+      <div class="space-y-3">
+        <SkeletonFormFields :field-count="4" grid-class="grid grid-cols-1 gap-3 sm:grid-cols-2" />
+        <SkeletonFormFields :field-count="1" grid-class="grid grid-cols-1" />
+      </div>
+      <SkeletonItemList :item-count="3" list-class="space-y-2" :item-class="SKELETON_ITEM_CLASS" has-checkbox />
+      <SkeletonAmountLines :line-count="1" />
+    </SkeletonRegion>
     <form v-else :id="FORM_ID" novalidate class="space-y-4" @submit.prevent="saveCollection">
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
@@ -290,7 +301,7 @@ watch(
       />
     </form>
     <template #footer>
-      <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isSaving" @click="closeModal">Cancel</button>
+      <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isSaving || isLoading" @click="closeModal">Cancel</button>
       <button type="submit" :form="FORM_ID" :class="PRIMARY_BUTTON_CLASS" :disabled="isSaving || isLoading">
         <template v-if="isSaving">Saving…</template>
         <template v-else>Record collection</template>

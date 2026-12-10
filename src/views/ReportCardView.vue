@@ -12,12 +12,13 @@ import { buildStatementSchoolName } from '@/utils/assessmentDisplay.js'
 import { buildReportCard } from '@/utils/reportCardDisplay.js'
 import { toIdText, toRecordId } from '@/utils/sectionForm.js'
 import { pickDefaultSchoolYearId } from '@/utils/sectionSearch.js'
+import ReportCardSheetSkeleton from '@/components/ReportCardSheetSkeleton.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
 
 const HTTP_NOT_FOUND = 404
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const SCHOOL_YEAR_PARAM = 'school_year_id'
 const SCHOOL_YEAR_SELECT_ID = 'report-card-school-year'
-const LOADING_TEXT = 'Loading…'
 const NOT_FOUND_TEXT = 'This student does not exist.'
 const FORBIDDEN_TEXT = 'You cannot open this report card.'
 const NO_SCHOOL_YEAR_TEXT = 'Add a school year first.'
@@ -178,7 +179,12 @@ onMounted(initialize)
     </button>
   </div>
 
-  <p v-if="isLoading || !isInitialized" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion
+    v-if="(isLoading || !isInitialized) && !reportCard"
+    class="rounded-lg border border-line bg-surface p-4"
+  >
+    <ReportCardSheetSkeleton />
+  </SkeletonRegion>
   <p v-else-if="emptyText" class="text-sm text-ink-muted">{{ emptyText }}</p>
 
   <section v-if="blockedText" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">

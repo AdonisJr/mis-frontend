@@ -30,10 +30,12 @@ import {
 } from '@/utils/journalEntryForm.js'
 import { buildLineAccountOptions, canPostJournalEntry, sumJournalLines } from '@/utils/journalLineGrid.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import EntryFormSkeleton from '@/components/EntryFormSkeleton.vue'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
 
 const HTTP_UNPROCESSABLE_ENTITY = 422
 const HTTP_NOT_FOUND = 404
-const LOADING_TEXT = 'Loading…'
+const SKELETON_LINE_CELL_WIDTH_CLASSES = ['flex-1', 'w-28', 'w-28', 'flex-1', 'w-9.5']
 const NOT_FOUND_TEXT = 'Journal entry not found.'
 const BACK_LABEL = 'Journal entries'
 const POST_CONFIRM_TITLE = 'Post journal entry'
@@ -227,7 +229,11 @@ watch(entryId, loadForm, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <EntryFormSkeleton v-if="isLoading" :button-count="3" :line-cell-width-classes="SKELETON_LINE_CELL_WIDTH_CLASSES">
+    <SkeletonFormFields :field-count="1" />
+    <SkeletonFormFields :field-count="1" grid-class="space-y-4" input-height-class="h-14.5" />
+    <SkeletonFormFields :field-count="1" />
+  </EntryFormSkeleton>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

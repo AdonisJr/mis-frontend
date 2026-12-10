@@ -25,12 +25,20 @@ import { formatEnrollmentStudentName } from '@/utils/enrollmentDisplay.js'
 import { buildStatementPaymentRows } from '@/utils/paymentDisplay.js'
 import { NO_VALUE_LABEL } from '@/utils/sectionDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
+import SkeletonAmountLines from '@/components/SkeletonAmountLines.vue'
+import SkeletonBlock from '@/components/SkeletonBlock.vue'
+import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import SkeletonTable from '@/components/SkeletonTable.vue'
+import { SKELETON_ALIGN_END, buildBlankSkeletonColumns } from '@/utils/skeletonLayout.js'
 
 const HTTP_NOT_FOUND = 404
 const CURRENT_STATUS = 'current'
 const NOT_FOUND_TEXT = 'This assessment does not exist.'
 const READ_ONLY_TEXT = 'This assessment is read-only.'
-const LOADING_TEXT = 'Loading…'
+const SKELETON_HISTORY_COLUMNS = buildBlankSkeletonColumns(3)
+const SKELETON_HISTORY_ALIGN_BY_KEY = { 'column-2': SKELETON_ALIGN_END }
 const BACK_LABEL = 'Back to assessments'
 const STATEMENT_TITLE = 'Statement of account'
 const HISTORY_TITLE = 'Assessment history'
@@ -171,7 +179,25 @@ watch(assessmentId, loadStatement, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isStatementLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <SkeletonRegion v-if="isStatementLoading && !assessment" class="flex flex-col gap-4">
+    <SkeletonActionRow :action-count="2" />
+    <div class="rounded-lg border border-line bg-surface p-4">
+      <div class="mb-4 border-b border-line pb-3">
+        <span class="flex h-7 items-center"><SkeletonBlock width-class="w-56" height-class="h-6" /></span>
+        <div class="flex h-5 items-center justify-between">
+          <SkeletonBlock width-class="w-40" />
+          <SkeletonBlock width-class="w-28" />
+        </div>
+      </div>
+      <SkeletonFieldList
+        :field-count="6"
+        grid-class="mb-4 grid grid-cols-1 gap-x-6 gap-y-2 text-sm sm:grid-cols-2"
+        inline-label-class="w-40"
+      />
+      <SkeletonTable :columns="SKELETON_HISTORY_COLUMNS" :align-by-key="SKELETON_HISTORY_ALIGN_BY_KEY" cell-class="px-4 py-2" :row-count="5" />
+      <SkeletonAmountLines :line-count="3" list-class="mt-4 space-y-1" />
+    </div>
+  </SkeletonRegion>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

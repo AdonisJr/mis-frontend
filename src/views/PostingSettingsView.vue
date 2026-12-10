@@ -28,9 +28,13 @@ import {
   buildUnpostedRows,
   pickPostPendingToastKind,
 } from '@/utils/unpostedEventsDisplay.js'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
+import SkeletonPanel from '@/components/SkeletonPanel.vue'
+import SkeletonRegion from '@/components/SkeletonRegion.vue'
+import { buildSkeletonKeys } from '@/utils/skeletonLayout.js'
 
 const HTTP_UNPROCESSABLE_ENTITY = 422
-const LOADING_TEXT = 'Loading…'
+const SKELETON_PANEL_KEYS = buildSkeletonKeys(4)
 const SAVING_LABEL = 'Saving…'
 const SAVE_LABEL = 'Save'
 const POST_PENDING_LABEL = 'Post pending'
@@ -205,7 +209,11 @@ onMounted(() => {
           {{ isSaving ? SAVING_LABEL : SAVE_LABEL }}
         </button>
       </div>
-      <p v-if="isFirstLoad" class="px-4 py-3 text-sm text-ink-muted" role="status">{{ LOADING_TEXT }}</p>
+      <SkeletonRegion v-if="isFirstLoad" class="grid gap-4 p-4 lg:grid-cols-2">
+        <SkeletonPanel v-for="panelKey in SKELETON_PANEL_KEYS" :key="panelKey">
+          <SkeletonFormFields :field-count="3" grid-class="space-y-4 px-4 py-3" has-caption />
+        </SkeletonPanel>
+      </SkeletonRegion>
       <div v-else class="grid gap-4 p-4 lg:grid-cols-2">
         <PostingMappingGroup
           v-for="mappingGroup in mappingGroups"

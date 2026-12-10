@@ -35,9 +35,11 @@ import { toIsoDate } from '@/utils/enrollmentForm.js'
 import { buildLineAccountOptions } from '@/utils/journalLineGrid.js'
 import { listPayeeOptions } from '@/utils/payeeDisplay.js'
 import { toRecordId } from '@/utils/sectionForm.js'
+import EntryFormSkeleton from '@/components/EntryFormSkeleton.vue'
+import SkeletonFormFields from '@/components/SkeletonFormFields.vue'
 
 const HTTP_NOT_FOUND = 404
-const LOADING_TEXT = 'Loading…'
+const SKELETON_LINE_CELL_WIDTH_CLASSES = ['flex-1', 'flex-1', 'w-32', 'w-9.5']
 const NOT_FOUND_TEXT = 'This voucher does not exist.'
 const BACK_LABEL = 'Back to disbursements'
 
@@ -216,7 +218,11 @@ watch(voucherId, loadForm, { immediate: true })
 </script>
 
 <template>
-  <p v-if="isLoading" class="text-sm text-ink-muted">{{ LOADING_TEXT }}</p>
+  <EntryFormSkeleton v-if="isLoading" :button-count="2" :line-cell-width-classes="SKELETON_LINE_CELL_WIDTH_CLASSES">
+    <SkeletonFormFields :field-count="4" grid-class="grid gap-4 sm:grid-cols-2" />
+    <SkeletonFormFields :field-count="1" grid-class="space-y-4" input-height-class="h-14.5" />
+    <SkeletonFormFields :field-count="3" grid-class="grid gap-4 sm:grid-cols-3" />
+  </EntryFormSkeleton>
 
   <section v-if="isNotFound" class="rounded-lg border border-line bg-surface px-4 py-12 text-center">
     <p class="text-sm font-bold text-ink">{{ NOT_FOUND_TEXT }}</p>

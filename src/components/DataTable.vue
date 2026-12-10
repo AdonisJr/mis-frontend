@@ -1,9 +1,9 @@
 <script setup>
 import { computed, useSlots } from 'vue'
 import DataTableRow from '@/components/DataTableRow.vue'
+import SkeletonTableRows from '@/components/SkeletonTableRows.vue'
 
 const DEFAULT_EMPTY_TEXT = 'No records yet.'
-const LOADING_TEXT = 'Loading…'
 const ACTIONS_HEADER_LABEL = 'Actions'
 
 const props = defineProps({
@@ -45,11 +45,7 @@ const isShowingEmptyRow = computed(() => !props.isLoading && props.rows.length =
         </tr>
       </thead>
       <tbody>
-        <tr v-if="isShowingLoadingRow">
-          <td :colspan="columnCount" class="border-t border-line px-4 py-8 text-center text-ink-muted">
-            {{ LOADING_TEXT }}
-          </td>
-        </tr>
+        <SkeletonTableRows v-if="isShowingLoadingRow" :columns="columns" :has-actions="hasActions" has-loading-label />
         <tr v-else-if="isShowingEmptyRow">
           <td :colspan="columnCount" class="border-t border-line px-4 py-8 text-center text-ink-muted">
             {{ emptyText }}
