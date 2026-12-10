@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { DISBURSEMENT_APPROVER_ROLES, ROUTE_ROLES } from '@/routeRoles.js'
+import {
+  DASHBOARD_ACCOUNTING_ROLES,
+  DASHBOARD_ATTENDANCE_ROLES,
+  DASHBOARD_COLLECTIONS_ROLES,
+  DASHBOARD_ENROLLMENT_ROLES,
+  DISBURSEMENT_APPROVER_ROLES,
+  ROUTE_ROLES,
+} from '@/routeRoles.js'
 import { ACCOUNTANT_ROLE, EMPLOYEE_ROLES, TEACHER_ROLE } from '@/utils/roleAccess.js'
 import {
   ASSESSMENTS_ROUTE_NAME,
@@ -13,6 +20,7 @@ import {
   CLASS_SCHEDULES_ROUTE_NAME,
   CLOSEOUTS_ROUTE_NAME,
   CLOSEOUT_DETAIL_ROUTE_NAME,
+  DASHBOARD_ROUTE_NAME,
   DAY_END_ROUTE_NAME,
   GENERAL_LEDGER_ROUTE_NAME,
   GOVERNMENT_CLAIMS_ROUTE_NAME,
@@ -50,6 +58,7 @@ import {
 const GRADING_ROUTES = [CLASS_RECORD_ROUTE_NAME, REPORT_CARD_ROUTE_NAME, SECTION_REPORT_CARDS_ROUTE_NAME]
 const TEACHER_FRIENDLY_ROUTES = [
   ROOT_ROUTE_NAME,
+  DASHBOARD_ROUTE_NAME,
   NOT_FOUND_ROUTE_NAME,
   MY_CLASSES_ROUTE_NAME,
   CLASS_LIST_ROUTE_NAME,
@@ -95,12 +104,25 @@ const REPORT_ROUTES = [
   BALANCE_SHEET_ROUTE_NAME,
   AR_AGING_ROUTE_NAME,
 ]
-const ACCOUNTANT_ROUTES = [ROOT_ROUTE_NAME, NOT_FOUND_ROUTE_NAME, ...ACCOUNTING_ROUTES, ...BILLING_READ_ROUTES]
+const ACCOUNTANT_ROUTES = [ROOT_ROUTE_NAME, DASHBOARD_ROUTE_NAME, NOT_FOUND_ROUTE_NAME, ...ACCOUNTING_ROUTES, ...BILLING_READ_ROUTES]
 
 describe('ROUTE_ROLES', () => {
   it('lets every employee role open Root and NotFound', () => {
     expect(ROUTE_ROLES[ROOT_ROUTE_NAME]).toEqual(EMPLOYEE_ROLES)
     expect(ROUTE_ROLES[NOT_FOUND_ROUTE_NAME]).toEqual(EMPLOYEE_ROLES)
+  })
+
+  it('gives the Dashboard to every employee role', () => {
+    expect(ROUTE_ROLES[DASHBOARD_ROUTE_NAME]).toEqual(EMPLOYEE_ROLES)
+    expect(ROUTE_ROLES[DASHBOARD_ROUTE_NAME]).not.toContain('student')
+    expect(ROUTE_ROLES[DASHBOARD_ROUTE_NAME]).not.toContain('parent')
+  })
+
+  it('declares the four dashboard group role lists', () => {
+    expect(DASHBOARD_ATTENDANCE_ROLES).toEqual(['admin', 'registrar', 'teacher'])
+    expect(DASHBOARD_ENROLLMENT_ROLES).toEqual(['admin', 'registrar'])
+    expect(DASHBOARD_COLLECTIONS_ROLES).toEqual(['admin', 'cashier', 'accountant'])
+    expect(DASHBOARD_ACCOUNTING_ROLES).toEqual(['admin', 'accountant'])
   })
 
   it('gives My classes and the class list to admin, registrar and teacher', () => {
