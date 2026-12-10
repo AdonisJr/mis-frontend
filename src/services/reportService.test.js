@@ -3,6 +3,7 @@ import http from '@/services/http.js'
 import {
   fetchArAging,
   fetchBalanceSheet,
+  fetchCheckRegister,
   fetchGovernmentReceivables,
   fetchIncomeStatement,
   fetchTrialBalance,
@@ -27,6 +28,12 @@ const REPORT_CASES = [
     fetchReport: fetchGovernmentReceivables,
     path: '/reports/government-receivables',
     params: { as_of: '2026-12-09', discount_type_id: 3 },
+  },
+  {
+    name: 'fetchCheckRegister',
+    fetchReport: fetchCheckRegister,
+    path: '/reports/check-register',
+    params: { from: '2026-01-01', to: '2026-12-10', payment_method: 'check' },
   },
 ]
 

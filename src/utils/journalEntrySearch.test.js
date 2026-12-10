@@ -77,6 +77,7 @@ describe('source filter', () => {
     expect(buildJournalEntryListParams({ ...journalFilters, source: 'bank_deposit' })).toEqual({ page: 4, source: 'bank_deposit' })
     expect(buildJournalEntryListParams({ ...journalFilters, source: 'government_collection' })).toEqual({ page: 4, source: 'government_collection' })
     expect(buildJournalEntryListParams({ ...journalFilters, source: 'government_disallowance' })).toEqual({ page: 4, source: 'government_disallowance' })
+    expect(buildJournalEntryListParams({ ...journalFilters, source: 'disbursement_voucher' })).toEqual({ page: 4, source: 'disbursement_voucher' })
     expect(buildJournalEntryListParams({ ...journalFilters, source: 'refund' })).toEqual({ page: 4 })
     expect(applyJournalSourceChange(journalFilters, 'assessment')).toMatchObject({ source: 'assessment', page: 1 })
     expect(applyJournalSourceChange(journalFilters, null)).toMatchObject({ source: '', page: 1 })

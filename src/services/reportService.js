@@ -5,6 +5,7 @@ const INCOME_STATEMENT_PATH = '/reports/income-statement'
 const BALANCE_SHEET_PATH = '/reports/balance-sheet'
 const AR_AGING_PATH = '/reports/ar-aging'
 const GOVERNMENT_RECEIVABLES_PATH = '/reports/government-receivables'
+const CHECK_REGISTER_PATH = '/reports/check-register'
 
 export async function fetchTrialBalance(trialBalanceParams) {
   const response = await http.get(TRIAL_BALANCE_PATH, { params: trialBalanceParams })
@@ -28,5 +29,10 @@ export async function fetchArAging(arAgingParams) {
 
 export async function fetchGovernmentReceivables(governmentReceivablesParams) {
   const response = await http.get(GOVERNMENT_RECEIVABLES_PATH, { params: governmentReceivablesParams })
+  return response.data
+}
+
+export async function fetchCheckRegister(checkRegisterParams) {
+  const response = await http.get(CHECK_REGISTER_PATH, { params: checkRegisterParams })
   return response.data
 }
