@@ -15,6 +15,7 @@ import {
   CLOSEOUTS_ROUTE_NAME,
   DAY_END_ROUTE_NAME,
   CURRICULUM_ROUTE_NAME,
+  DASHBOARD_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
   GENERAL_LEDGER_ROUTE_NAME,
   JOURNAL_ENTRIES_ROUTE_NAME,
@@ -44,10 +45,21 @@ function listRouteNames(userRoles) {
 }
 
 describe('listVisibleNavItems', () => {
-  it('shows a teacher-only user only My classes under Academics', () => {
+  it('shows a teacher-only user the Dashboard and My classes', () => {
     const visibleItems = listVisibleNavItems(NAV_ITEMS, ['teacher'])
-    expect(visibleItems.map((navItem) => navItem.routeName)).toEqual([MY_CLASSES_ROUTE_NAME])
-    expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual(['heading-Academics', MY_CLASSES_ROUTE_NAME])
+    expect(visibleItems.map((navItem) => navItem.routeName)).toEqual([DASHBOARD_ROUTE_NAME, MY_CLASSES_ROUTE_NAME])
+    expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual([
+      'Dashboard',
+      'heading-Academics',
+      MY_CLASSES_ROUTE_NAME,
+    ])
+  })
+
+  it('shows the Dashboard first to every employee role and to nobody else', () => {
+    for (const employeeRole of ['admin', 'registrar', 'cashier', 'accountant', 'teacher']) {
+      expect(listRouteNames([employeeRole])[0]).toBe(DASHBOARD_ROUTE_NAME)
+    }
+    expect(listRouteNames(['student'])).toEqual([])
   })
 
   it('keeps the registrar menu unchanged when the user is also a teacher', () => {
@@ -200,6 +212,7 @@ describe('listVisibleNavItems', () => {
   it('shows an accountant-only user Billing reads and the Accounting group', () => {
     const visibleItems = listVisibleNavItems(NAV_ITEMS, ['accountant'])
     expect(visibleItems.map((navItem) => navItem.routeName)).toEqual([
+      DASHBOARD_ROUTE_NAME,
       ASSESSMENTS_ROUTE_NAME,
       PAYMENTS_ROUTE_NAME,
       CHART_OF_ACCOUNTS_ROUTE_NAME,
@@ -219,6 +232,7 @@ describe('listVisibleNavItems', () => {
       CHECK_REGISTER_ROUTE_NAME,
     ])
     expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual([
+      'Dashboard',
       'heading-Billing',
       'Assessments',
       'Payments',

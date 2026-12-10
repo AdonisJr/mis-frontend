@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { buildWelcomeGreeting, formatBannerDate, getTimeOfDayGreeting } from '@/utils/dashboardDisplay.js'
+import {
+  buildWelcomeGreeting,
+  formatBannerDate,
+  formatLastUpdatedLabel,
+  getTimeOfDayGreeting,
+} from '@/utils/dashboardDisplay.js'
 
 function atHour(hour, minute) {
   return new Date(2026, 11, 2, hour, minute)
@@ -35,5 +40,16 @@ describe('buildWelcomeGreeting', () => {
 describe('formatBannerDate', () => {
   it('formats the weekday, month, day and year', () => {
     expect(formatBannerDate(new Date(2026, 11, 2, 9, 0))).toBe('Wednesday, December 2, 2026')
+  })
+})
+
+describe('formatLastUpdatedLabel', () => {
+  it('formats the Manila time of the refresh', () => {
+    expect(formatLastUpdatedLabel(new Date('2026-12-10T01:05:00Z'))).toBe('Last updated 9:05 AM')
+  })
+
+  it('returns an empty label without a valid date', () => {
+    expect(formatLastUpdatedLabel(null)).toBe('')
+    expect(formatLastUpdatedLabel(new Date('x'))).toBe('')
   })
 })

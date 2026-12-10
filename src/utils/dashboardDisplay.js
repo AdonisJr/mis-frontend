@@ -1,3 +1,4 @@
+import { formatAttendanceTime } from '@/utils/attendanceDisplay.js'
 import { extractFirstName } from '@/utils/userDisplay.js'
 
 const MORNING_GREETING = 'Good morning'
@@ -28,4 +29,9 @@ export function buildWelcomeGreeting(fullName, date) {
 
 export function formatBannerDate(date) {
   return BANNER_DATE_FORMAT.format(date)
+}
+
+export function formatLastUpdatedLabel(date) {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return ''
+  return `Last updated ${formatAttendanceTime(date.toISOString())}`
 }

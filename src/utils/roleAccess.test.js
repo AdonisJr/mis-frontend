@@ -14,23 +14,21 @@ describe('role lists', () => {
 })
 
 describe('findLandingRouteName', () => {
-  it('lands each single role on its page', () => {
-    expect(findLandingRouteName(['admin'])).toBe('Dashboard')
-    expect(findLandingRouteName(['registrar'])).toBe('Students')
-    expect(findLandingRouteName(['cashier'])).toBe('Payments')
-    expect(findLandingRouteName(['teacher'])).toBe('MyClasses')
+  it('lands every single employee role on the Dashboard', () => {
+    for (const employeeRole of EMPLOYEE_ROLES) {
+      expect(findLandingRouteName([employeeRole])).toBe('Dashboard')
+    }
   })
 
-  it('keeps the staff landing when a teacher also holds another role', () => {
-    expect(findLandingRouteName(['teacher', 'registrar'])).toBe('Students')
-    expect(findLandingRouteName(['teacher', 'admin'])).toBe('Dashboard')
+  it('lands a multi-role user on the Dashboard', () => {
+    expect(findLandingRouteName(['teacher', 'registrar'])).toBe('Dashboard')
+    expect(findLandingRouteName(['cashier', 'accountant'])).toBe('Dashboard')
   })
 
-  it('lands an accountant on the chart of accounts, after cashier and before teacher', () => {
-    expect(findLandingRouteName(['accountant'])).toBe('ChartOfAccounts')
-    expect(findLandingRouteName(['cashier', 'accountant'])).toBe('Payments')
-    expect(findLandingRouteName(['accountant', 'teacher'])).toBe('ChartOfAccounts')
-    expect(findLandingRouteName(['admin', 'accountant'])).toBe('Dashboard')
+  it('lands students and parents nowhere', () => {
+    expect(findLandingRouteName(['student'])).toBeNull()
+    expect(findLandingRouteName(['parent'])).toBeNull()
+    expect(findLandingRouteName(['student', 'parent'])).toBeNull()
   })
 
   it('returns null without a known role or a list', () => {
