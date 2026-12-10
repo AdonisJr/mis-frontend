@@ -24,6 +24,8 @@ export const UNPOSTED_TYPE_LABELS = Object.freeze({
   government_collection_void: 'Government collection void',
   government_disallowance: 'Government disallowance',
   government_disallowance_undo: 'Government disallowance undo',
+  disbursement_voucher: 'Disbursement voucher',
+  disbursement_voucher_void: 'Disbursement voucher void',
 })
 
 export const UNPOSTED_REASON_LABELS = Object.freeze({

@@ -49,7 +49,7 @@ describe('entry flags', () => {
 })
 
 describe('getJournalSourceChip', () => {
-  it('maps the seven sources and drops unknown or null ones', () => {
+  it('maps the eight sources and drops unknown or null ones', () => {
     expect(getJournalSourceChip('manual')).toEqual({ label: 'Manual', colorClass: 'bg-neutral-soft text-neutral' })
     expect(getJournalSourceChip('assessment')).toEqual({ label: 'Assessment', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('payment')).toEqual({ label: 'Payment', colorClass: 'bg-accent-soft text-accent' })
@@ -57,6 +57,7 @@ describe('getJournalSourceChip', () => {
     expect(getJournalSourceChip('bank_deposit')).toEqual({ label: 'Deposit', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('government_collection')).toEqual({ label: 'Gov. collection', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('government_disallowance')).toEqual({ label: 'Gov. disallowance', colorClass: 'bg-accent-soft text-accent' })
+    expect(getJournalSourceChip('disbursement_voucher')).toEqual({ label: 'Disbursement', colorClass: 'bg-accent-soft text-accent' })
     expect(getJournalSourceChip('refund')).toBeNull()
     expect(getJournalSourceChip('toString')).toBeNull()
     expect(getJournalSourceChip(null)).toBeNull()
@@ -192,5 +193,23 @@ describe('dialog messages', () => {
     expect(buildPostConfirmMessage({ debitCents: 123450 })).toBe(
       'Post this entry for ₱1,234.50? Posted entries cannot be edited or deleted, only reversed.',
     )
+  })
+})
+
+describe('disbursement entries', () => {
+  it('locks edit and reverse and links to the voucher', () => {
+    const voucherEntry = {
+      source: 'disbursement_voucher',
+      status: 'draft',
+      can_reverse: true,
+      source_link: { type: 'disbursement_voucher', id: 8 },
+    }
+    expect(isBillingEntry(voucherEntry)).toBe(true)
+    expect(canEditJournalDraft(voucherEntry)).toBe(false)
+    expect(canReverseJournalEntry(voucherEntry)).toBe(false)
+    expect(buildSourceLinkTarget(voucherEntry)).toEqual({
+      label: 'Open voucher',
+      to: { name: 'DisbursementVoucherDetail', params: { voucherId: 8 } },
+    })
   })
 })
