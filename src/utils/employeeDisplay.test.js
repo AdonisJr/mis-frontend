@@ -61,6 +61,7 @@ describe('buildDeactivateMessage', () => {
 describe('getEmployeeRoleLabel', () => {
   it('shows the picker label, the raw value for an unknown role and an empty string for a non-string', () => {
     expect(getEmployeeRoleLabel('teacher')).toBe('Teacher')
+    expect(getEmployeeRoleLabel('hr')).toBe('HR')
     expect(getEmployeeRoleLabel('admin')).toBe('Admin')
     expect(getEmployeeRoleLabel('cashier')).toBe('Cashier')
     expect(getEmployeeRoleLabel('accountant')).toBe('Accountant')

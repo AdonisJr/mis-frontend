@@ -21,6 +21,11 @@ import {
   MISSING_REQUIREMENTS_ROUTE_NAME,
   REQUIREMENT_TYPES_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
+  DEPARTMENTS_ROUTE_NAME,
+  EXPIRING_CONTRACTS_ROUTE_NAME,
+  HR_DOCUMENT_TYPES_ROUTE_NAME,
+  POSITIONS_ROUTE_NAME,
+  USER_ACCOUNTS_ROUTE_NAME,
   GENERAL_LEDGER_ROUTE_NAME,
   JOURNAL_ENTRIES_ROUTE_NAME,
   MY_CLASSES_ROUTE_NAME,
@@ -60,7 +65,7 @@ describe('listVisibleNavItems', () => {
   })
 
   it('shows the Dashboard first to every employee role and to nobody else', () => {
-    for (const employeeRole of ['admin', 'registrar', 'cashier', 'accountant', 'teacher']) {
+    for (const employeeRole of ['admin', 'registrar', 'cashier', 'accountant', 'hr', 'teacher']) {
       expect(listRouteNames([employeeRole])[0]).toBe(DASHBOARD_ROUTE_NAME)
     }
     expect(listRouteNames(['student'])).toEqual([])
@@ -109,8 +114,8 @@ describe('listVisibleNavItems', () => {
     expect(listRouteNames(['cashier'])).not.toContain(MY_CLASSES_ROUTE_NAME)
   })
 
-  it('keeps RFID Cards under People after Employees, for admin and registrar', () => {
-    const employeesIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EMPLOYEES_ROUTE_NAME)
+  it('keeps RFID Cards under People after User accounts, for admin and registrar', () => {
+    const employeesIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === USER_ACCOUNTS_ROUTE_NAME)
     const rfidCardsItem = NAV_ITEMS[employeesIndex + 1]
     expect(rfidCardsItem.routeName).toBe(RFID_CARDS_ROUTE_NAME)
     expect(rfidCardsItem.group).toBe('People')
@@ -136,6 +141,36 @@ describe('listVisibleNavItems', () => {
   it('returns an empty list for non-array items', () => {
     expect(listVisibleNavItems(null, ['admin'])).toEqual([])
     expect(listVisibleNavItems(undefined, ['admin'])).toEqual([])
+  })
+
+  it('puts the HR group after Parents for admin and hr only', () => {
+    const parentsIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === PARENTS_ROUTE_NAME)
+    const hrItems = NAV_ITEMS.slice(parentsIndex + 1, parentsIndex + 6)
+    expect(hrItems.map((navItem) => navItem.routeName)).toEqual([
+      EMPLOYEES_ROUTE_NAME,
+      DEPARTMENTS_ROUTE_NAME,
+      POSITIONS_ROUTE_NAME,
+      HR_DOCUMENT_TYPES_ROUTE_NAME,
+      EXPIRING_CONTRACTS_ROUTE_NAME,
+    ])
+    expect(hrItems.every((navItem) => navItem.group === 'HR')).toBe(true)
+    for (const hrRole of ['admin', 'hr']) {
+      expect(listRouteNames([hrRole])).toContain(EMPLOYEES_ROUTE_NAME)
+    }
+    for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+      expect(listRouteNames([otherRole])).not.toContain(EMPLOYEES_ROUTE_NAME)
+    }
+  })
+
+  it('shows an hr-only user the Dashboard and the HR group', () => {
+    expect(listRouteNames(['hr'])).toEqual([
+      DASHBOARD_ROUTE_NAME,
+      EMPLOYEES_ROUTE_NAME,
+      DEPARTMENTS_ROUTE_NAME,
+      POSITIONS_ROUTE_NAME,
+      HR_DOCUMENT_TYPES_ROUTE_NAME,
+      EXPIRING_CONTRACTS_ROUTE_NAME,
+    ])
   })
 
   it('ends with the Accounting block after Payment holds', () => {

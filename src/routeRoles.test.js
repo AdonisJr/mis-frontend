@@ -5,6 +5,7 @@ import {
   DASHBOARD_COLLECTIONS_ROLES,
   DASHBOARD_ENROLLMENT_ROLES,
   DISBURSEMENT_APPROVER_ROLES,
+  HR_ROLES,
   PERIOD_ADMIN_ROLES,
   ROUTE_ROLES,
 } from '@/routeRoles.js'
@@ -57,6 +58,13 @@ import {
   STUDENT_LEDGER_ROUTE_NAME,
   MISSING_REQUIREMENTS_ROUTE_NAME,
   REQUIREMENT_TYPES_ROUTE_NAME,
+  DEPARTMENTS_ROUTE_NAME,
+  EMPLOYEES_ROUTE_NAME,
+  EMPLOYEE_DETAIL_ROUTE_NAME,
+  EXPIRING_CONTRACTS_ROUTE_NAME,
+  HR_DOCUMENT_TYPES_ROUTE_NAME,
+  POSITIONS_ROUTE_NAME,
+  USER_ACCOUNTS_ROUTE_NAME,
 } from '@/routeNames.js'
 
 const GRADING_ROUTES = [CLASS_RECORD_ROUTE_NAME, REPORT_CARD_ROUTE_NAME, SECTION_REPORT_CARDS_ROUTE_NAME]
@@ -218,6 +226,25 @@ describe('ROUTE_ROLES', () => {
     for (const routeName of otherRouteNames) {
       expect(ROUTE_ROLES[routeName]).not.toContain(ACCOUNTANT_ROLE)
     }
+  })
+
+  it('limits the HR routes to admin and hr', () => {
+    const hrRouteNames = [
+      EMPLOYEES_ROUTE_NAME,
+      EMPLOYEE_DETAIL_ROUTE_NAME,
+      DEPARTMENTS_ROUTE_NAME,
+      POSITIONS_ROUTE_NAME,
+      HR_DOCUMENT_TYPES_ROUTE_NAME,
+      EXPIRING_CONTRACTS_ROUTE_NAME,
+    ]
+    expect(HR_ROLES).toEqual(['admin', 'hr'])
+    for (const routeName of hrRouteNames) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+    }
+  })
+
+  it('limits User accounts to admin', () => {
+    expect(ROUTE_ROLES[USER_ACCOUNTS_ROUTE_NAME]).toEqual(['admin'])
   })
 
   it('gives RFID Cards to admin and registrar only', () => {
