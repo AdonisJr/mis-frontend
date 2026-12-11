@@ -32,6 +32,8 @@ import {
   EXPIRING_CONTRACTS_ROUTE_NAME,
   STATUTORY_TABLES_ROUTE_NAME,
   STATUTORY_TABLE_VERSION_ROUTE_NAME,
+  PAY_SCHEDULES_ROUTE_NAME,
+  PAY_ITEM_TYPES_ROUTE_NAME,
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
@@ -169,6 +171,18 @@ const routes = [
         name: STATUTORY_TABLE_VERSION_ROUTE_NAME,
         component: () => import('@/views/StatutoryTableVersionView.vue'),
         meta: { roles: ROUTE_ROLES[STATUTORY_TABLE_VERSION_ROUTE_NAME], title: 'Statutory table version' },
+      },
+      {
+        path: 'payroll/pay-schedules',
+        name: PAY_SCHEDULES_ROUTE_NAME,
+        component: () => import('@/views/PaySchedulesView.vue'),
+        meta: { roles: ROUTE_ROLES[PAY_SCHEDULES_ROUTE_NAME], title: 'Pay schedules' },
+      },
+      {
+        path: 'payroll/pay-item-types',
+        name: PAY_ITEM_TYPES_ROUTE_NAME,
+        component: () => import('@/views/PayItemTypesView.vue'),
+        meta: { roles: ROUTE_ROLES[PAY_ITEM_TYPES_ROUTE_NAME], title: 'Pay item types' },
       },
       {
         path: 'rfid-cards',
