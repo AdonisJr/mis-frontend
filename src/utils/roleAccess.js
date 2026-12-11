@@ -4,9 +4,10 @@ export const ADMIN_ROLE = 'admin'
 export const REGISTRAR_ROLE = 'registrar'
 export const CASHIER_ROLE = 'cashier'
 export const ACCOUNTANT_ROLE = 'accountant'
+export const HR_ROLE = 'hr'
 export const TEACHER_ROLE = 'teacher'
 export const STAFF_ROLES = [ADMIN_ROLE, REGISTRAR_ROLE, CASHIER_ROLE]
-export const EMPLOYEE_ROLES = [...STAFF_ROLES, ACCOUNTANT_ROLE, TEACHER_ROLE]
+export const EMPLOYEE_ROLES = [...STAFF_ROLES, ACCOUNTANT_ROLE, HR_ROLE, TEACHER_ROLE]
 
 export function findLandingRouteName(userRoles) {
   if (!hasAnyAllowedRole(userRoles, EMPLOYEE_ROLES)) return null

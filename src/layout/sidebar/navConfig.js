@@ -4,11 +4,14 @@ import {
   BookOpen,
   BookCheck,
   BookText,
+  BriefcaseBusiness,
+  Building2,
   CalendarCheck,
   CalendarCheck2,
   CalendarClock,
   CalendarDays,
   CalendarRange,
+  CalendarX,
   Calculator,
   ClipboardCheck,
   ClipboardList,
@@ -18,6 +21,7 @@ import {
   ClipboardPen,
   Contact,
   DoorOpen,
+  FolderOpen,
   GraduationCap,
   HandCoins,
   Hourglass,
@@ -29,6 +33,7 @@ import {
   ListChecks,
   NotebookPen,
   ListTree,
+  Network,
   PiggyBank,
   ReceiptText,
   Presentation,
@@ -60,7 +65,12 @@ import {
   DASHBOARD_ROUTE_NAME,
   DAY_END_ROUTE_NAME,
   DISCOUNT_TYPES_ROUTE_NAME,
+  DEPARTMENTS_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
+  EXPIRING_CONTRACTS_ROUTE_NAME,
+  HR_DOCUMENT_TYPES_ROUTE_NAME,
+  POSITIONS_ROUTE_NAME,
+  USER_ACCOUNTS_ROUTE_NAME,
   ENROLLMENT_ROUTE_NAME,
   MISSING_REQUIREMENTS_ROUTE_NAME,
   REQUIREMENT_TYPES_ROUTE_NAME,
@@ -90,6 +100,7 @@ import { ROUTE_ROLES } from '@/routeRoles.js'
 import { hasAnyAllowedRole } from '@/utils/roleAccess.js'
 
 const PEOPLE_GROUP = 'People'
+const HR_GROUP = 'HR'
 const ATTENDANCE_GROUP = 'Attendance'
 const SETUP_GROUP = 'Setup'
 const ACADEMICS_GROUP = 'Academics'
@@ -105,9 +116,14 @@ export const NAV_ITEMS = [
   { label: 'Enrollment', group: PEOPLE_GROUP, icon: ClipboardPen, routeName: ENROLLMENT_ROUTE_NAME, roles: ROUTE_ROLES[ENROLLMENT_ROUTE_NAME] },
   { label: 'Missing requirements', group: PEOPLE_GROUP, icon: FileWarning, routeName: MISSING_REQUIREMENTS_ROUTE_NAME, roles: ROUTE_ROLES[MISSING_REQUIREMENTS_ROUTE_NAME] },
   { label: 'Requirement types', group: PEOPLE_GROUP, icon: ListChecks, routeName: REQUIREMENT_TYPES_ROUTE_NAME, roles: ROUTE_ROLES[REQUIREMENT_TYPES_ROUTE_NAME] },
-  { label: 'Employees', group: PEOPLE_GROUP, icon: Users, routeName: EMPLOYEES_ROUTE_NAME, roles: ROUTE_ROLES[EMPLOYEES_ROUTE_NAME] },
+  { label: 'User accounts', group: PEOPLE_GROUP, icon: Users, routeName: USER_ACCOUNTS_ROUTE_NAME, roles: ROUTE_ROLES[USER_ACCOUNTS_ROUTE_NAME] },
   { label: 'RFID Cards', group: PEOPLE_GROUP, icon: IdCard, routeName: RFID_CARDS_ROUTE_NAME, roles: ROUTE_ROLES[RFID_CARDS_ROUTE_NAME] },
   { label: 'Parents', group: PEOPLE_GROUP, icon: UsersRound, routeName: PARENTS_ROUTE_NAME, roles: ROUTE_ROLES[PARENTS_ROUTE_NAME] },
+  { label: 'Employees', group: HR_GROUP, icon: BriefcaseBusiness, routeName: EMPLOYEES_ROUTE_NAME, roles: ROUTE_ROLES[EMPLOYEES_ROUTE_NAME] },
+  { label: 'Departments', group: HR_GROUP, icon: Building2, routeName: DEPARTMENTS_ROUTE_NAME, roles: ROUTE_ROLES[DEPARTMENTS_ROUTE_NAME] },
+  { label: 'Positions', group: HR_GROUP, icon: Network, routeName: POSITIONS_ROUTE_NAME, roles: ROUTE_ROLES[POSITIONS_ROUTE_NAME] },
+  { label: 'Document types', group: HR_GROUP, icon: FolderOpen, routeName: HR_DOCUMENT_TYPES_ROUTE_NAME, roles: ROUTE_ROLES[HR_DOCUMENT_TYPES_ROUTE_NAME] },
+  { label: 'Expiring contracts', group: HR_GROUP, icon: CalendarX, routeName: EXPIRING_CONTRACTS_ROUTE_NAME, roles: ROUTE_ROLES[EXPIRING_CONTRACTS_ROUTE_NAME] },
   { label: 'Today', group: ATTENDANCE_GROUP, icon: CalendarCheck, routeName: ATTENDANCE_TODAY_ROUTE_NAME, roles: ROUTE_ROLES[ATTENDANCE_TODAY_ROUTE_NAME] },
   { label: 'Records', group: ATTENDANCE_GROUP, icon: ClipboardList, routeName: ATTENDANCE_RECORDS_ROUTE_NAME, roles: ROUTE_ROLES[ATTENDANCE_RECORDS_ROUTE_NAME] },
   { label: 'School Years', group: SETUP_GROUP, icon: CalendarRange, routeName: SCHOOL_YEARS_ROUTE_NAME, roles: ROUTE_ROLES[SCHOOL_YEARS_ROUTE_NAME] },
