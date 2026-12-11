@@ -23,6 +23,7 @@ import {
   EMPLOYEES_ROUTE_NAME,
   DEPARTMENTS_ROUTE_NAME,
   EXPIRING_CONTRACTS_ROUTE_NAME,
+  STATUTORY_TABLES_ROUTE_NAME,
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
@@ -170,7 +171,22 @@ describe('listVisibleNavItems', () => {
       POSITIONS_ROUTE_NAME,
       HR_DOCUMENT_TYPES_ROUTE_NAME,
       EXPIRING_CONTRACTS_ROUTE_NAME,
+      STATUTORY_TABLES_ROUTE_NAME,
     ])
+  })
+
+  it('puts the Payroll group right after the HR group, for admin and hr only', () => {
+    const expiringIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EXPIRING_CONTRACTS_ROUTE_NAME)
+    const payrollItem = NAV_ITEMS[expiringIndex + 1]
+    expect(payrollItem.routeName).toBe(STATUTORY_TABLES_ROUTE_NAME)
+    expect(payrollItem.group).toBe('Payroll')
+    expect(NAV_ITEMS[expiringIndex + 2].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
+    for (const payrollRole of ['admin', 'hr']) {
+      expect(listRouteNames([payrollRole])).toContain(STATUTORY_TABLES_ROUTE_NAME)
+    }
+    for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+      expect(listRouteNames([otherRole])).not.toContain(STATUTORY_TABLES_ROUTE_NAME)
+    }
   })
 
   it('ends with the Accounting block after Payment holds', () => {
