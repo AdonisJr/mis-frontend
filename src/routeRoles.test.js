@@ -5,6 +5,7 @@ import {
   DASHBOARD_COLLECTIONS_ROLES,
   DASHBOARD_ENROLLMENT_ROLES,
   DISBURSEMENT_APPROVER_ROLES,
+  STATUTORY_TABLE_ACTIVATOR_ROLES,
   HR_ROLES,
   PERIOD_ADMIN_ROLES,
   ROUTE_ROLES,
@@ -62,6 +63,8 @@ import {
   EMPLOYEES_ROUTE_NAME,
   EMPLOYEE_DETAIL_ROUTE_NAME,
   EXPIRING_CONTRACTS_ROUTE_NAME,
+  STATUTORY_TABLES_ROUTE_NAME,
+  STATUTORY_TABLE_VERSION_ROUTE_NAME,
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
@@ -236,11 +239,26 @@ describe('ROUTE_ROLES', () => {
       POSITIONS_ROUTE_NAME,
       HR_DOCUMENT_TYPES_ROUTE_NAME,
       EXPIRING_CONTRACTS_ROUTE_NAME,
+      STATUTORY_TABLES_ROUTE_NAME,
+      STATUTORY_TABLE_VERSION_ROUTE_NAME,
     ]
     expect(HR_ROLES).toEqual(['admin', 'hr'])
     for (const routeName of hrRouteNames) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
     }
+  })
+
+  it('limits the statutory table routes to admin and hr', () => {
+    for (const routeName of [STATUTORY_TABLES_ROUTE_NAME, STATUTORY_TABLE_VERSION_ROUTE_NAME]) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
+  })
+
+  it('limits statutory table activation to admin', () => {
+    expect(STATUTORY_TABLE_ACTIVATOR_ROLES).toEqual(['admin'])
   })
 
   it('limits User accounts to admin', () => {

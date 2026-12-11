@@ -34,6 +34,7 @@ import {
   NotebookPen,
   ListTree,
   Network,
+  Percent,
   PiggyBank,
   ReceiptText,
   Presentation,
@@ -68,6 +69,7 @@ import {
   DEPARTMENTS_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
   EXPIRING_CONTRACTS_ROUTE_NAME,
+  STATUTORY_TABLES_ROUTE_NAME,
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
@@ -101,6 +103,7 @@ import { hasAnyAllowedRole } from '@/utils/roleAccess.js'
 
 const PEOPLE_GROUP = 'People'
 const HR_GROUP = 'HR'
+const PAYROLL_GROUP = 'Payroll'
 const ATTENDANCE_GROUP = 'Attendance'
 const SETUP_GROUP = 'Setup'
 const ACADEMICS_GROUP = 'Academics'
@@ -124,6 +127,7 @@ export const NAV_ITEMS = [
   { label: 'Positions', group: HR_GROUP, icon: Network, routeName: POSITIONS_ROUTE_NAME, roles: ROUTE_ROLES[POSITIONS_ROUTE_NAME] },
   { label: 'Document types', group: HR_GROUP, icon: FolderOpen, routeName: HR_DOCUMENT_TYPES_ROUTE_NAME, roles: ROUTE_ROLES[HR_DOCUMENT_TYPES_ROUTE_NAME] },
   { label: 'Expiring contracts', group: HR_GROUP, icon: CalendarX, routeName: EXPIRING_CONTRACTS_ROUTE_NAME, roles: ROUTE_ROLES[EXPIRING_CONTRACTS_ROUTE_NAME] },
+  { label: 'Statutory tables', group: PAYROLL_GROUP, icon: Percent, routeName: STATUTORY_TABLES_ROUTE_NAME, roles: ROUTE_ROLES[STATUTORY_TABLES_ROUTE_NAME] },
   { label: 'Today', group: ATTENDANCE_GROUP, icon: CalendarCheck, routeName: ATTENDANCE_TODAY_ROUTE_NAME, roles: ROUTE_ROLES[ATTENDANCE_TODAY_ROUTE_NAME] },
   { label: 'Records', group: ATTENDANCE_GROUP, icon: ClipboardList, routeName: ATTENDANCE_RECORDS_ROUTE_NAME, roles: ROUTE_ROLES[ATTENDANCE_RECORDS_ROUTE_NAME] },
   { label: 'School Years', group: SETUP_GROUP, icon: CalendarRange, routeName: SCHOOL_YEARS_ROUTE_NAME, roles: ROUTE_ROLES[SCHOOL_YEARS_ROUTE_NAME] },
