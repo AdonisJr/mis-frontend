@@ -2,6 +2,12 @@ import http from '@/services/http.js'
 
 const RFID_OPEN_PATH = '/rfid/open'
 const RFID_CLOSE_PATH = '/rfid/close'
+const INVALID_RFID_MESSAGE = 'A scanned card UID is required.'
+
+export function assertCardUid(rfid) {
+  if (typeof rfid === 'string' && rfid.trim() !== '') return
+  throw new Error(INVALID_RFID_MESSAGE)
+}
 
 export async function openRfidChannel() {
   const response = await http.post(RFID_OPEN_PATH)
