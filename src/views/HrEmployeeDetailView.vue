@@ -13,7 +13,10 @@ import EmployeeContractsPanelView from '@/views/EmployeeContractsPanelView.vue'
 import EmployeeDocumentsPanelView from '@/views/EmployeeDocumentsPanelView.vue'
 import EmployeeHistoryPanelView from '@/views/EmployeeHistoryPanelView.vue'
 import EmployeeLinkUserModalView from '@/views/EmployeeLinkUserModalView.vue'
+import EmployeeLoansPanelView from '@/views/EmployeeLoansPanelView.vue'
+import EmployeePaySchedulePanelView from '@/views/EmployeePaySchedulePanelView.vue'
 import EmployeeRateChangeModalView from '@/views/EmployeeRateChangeModalView.vue'
+import EmployeeRecurringItemsPanelView from '@/views/EmployeeRecurringItemsPanelView.vue'
 import EmployeeSensitiveFieldsPanelView from '@/views/EmployeeSensitiveFieldsPanelView.vue'
 import EmployeeSeparateModalView from '@/views/EmployeeSeparateModalView.vue'
 import HrEmployeeFormModalView from '@/views/HrEmployeeFormModalView.vue'
@@ -42,6 +45,8 @@ const TAB_PAY = 'pay'
 const TAB_DOCUMENTS = 'documents'
 const TAB_CONTRACTS = 'contracts'
 const TAB_HISTORY = 'history'
+const TAB_RECURRING_ITEMS = 'recurring-items'
+const TAB_LOANS = 'loans'
 const TABS = Object.freeze([
   { key: TAB_PERSONAL, label: 'Personal' },
   { key: TAB_EMPLOYMENT, label: 'Employment' },
@@ -50,6 +55,8 @@ const TABS = Object.freeze([
   { key: TAB_DOCUMENTS, label: 'Documents' },
   { key: TAB_CONTRACTS, label: 'Contracts' },
   { key: TAB_HISTORY, label: 'History' },
+  { key: TAB_RECURRING_ITEMS, label: 'Recurring items' },
+  { key: TAB_LOANS, label: 'Loans' },
 ])
 const HTTP_NOT_FOUND = 404
 const BACK_LABEL = 'Back to employees'
@@ -300,6 +307,7 @@ watch(
           </div>
           <HrEmployeeDetailFields :rows="payRows" />
           <EmployeeSensitiveFieldsPanelView :employee="employee" :field-keys="BANK_ACCOUNT_KEYS" />
+          <EmployeePaySchedulePanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" />
         </div>
         <div v-if="activeTab === TAB_DOCUMENTS" v-bind="getPanelProps(TAB_DOCUMENTS)">
           <EmployeeDocumentsPanelView
@@ -316,6 +324,12 @@ watch(
             :is-download-busy="isDownloading"
             @download="downloadContract"
           />
+        </div>
+        <div v-if="activeTab === TAB_RECURRING_ITEMS" v-bind="getPanelProps(TAB_RECURRING_ITEMS)">
+          <EmployeeRecurringItemsPanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" />
+        </div>
+        <div v-if="activeTab === TAB_LOANS" v-bind="getPanelProps(TAB_LOANS)">
+          <EmployeeLoansPanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" />
         </div>
         <div v-if="activeTab === TAB_HISTORY" v-bind="getPanelProps(TAB_HISTORY)">
           <EmployeeHistoryPanelView :key="reloadKey" :employee-id="employee.id" />
