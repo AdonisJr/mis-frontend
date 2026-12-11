@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import http from '@/services/http.js'
-import { closeRfidChannel, openRfidChannel } from '@/services/rfidService.js'
+import { assertCardUid, closeRfidChannel, openRfidChannel } from '@/services/rfidService.js'
 
 vi.mock('@/services/http.js', () => ({
   default: { post: vi.fn() },
@@ -32,5 +32,14 @@ describe('rejections', () => {
     http.post.mockRejectedValue(requestError)
     await expect(openRfidChannel()).rejects.toBe(requestError)
     await expect(closeRfidChannel()).rejects.toBe(requestError)
+  })
+})
+
+describe('assertCardUid', () => {
+  it('passes a UID and throws for blank or missing values', () => {
+    expect(() => assertCardUid('04:A1')).not.toThrow()
+    for (const blankUid of ['', '  ', null]) {
+      expect(() => assertCardUid(blankUid)).toThrow('A scanned card UID is required.')
+    }
   })
 })

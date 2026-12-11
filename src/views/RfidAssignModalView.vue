@@ -6,14 +6,16 @@ import ConfirmDialog from '@/components/modal/ConfirmDialog.vue'
 import RfidScanPrompt from '@/components/RfidScanPrompt.vue'
 import { closeRfidChannel, openRfidChannel } from '@/services/rfidService.js'
 import { leaveRfidChannel, listenForRfidScans } from '@/services/echo.js'
+import { deleteEmployeeRfid, updateEmployeeRfid } from '@/services/hrEmployeeService.js'
 import { deleteStudentRfid, updateStudentRfid } from '@/services/studentService.js'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
-import { formatEnrollmentStudentName } from '@/utils/enrollmentDisplay.js'
 import {
   ASSIGNMENT_WINDOW_SECONDS,
   NO_CARD_LABEL,
   RFID_ACTION_SCAN,
   RFID_ACTION_UNASSIGN,
+  RFID_HOLDER_EMPLOYEE,
+  RFID_HOLDER_STUDENT,
   extractRfidConflictMessage,
   formatCardUid,
   formatCountdown,
@@ -31,6 +33,10 @@ const HTTP_NOT_FOUND = 404
 const COUNTDOWN_TICK_MS = 1000
 const CONFIRM_REPLACE = 'replace'
 const CONFIRM_UNASSIGN = 'unassign'
+const CARD_REQUESTS = Object.freeze({
+  [RFID_HOLDER_STUDENT]: Object.freeze({ assign: updateStudentRfid, remove: deleteStudentRfid }),
+  [RFID_HOLDER_EMPLOYEE]: Object.freeze({ assign: updateEmployeeRfid, remove: deleteEmployeeRfid }),
+})
 
 const SECONDARY_BUTTON_CLASS =
   'inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60'
@@ -41,7 +47,8 @@ const DANGER_BUTTON_CLASS =
 const NO_CARD_CHIP_CLASS = 'rounded-full bg-neutral-soft px-2.5 py-0.5 text-xs font-bold text-neutral'
 
 const props = defineProps({
-  student: { type: Object, default: null },
+  cardHolder: { type: Object, default: null },
+  holderKind: { type: String, default: RFID_HOLDER_STUDENT },
   startAction: { type: String, default: RFID_ACTION_SCAN },
 })
 
@@ -61,12 +68,12 @@ let countdownTimer = null
 
 const toast = useToast()
 
-const studentName = computed(() => formatEnrollmentStudentName(props.student))
-const currentCardUid = computed(() => formatCardUid(props.student?.rfid))
-const hasCurrentCard = computed(() => Boolean(props.student?.rfid))
+const holderName = computed(() => props.cardHolder?.nameText ?? '')
+const currentCardUid = computed(() => formatCardUid(props.cardHolder?.rfid))
+const hasCurrentCard = computed(() => Boolean(props.cardHolder?.rfid))
 const isConfirmOpen = computed(() => pendingConfirm.value !== null)
 const isPanelOpen = computed(
-  () => props.student !== null && props.startAction === RFID_ACTION_SCAN && !isConfirmOpen.value,
+  () => props.cardHolder !== null && props.startAction === RFID_ACTION_SCAN && !isConfirmOpen.value,
 )
 const countdownText = computed(() => formatCountdown(remainingSeconds.value))
 const canAssign = computed(() => scannedUid.value !== '' && !isSaving.value)
@@ -74,7 +81,7 @@ const confirmContent = computed(() => {
   if (pendingConfirm.value === CONFIRM_REPLACE) {
     return {
       title: 'Replace card',
-      message: `${studentName.value} already has card ${props.student.rfid}. Replace it with ${scannedUid.value}?`,
+      message: `${holderName.value} already has card ${props.cardHolder.rfid}. Replace it with ${scannedUid.value}?`,
       confirmLabel: 'Replace',
       isDestructive: false,
     }
@@ -82,7 +89,7 @@ const confirmContent = computed(() => {
   if (pendingConfirm.value !== CONFIRM_UNASSIGN) return null
   return {
     title: 'Remove card',
-    message: `Remove card ${props.student.rfid} from ${studentName.value}? The card stops working for attendance until it is assigned again.`,
+    message: `Remove card ${props.cardHolder.rfid} from ${holderName.value}? The card stops working for attendance until it is assigned again.`,
     confirmLabel: 'Remove',
     isDestructive: true,
   }
@@ -208,7 +215,7 @@ async function saveCard() {
   if (isSaving.value) return
   isSaving.value = true
   try {
-    await updateStudentRfid(props.student.id, scannedUid.value)
+    await CARD_REQUESTS[props.holderKind].assign(props.cardHolder.id, scannedUid.value)
     finishChange(ASSIGN_SUCCESS_MESSAGE)
   } catch (error) {
     applyCardError(error, ASSIGN_FAILED_MESSAGE)
@@ -222,7 +229,7 @@ async function removeCard() {
   if (isSaving.value) return
   isSaving.value = true
   try {
-    await deleteStudentRfid(props.student.id)
+    await CARD_REQUESTS[props.holderKind].remove(props.cardHolder.id)
     finishChange(UNASSIGN_SUCCESS_MESSAGE)
   } catch (error) {
     applyCardError(error, UNASSIGN_FAILED_MESSAGE)
@@ -234,7 +241,7 @@ async function removeCard() {
 
 function requestAssign() {
   if (!canAssign.value) return
-  const isDifferentCard = hasCurrentCard.value && props.student.rfid !== scannedUid.value
+  const isDifferentCard = hasCurrentCard.value && props.cardHolder.rfid !== scannedUid.value
   if (isDifferentCard) {
     pendingConfirm.value = CONFIRM_REPLACE
     return
@@ -259,11 +266,11 @@ function closePanel() {
 }
 
 watch(
-  () => [props.student?.id, props.startAction],
-  ([studentId]) => {
+  () => `${props.holderKind}-${props.cardHolder?.id}-${props.startAction}`,
+  () => {
     endScanSession()
     resetModalState()
-    if (studentId === undefined) return
+    if (props.cardHolder === null) return
     if (props.startAction === RFID_ACTION_UNASSIGN) return requestUnassign()
     startScanSession()
   },
@@ -277,8 +284,10 @@ onBeforeUnmount(endScanSession)
   <Modal :is-open="isPanelOpen" :title="PANEL_TITLE" @close="closePanel">
     <div class="flex flex-col gap-3">
       <div>
-        <p class="text-sm font-bold text-ink">{{ studentName }}</p>
-        <p class="text-xs text-ink-muted">LRN <span class="font-mono">{{ student?.lrn }}</span></p>
+        <p class="text-sm font-bold text-ink">{{ holderName }}</p>
+        <p class="text-xs text-ink-muted">
+          {{ cardHolder?.captionLabel }} <span class="font-mono">{{ cardHolder?.captionValue }}</span>
+        </p>
         <p class="mt-1 text-xs text-ink-muted">
           Current card
           <span v-if="hasCurrentCard" class="font-mono text-xs text-ink">{{ currentCardUid }}</span>

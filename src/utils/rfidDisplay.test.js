@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import {
   CARD_FILTER_OPTIONS,
+  buildEmployeeCardHolder,
+  buildStudentCardHolder,
   buildCardFilterParams,
   extractRfidConflictMessage,
   formatCardUid,
@@ -82,5 +84,30 @@ describe('extractRfidConflictMessage', () => {
     expect(extractRfidConflictMessage(buildRequestError(404, { errors: { rfid: ['x'] } }))).toBe('')
     expect(extractRfidConflictMessage(new Error('network'))).toBe('')
     expect(extractRfidConflictMessage(buildRequestError(422, { errors: { rfid: [5] } }))).toBe('')
+  })
+})
+
+describe('card holders', () => {
+  it('builds a student holder with the LRN caption', () => {
+    const student = { id: 4, rfid: '04:A1', lrn: '123456789012', first_name: 'Ana', last_name: 'Cruz' }
+    expect(buildStudentCardHolder(student)).toMatchObject({
+      id: 4,
+      rfid: '04:A1',
+      captionLabel: 'LRN',
+      captionValue: '123456789012',
+    })
+  })
+
+  it('builds an employee holder with the employee number caption and null for a non-object', () => {
+    const employee = { id: 7, rfid: null, employee_no: 'E-001', first_name: 'Ben', last_name: 'Reyes' }
+    expect(buildEmployeeCardHolder(employee)).toEqual({
+      id: 7,
+      rfid: null,
+      nameText: 'Reyes, Ben',
+      captionLabel: 'Employee no.',
+      captionValue: 'E-001',
+    })
+    expect(buildEmployeeCardHolder(null)).toBeNull()
+    expect(buildStudentCardHolder('x')).toBeNull()
   })
 })

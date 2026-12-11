@@ -1,4 +1,5 @@
 import http from '@/services/http.js'
+import { assertCardUid } from '@/services/rfidService.js'
 
 const HR_EMPLOYEES_PATH = '/hr/employees'
 const LINKABLE_USERS_PATH = '/hr/linkable-users'
@@ -6,6 +7,7 @@ const USER_SEGMENT = '/user'
 const SEPARATE_SEGMENT = '/separate'
 const REVEAL_SEGMENT = '/reveal'
 const AUDIT_LOGS_SEGMENT = '/audit-logs'
+const RFID_SEGMENT = '/rfid'
 const INVALID_EMPLOYEE_ID_MESSAGE = 'A valid employee id is required.'
 const FIRST_PAGE = 1
 const SECOND_PAGE = 2
@@ -85,5 +87,16 @@ export async function fetchLinkableUsers() {
 
 export async function fetchEmployeeAuditLogs(employeeId, auditParams) {
   const response = await http.get(buildEmployeePath(employeeId) + AUDIT_LOGS_SEGMENT, { params: auditParams })
+  return response.data
+}
+
+export async function updateEmployeeRfid(employeeId, rfid) {
+  assertCardUid(rfid)
+  const response = await http.put(buildEmployeePath(employeeId) + RFID_SEGMENT, { rfid })
+  return response.data
+}
+
+export async function deleteEmployeeRfid(employeeId) {
+  const response = await http.delete(buildEmployeePath(employeeId) + RFID_SEGMENT)
   return response.data
 }

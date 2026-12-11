@@ -12,7 +12,7 @@ import TablePagination from '@/components/TablePagination.vue'
 import StudentMobileAccountModalView from '@/views/StudentMobileAccountModalView.vue'
 import StudentParentsModalView from '@/views/StudentParentsModalView.vue'
 import StudentRequirementsModalView from '@/views/StudentRequirementsModalView.vue'
-import StudentRfidModalView from '@/views/StudentRfidModalView.vue'
+import RfidAssignModalView from '@/views/RfidAssignModalView.vue'
 import { createStudent, deleteStudent, fetchStudents, updateStudent } from '@/services/studentService.js'
 import { fetchGradeLevels } from '@/services/gradeLevelService.js'
 import { useAuthStore } from '@/stores/authStore.js'
@@ -35,6 +35,7 @@ import {
   findStudentFormErrors,
 } from '@/utils/studentForm.js'
 import { formatCurrentEnrollment } from '@/utils/enrollmentDisplay.js'
+import { RFID_HOLDER_STUDENT, buildStudentCardHolder } from '@/utils/rfidDisplay.js'
 
 const STUDENT_COLUMNS = [
   { key: 'lrn', label: 'LRN' },
@@ -120,6 +121,7 @@ function openRequirements(student) {
 }
 
 const rfidStudent = ref(null)
+const rfidCardHolder = computed(() => buildStudentCardHolder(rfidStudent.value))
 
 async function openRfidModal(student) {
   // reset first so reopening the same row re-fires the modal watcher
@@ -470,5 +472,10 @@ onBeforeUnmount(cancelPendingSearch)
     @changed="loadStudents"
   />
 
-  <StudentRfidModalView :student="rfidStudent" @close="rfidStudent = null" @changed="loadStudents" />
+  <RfidAssignModalView
+    :card-holder="rfidCardHolder"
+    :holder-kind="RFID_HOLDER_STUDENT"
+    @close="rfidStudent = null"
+    @changed="loadStudents"
+  />
 </template>

@@ -10,8 +10,10 @@ import {
   fetchLinkableUsers,
   linkEmployeeUser,
   revealEmployeeField,
+  deleteEmployeeRfid,
   separateHrEmployee,
   unlinkEmployeeUser,
+  updateEmployeeRfid,
   updateHrEmployee,
 } from '@/services/hrEmployeeService.js'
 
@@ -96,5 +98,20 @@ describe('employee writes', () => {
     await expect(revealEmployeeField('9', 'tin')).rejects.toThrow(ID_MESSAGE)
     expect(http.get).not.toHaveBeenCalled()
     expect(http.post).not.toHaveBeenCalled()
+  })
+
+  it('assigns a card UID to an employee and refuses a blank UID before HTTP', async () => {
+    http.put.mockResolvedValue({ data: { employee: { id: 7 } } })
+    await expect(updateEmployeeRfid(7, '04:A1')).resolves.toEqual({ employee: { id: 7 } })
+    expect(http.put).toHaveBeenCalledWith('/hr/employees/7/rfid', { rfid: '04:A1' })
+    http.put.mockClear()
+    await expect(updateEmployeeRfid(7, ' ')).rejects.toThrow('A scanned card UID is required.')
+    expect(http.put).not.toHaveBeenCalled()
+  })
+
+  it('removes the card of an employee', async () => {
+    http.delete.mockResolvedValue({ data: { employee: { id: 7 } } })
+    await deleteEmployeeRfid(7)
+    expect(http.delete).toHaveBeenCalledWith('/hr/employees/7/rfid')
   })
 })

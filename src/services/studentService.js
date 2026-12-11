@@ -1,18 +1,13 @@
 import http from '@/services/http.js'
+import { assertCardUid } from '@/services/rfidService.js'
 
 const STUDENTS_PATH = '/students'
 const STUDENT_RFID_PATH = '/students/rfid'
 const INVALID_STUDENT_ID_MESSAGE = 'A valid student id is required.'
-const INVALID_RFID_MESSAGE = 'A scanned card UID is required.'
 
 function assertStudentId(studentId) {
   if (Number.isInteger(studentId) && studentId > 0) return
   throw new Error(INVALID_STUDENT_ID_MESSAGE)
-}
-
-function assertCardUid(rfid) {
-  if (typeof rfid === 'string' && rfid.trim() !== '') return
-  throw new Error(INVALID_RFID_MESSAGE)
 }
 
 export async function fetchStudents(studentListParams) {
