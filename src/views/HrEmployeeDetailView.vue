@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
-import { Link2, Pencil, Trash2, Unlink2, UserMinus } from '@lucide/vue'
+import { Link2, Nfc, Pencil, Trash2, Unlink2, UserMinus } from '@lucide/vue'
 import HrEmployeeDetailFields from '@/components/HrEmployeeDetailFields.vue'
 import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
 import SkeletonPanel from '@/components/SkeletonPanel.vue'
@@ -19,7 +19,9 @@ import EmployeeRateChangeModalView from '@/views/EmployeeRateChangeModalView.vue
 import EmployeeRecurringItemsPanelView from '@/views/EmployeeRecurringItemsPanelView.vue'
 import EmployeeSensitiveFieldsPanelView from '@/views/EmployeeSensitiveFieldsPanelView.vue'
 import EmployeeSeparateModalView from '@/views/EmployeeSeparateModalView.vue'
+import EmployeeWorkSchedulePanelView from '@/views/EmployeeWorkSchedulePanelView.vue'
 import HrEmployeeFormModalView from '@/views/HrEmployeeFormModalView.vue'
+import RfidAssignModalView from '@/views/RfidAssignModalView.vue'
 import { EMPLOYEES_ROUTE_NAME } from '@/routeNames.js'
 import { fetchEmployeeDocumentFile } from '@/services/employeeDocumentService.js'
 import { fetchEmploymentContractFile } from '@/services/employmentContractService.js'
@@ -35,6 +37,13 @@ import {
   getEmploymentStatusChip,
   isSeparatedEmployee,
 } from '@/utils/hrEmployeeDisplay.js'
+import {
+  NO_CARD_LABEL,
+  RFID_ACTION_SCAN,
+  RFID_ACTION_UNASSIGN,
+  RFID_HOLDER_EMPLOYEE,
+  buildEmployeeCardHolder,
+} from '@/utils/rfidDisplay.js'
 import { BANK_ACCOUNT_KEYS, GOVERNMENT_ID_KEYS } from '@/utils/sensitiveFieldDisplay.js'
 
 const TAB_ID_PREFIX = 'employee-detail'
@@ -61,6 +70,7 @@ const TABS = Object.freeze([
 const HTTP_NOT_FOUND = 404
 const BACK_LABEL = 'Back to employees'
 const NO_LOGIN_TEXT = 'No linked login'
+const NO_CARD_CHIP_CLASS = 'bg-neutral-soft text-neutral'
 const UNLINK_TITLE = 'Unlink login'
 const DELETE_TITLE = 'Delete employee'
 const DOWNLOAD_ANCHOR_HIDDEN_CLASS = 'hidden'
@@ -95,6 +105,7 @@ const isDeleteOpen = ref(false)
 const isUnlinking = ref(false)
 const isDeleting = ref(false)
 const isDownloading = ref(false)
+const cardAction = ref(null)
 let employeeRequestId = 0
 
 const employeeId = computed(() => Number(route.params.employeeId))
@@ -105,6 +116,7 @@ const employmentRows = computed(() => (employee.value ? buildEmploymentRows(empl
 const payRows = computed(() => (employee.value ? buildPayRows(employee.value) : []))
 const unlinkMessage = computed(() => buildUnlinkMessage(employee.value))
 const deleteMessage = computed(() => buildEmployeeDeleteMessage(employee.value))
+const employeeCardHolder = computed(() => (cardAction.value ? buildEmployeeCardHolder(employee.value) : null))
 
 function toastRequestError(error, fallbackMessage) {
   const status = error.response?.status
@@ -261,27 +273,42 @@ watch(
               <span :class="[CHIP_CLASS, statusChip.colorClass]">{{ statusChip.label }}</span>
             </h2>
             <p class="text-xs text-ink-muted">{{ employee.user ? employee.user.email : NO_LOGIN_TEXT }}</p>
+            <p class="text-xs text-ink-muted">
+              Card
+              <span v-if="employee.rfid" class="font-mono text-xs text-ink">{{ employee.rfid }}</span>
+              <span v-else :class="[CHIP_CLASS, NO_CARD_CHIP_CLASS]">{{ NO_CARD_LABEL }}</span>
+            </p>
           </div>
-          <div v-if="!isSeparated" class="flex flex-wrap items-center gap-2">
-            <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isEditOpen = true">
-              <Pencil :size="16" aria-hidden="true" />
-              Edit
-            </button>
-            <button v-if="!employee.user" type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isLinkOpen = true">
-              <Link2 :size="16" aria-hidden="true" />
-              Link login
-            </button>
-            <button v-if="employee.user" type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isUnlinkOpen = true">
-              <Unlink2 :size="16" aria-hidden="true" />
-              Unlink login
-            </button>
-            <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-danger" @click="isSeparateOpen = true">
-              <UserMinus :size="16" aria-hidden="true" />
-              Separate
-            </button>
-            <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-danger" @click="isDeleteOpen = true">
-              <Trash2 :size="16" aria-hidden="true" />
-              Delete
+          <div class="flex flex-wrap items-center gap-2">
+            <template v-if="!isSeparated">
+              <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isEditOpen = true">
+                <Pencil :size="16" aria-hidden="true" />
+                Edit
+              </button>
+              <button v-if="!employee.user" type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isLinkOpen = true">
+                <Link2 :size="16" aria-hidden="true" />
+                Link login
+              </button>
+              <button v-if="employee.user" type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isUnlinkOpen = true">
+                <Unlink2 :size="16" aria-hidden="true" />
+                Unlink login
+              </button>
+              <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-danger" @click="isSeparateOpen = true">
+                <UserMinus :size="16" aria-hidden="true" />
+                Separate
+              </button>
+              <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="cardAction = RFID_ACTION_SCAN">
+                <Nfc :size="16" aria-hidden="true" />
+                Assign card
+              </button>
+              <button type="button" :class="SECONDARY_BUTTON_CLASS" class="text-danger" @click="isDeleteOpen = true">
+                <Trash2 :size="16" aria-hidden="true" />
+                Delete
+              </button>
+            </template>
+            <button v-if="employee.rfid" type="button" :class="SECONDARY_BUTTON_CLASS" class="text-danger" @click="cardAction = RFID_ACTION_UNASSIGN">
+              <Nfc :size="16" aria-hidden="true" />
+              Remove card
             </button>
           </div>
         </div>
@@ -293,8 +320,9 @@ watch(
         <div v-if="activeTab === TAB_PERSONAL" v-bind="getPanelProps(TAB_PERSONAL)" class="px-4 py-4">
           <HrEmployeeDetailFields :rows="personalRows" />
         </div>
-        <div v-if="activeTab === TAB_EMPLOYMENT" v-bind="getPanelProps(TAB_EMPLOYMENT)" class="px-4 py-4">
+        <div v-if="activeTab === TAB_EMPLOYMENT" v-bind="getPanelProps(TAB_EMPLOYMENT)" class="space-y-4 px-4 py-4">
           <HrEmployeeDetailFields :rows="employmentRows" />
+          <EmployeeWorkSchedulePanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" />
         </div>
         <div v-if="activeTab === TAB_GOVERNMENT_IDS" v-bind="getPanelProps(TAB_GOVERNMENT_IDS)" class="px-4 py-4">
           <EmployeeSensitiveFieldsPanelView :employee="employee" :field-keys="GOVERNMENT_ID_KEYS" />
@@ -346,6 +374,13 @@ watch(
       @saved="handleSeparated"
     />
     <EmployeeRateChangeModalView :is-open="isRateOpen" :employee="employee" @close="isRateOpen = false" @saved="handleRateSaved" />
+    <RfidAssignModalView
+      :card-holder="employeeCardHolder"
+      :holder-kind="RFID_HOLDER_EMPLOYEE"
+      :start-action="cardAction ?? RFID_ACTION_SCAN"
+      @close="cardAction = null"
+      @changed="reloadAll"
+    />
 
     <ConfirmDialog
       :is-open="isUnlinkOpen"

@@ -26,16 +26,6 @@ import {
   DASHBOARD_ROUTE_NAME,
   DAY_END_ROUTE_NAME,
   DISCOUNT_TYPES_ROUTE_NAME,
-  DEPARTMENTS_ROUTE_NAME,
-  EMPLOYEES_ROUTE_NAME,
-  EMPLOYEE_DETAIL_ROUTE_NAME,
-  EXPIRING_CONTRACTS_ROUTE_NAME,
-  STATUTORY_TABLES_ROUTE_NAME,
-  STATUTORY_TABLE_VERSION_ROUTE_NAME,
-  PAY_SCHEDULES_ROUTE_NAME,
-  PAY_ITEM_TYPES_ROUTE_NAME,
-  HR_DOCUMENT_TYPES_ROUTE_NAME,
-  POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
   ENROLLMENT_ROUTE_NAME,
   MISSING_REQUIREMENTS_ROUTE_NAME,
@@ -73,6 +63,7 @@ import {
   STUDENT_LEDGER_ROUTE_NAME,
   SUBJECTS_ROUTE_NAME,
 } from '@/routeNames.js'
+import { HR_ROUTES } from '@/hrRoutes.js'
 import { ROUTE_ROLES } from '@/routeRoles.js'
 
 const routes = [
@@ -124,66 +115,7 @@ const routes = [
         component: () => import('@/views/EmployeesView.vue'),
         meta: { roles: ROUTE_ROLES[USER_ACCOUNTS_ROUTE_NAME], title: 'User accounts' },
       },
-      {
-        path: 'employees',
-        name: EMPLOYEES_ROUTE_NAME,
-        component: () => import('@/views/HrEmployeesView.vue'),
-        meta: { roles: ROUTE_ROLES[EMPLOYEES_ROUTE_NAME], title: 'Employees' },
-      },
-      {
-        path: 'employees/:employeeId(\\d+)',
-        name: EMPLOYEE_DETAIL_ROUTE_NAME,
-        component: () => import('@/views/HrEmployeeDetailView.vue'),
-        meta: { roles: ROUTE_ROLES[EMPLOYEE_DETAIL_ROUTE_NAME], title: 'Employee' },
-      },
-      {
-        path: 'hr/departments',
-        name: DEPARTMENTS_ROUTE_NAME,
-        component: () => import('@/views/DepartmentsView.vue'),
-        meta: { roles: ROUTE_ROLES[DEPARTMENTS_ROUTE_NAME], title: 'Departments' },
-      },
-      {
-        path: 'hr/positions',
-        name: POSITIONS_ROUTE_NAME,
-        component: () => import('@/views/PositionsView.vue'),
-        meta: { roles: ROUTE_ROLES[POSITIONS_ROUTE_NAME], title: 'Positions' },
-      },
-      {
-        path: 'hr/document-types',
-        name: HR_DOCUMENT_TYPES_ROUTE_NAME,
-        component: () => import('@/views/HrDocumentTypesView.vue'),
-        meta: { roles: ROUTE_ROLES[HR_DOCUMENT_TYPES_ROUTE_NAME], title: 'Document types' },
-      },
-      {
-        path: 'hr/expiring-contracts',
-        name: EXPIRING_CONTRACTS_ROUTE_NAME,
-        component: () => import('@/views/ExpiringContractsView.vue'),
-        meta: { roles: ROUTE_ROLES[EXPIRING_CONTRACTS_ROUTE_NAME], title: 'Expiring contracts' },
-      },
-      {
-        path: 'payroll/statutory-tables',
-        name: STATUTORY_TABLES_ROUTE_NAME,
-        component: () => import('@/views/StatutoryTablesView.vue'),
-        meta: { roles: ROUTE_ROLES[STATUTORY_TABLES_ROUTE_NAME], title: 'Statutory tables' },
-      },
-      {
-        path: 'payroll/statutory-tables/:versionId(\\d+)',
-        name: STATUTORY_TABLE_VERSION_ROUTE_NAME,
-        component: () => import('@/views/StatutoryTableVersionView.vue'),
-        meta: { roles: ROUTE_ROLES[STATUTORY_TABLE_VERSION_ROUTE_NAME], title: 'Statutory table version' },
-      },
-      {
-        path: 'payroll/pay-schedules',
-        name: PAY_SCHEDULES_ROUTE_NAME,
-        component: () => import('@/views/PaySchedulesView.vue'),
-        meta: { roles: ROUTE_ROLES[PAY_SCHEDULES_ROUTE_NAME], title: 'Pay schedules' },
-      },
-      {
-        path: 'payroll/pay-item-types',
-        name: PAY_ITEM_TYPES_ROUTE_NAME,
-        component: () => import('@/views/PayItemTypesView.vue'),
-        meta: { roles: ROUTE_ROLES[PAY_ITEM_TYPES_ROUTE_NAME], title: 'Pay item types' },
-      },
+      ...HR_ROUTES,
       {
         path: 'rfid-cards',
         name: RFID_CARDS_ROUTE_NAME,

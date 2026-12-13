@@ -4,7 +4,7 @@ import { useToast } from 'vue-toastification'
 import { IdCard, Unlink } from '@lucide/vue'
 import DataTable from '@/components/DataTable.vue'
 import TablePagination from '@/components/TablePagination.vue'
-import StudentRfidModalView from '@/views/StudentRfidModalView.vue'
+import RfidAssignModalView from '@/views/RfidAssignModalView.vue'
 import { fetchStudents } from '@/services/studentService.js'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import {
@@ -22,7 +22,9 @@ import {
   CARD_FILTER_OPTIONS,
   RFID_ACTION_SCAN,
   RFID_ACTION_UNASSIGN,
+  RFID_HOLDER_STUDENT,
   buildCardFilterParams,
+  buildStudentCardHolder,
   formatCardUid,
 } from '@/utils/rfidDisplay.js'
 import { TEXT_MAX_LENGTH } from '@/utils/studentForm.js'
@@ -59,6 +61,7 @@ const listFilters = ref({ ...createStudentFilters(), cardFilter: CARD_FILTER_ALL
 const searchInput = ref('')
 const isListLoading = ref(false)
 const rfidStudent = ref(null)
+const rfidCardHolder = computed(() => buildStudentCardHolder(rfidStudent.value))
 const rfidStartAction = ref(RFID_ACTION_SCAN)
 let listRequestId = 0
 let searchDebounceTimer = null
@@ -236,8 +239,9 @@ onBeforeUnmount(cancelPendingSearch)
     />
   </section>
 
-  <StudentRfidModalView
-    :student="rfidStudent"
+  <RfidAssignModalView
+    :card-holder="rfidCardHolder"
+    :holder-kind="RFID_HOLDER_STUDENT"
     :start-action="rfidStartAction"
     @close="rfidStudent = null"
     @changed="loadStudents"

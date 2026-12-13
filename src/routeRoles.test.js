@@ -63,6 +63,12 @@ import {
   EMPLOYEES_ROUTE_NAME,
   EMPLOYEE_DETAIL_ROUTE_NAME,
   EXPIRING_CONTRACTS_ROUTE_NAME,
+  DTR_ROUTE_NAME,
+  TIME_CORRECTIONS_ROUTE_NAME,
+  OVERTIME_REQUESTS_ROUTE_NAME,
+  WORK_SCHEDULES_ROUTE_NAME,
+  HOLIDAYS_ROUTE_NAME,
+  TIMEKEEPING_SUMMARY_ROUTE_NAME,
   STATUTORY_TABLES_ROUTE_NAME,
   STATUTORY_TABLE_VERSION_ROUTE_NAME,
   PAY_SCHEDULES_ROUTE_NAME,
@@ -245,6 +251,12 @@ describe('ROUTE_ROLES', () => {
       STATUTORY_TABLE_VERSION_ROUTE_NAME,
       PAY_SCHEDULES_ROUTE_NAME,
       PAY_ITEM_TYPES_ROUTE_NAME,
+      DTR_ROUTE_NAME,
+      TIME_CORRECTIONS_ROUTE_NAME,
+      OVERTIME_REQUESTS_ROUTE_NAME,
+      WORK_SCHEDULES_ROUTE_NAME,
+      HOLIDAYS_ROUTE_NAME,
+      TIMEKEEPING_SUMMARY_ROUTE_NAME,
     ]
     expect(HR_ROLES).toEqual(['admin', 'hr'])
     for (const routeName of hrRouteNames) {
@@ -254,6 +266,23 @@ describe('ROUTE_ROLES', () => {
 
   it('limits the statutory table routes to admin and hr', () => {
     for (const routeName of [STATUTORY_TABLES_ROUTE_NAME, STATUTORY_TABLE_VERSION_ROUTE_NAME]) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
+  })
+
+  it('limits the timekeeping routes to admin and hr', () => {
+    const timekeepingRouteNames = [
+      DTR_ROUTE_NAME,
+      TIME_CORRECTIONS_ROUTE_NAME,
+      OVERTIME_REQUESTS_ROUTE_NAME,
+      WORK_SCHEDULES_ROUTE_NAME,
+      HOLIDAYS_ROUTE_NAME,
+      TIMEKEEPING_SUMMARY_ROUTE_NAME,
+    ]
+    for (const routeName of timekeepingRouteNames) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
       for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
         expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)

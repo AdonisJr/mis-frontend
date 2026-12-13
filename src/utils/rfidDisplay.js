@@ -1,3 +1,6 @@
+import { formatEnrollmentStudentName } from '@/utils/enrollmentDisplay.js'
+import { formatEmployeeName } from '@/utils/hrEmployeeDisplay.js'
+
 export const NO_CARD_LABEL = 'No card'
 
 export function formatCardUid(rfid) {
@@ -51,4 +54,33 @@ export function extractRfidConflictMessage(requestError) {
   if (requestError?.response?.status !== HTTP_UNPROCESSABLE_ENTITY) return ''
   const conflictMessage = requestError.response.data?.errors?.rfid?.[0]
   return typeof conflictMessage === 'string' && conflictMessage !== '' ? conflictMessage : ''
+}
+
+export const RFID_HOLDER_STUDENT = 'student'
+export const RFID_HOLDER_EMPLOYEE = 'employee'
+
+function isRecordObject(record) {
+  return record !== null && typeof record === 'object'
+}
+
+export function buildStudentCardHolder(student) {
+  if (!isRecordObject(student)) return null
+  return {
+    id: student.id,
+    rfid: student.rfid,
+    nameText: formatEnrollmentStudentName(student),
+    captionLabel: 'LRN',
+    captionValue: student.lrn,
+  }
+}
+
+export function buildEmployeeCardHolder(employee) {
+  if (!isRecordObject(employee)) return null
+  return {
+    id: employee.id,
+    rfid: employee.rfid,
+    nameText: formatEmployeeName(employee),
+    captionLabel: 'Employee no.',
+    captionValue: employee.employee_no,
+  }
 }
