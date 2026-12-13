@@ -55,6 +55,21 @@ describe('timekeepingSummaryDisplay', () => {
     expect(csvLines[1]).toBe('E-1,"Cruz, Ana",Math,10,1,4,0,0,16,30,60,0,90,2')
   })
 
+  it('keeps a fractional on_leave_days in rows and CSV and floors a negative at 0', () => {
+    const summaryResponse = {
+      rows: [
+        buildSummaryRow({ on_leave_days: 1.5 }),
+        buildSummaryRow({ on_leave_days: '2' }),
+        buildSummaryRow({ on_leave_days: -1 }),
+      ],
+    }
+    expect(buildSummaryRows(summaryResponse).map((summaryRow) => summaryRow.on_leave_days)).toEqual([1.5, 2, 0])
+    const csvLines = buildSummaryCsv(summaryResponse).split('\r\n')
+    expect(csvLines[1]).toBe('E-1,"Cruz, Ana",Math,10,1,4,0,1.5,16,30,60,0,90,2')
+    expect(csvLines[2]).toBe('E-1,"Cruz, Ana",Math,10,1,4,0,2,16,30,60,0,90,2')
+    expect(csvLines[3]).toBe('E-1,"Cruz, Ana",Math,10,1,4,0,0,16,30,60,0,90,2')
+  })
+
   it('guards a CSV cell that starts with a formula character', () => {
     const summaryRow = buildSummaryRow({ employee: { id: 6, employee_no: 'E-2', last_name: '=SUM(A1)', first_name: '' } })
     expect(buildSummaryCsv({ rows: [summaryRow] })).toContain("'=SUM(A1)")

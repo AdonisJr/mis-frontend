@@ -12,6 +12,7 @@ import {
   CalendarCog,
   CalendarDays,
   CalendarFold,
+  CalendarOff,
   CalendarRange,
   CalendarX,
   Calculator,
@@ -36,6 +37,7 @@ import {
   LayoutGrid,
   LibraryBig,
   ListChecks,
+  ListTodo,
   NotebookPen,
   ListTree,
   Network,
@@ -48,9 +50,11 @@ import {
   Scale,
   ScrollText,
   Settings2,
+  Sigma,
   ShieldAlert,
   Tags,
   Timer,
+  TreePalm,
   TrendingUp,
   UsersRound,
   Users,
@@ -71,6 +75,10 @@ import {
   WORK_SCHEDULES_ROUTE_NAME,
   HOLIDAYS_ROUTE_NAME,
   TIMEKEEPING_SUMMARY_ROUTE_NAME,
+  LEAVE_REQUESTS_ROUTE_NAME,
+  LEAVE_BALANCES_ROUTE_NAME,
+  LEAVE_TYPES_ROUTE_NAME,
+  LEAVE_CALENDAR_ROUTE_NAME,
   ACCOUNTING_PERIODS_ROUTE_NAME,
   CHECK_REGISTER_ROUTE_NAME,
   CHART_OF_ACCOUNTS_ROUTE_NAME,
@@ -120,6 +128,7 @@ import { hasAnyAllowedRole } from '@/utils/roleAccess.js'
 const PEOPLE_GROUP = 'People'
 const HR_GROUP = 'HR'
 const TIMEKEEPING_GROUP = 'Timekeeping'
+const LEAVE_GROUP = 'Leave'
 const PAYROLL_GROUP = 'Payroll'
 const ATTENDANCE_GROUP = 'Attendance'
 const SETUP_GROUP = 'Setup'
@@ -150,6 +159,10 @@ export const NAV_ITEMS = [
   { label: 'Work schedules', group: TIMEKEEPING_GROUP, icon: CalendarFold, routeName: WORK_SCHEDULES_ROUTE_NAME, roles: ROUTE_ROLES[WORK_SCHEDULES_ROUTE_NAME] },
   { label: 'Holidays', group: TIMEKEEPING_GROUP, icon: PartyPopper, routeName: HOLIDAYS_ROUTE_NAME, roles: ROUTE_ROLES[HOLIDAYS_ROUTE_NAME] },
   { label: 'Period summary', group: TIMEKEEPING_GROUP, icon: FileSpreadsheet, routeName: TIMEKEEPING_SUMMARY_ROUTE_NAME, roles: ROUTE_ROLES[TIMEKEEPING_SUMMARY_ROUTE_NAME] },
+  { label: 'Requests', group: LEAVE_GROUP, icon: TreePalm, routeName: LEAVE_REQUESTS_ROUTE_NAME, roles: ROUTE_ROLES[LEAVE_REQUESTS_ROUTE_NAME] },
+  { label: 'Balances', group: LEAVE_GROUP, icon: Sigma, routeName: LEAVE_BALANCES_ROUTE_NAME, roles: ROUTE_ROLES[LEAVE_BALANCES_ROUTE_NAME] },
+  { label: 'Leave types', group: LEAVE_GROUP, icon: ListTodo, routeName: LEAVE_TYPES_ROUTE_NAME, roles: ROUTE_ROLES[LEAVE_TYPES_ROUTE_NAME] },
+  { label: 'Leave calendar', group: LEAVE_GROUP, icon: CalendarOff, routeName: LEAVE_CALENDAR_ROUTE_NAME, roles: ROUTE_ROLES[LEAVE_CALENDAR_ROUTE_NAME] },
   { label: 'Statutory tables', group: PAYROLL_GROUP, icon: Percent, routeName: STATUTORY_TABLES_ROUTE_NAME, roles: ROUTE_ROLES[STATUTORY_TABLES_ROUTE_NAME] },
   { label: 'Pay schedules', group: PAYROLL_GROUP, icon: CalendarCog, routeName: PAY_SCHEDULES_ROUTE_NAME, roles: ROUTE_ROLES[PAY_SCHEDULES_ROUTE_NAME] },
   { label: 'Pay item types', group: PAYROLL_GROUP, icon: Tags, routeName: PAY_ITEM_TYPES_ROUTE_NAME, roles: ROUTE_ROLES[PAY_ITEM_TYPES_ROUTE_NAME] },
