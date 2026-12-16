@@ -26,6 +26,7 @@ const emit = defineEmits(['edit', 'delete'])
       <span class="hidden sm:inline">Edit</span>
     </button>
     <button
+      v-if="recurringItem.is_locked !== true"
       type="button"
       :class="SECONDARY_BUTTON_CLASS"
       class="text-danger"

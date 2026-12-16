@@ -1,10 +1,13 @@
 import { describe, it, expect } from 'vitest'
 import {
   PAY_AMOUNT_MAX_CENTS,
+  LOCKED_END_DATE_MESSAGE,
   buildFormFromRecurringItem,
+  buildLockedItemPayload,
   buildRecurringItemPayload,
   createEmptyRecurringItemForm,
   findAmountError,
+  findLockedItemErrors,
   findRecurringItemErrors,
 } from '@/utils/recurringItemForm.js'
 
@@ -82,5 +85,38 @@ describe('recurring item form', () => {
       end_date: null,
     })
     expect(buildRecurringItemPayload(buildForm({ end_date: '2027-12-31' })).end_date).toBe('2027-12-31')
+  })
+
+  it('accepts an end date equal to the minimum, refuses one day earlier and accepts none (C14)', () => {
+    expect(findLockedItemErrors(buildForm({ end_date: '2027-03-15' }), '2027-03-15')).toEqual({})
+    expect(findLockedItemErrors(buildForm({ end_date: '2027-03-14' }), '2027-03-15')).toEqual({
+      end_date: [LOCKED_END_DATE_MESSAGE],
+    })
+    expect(findLockedItemErrors(buildForm({ end_date: '' }), '2027-03-15')).toEqual({})
+    expect(findLockedItemErrors(buildForm({ end_date: '2027-01-01' }), null)).toEqual({})
+  })
+
+  it('refuses an unreal end date on a locked item', () => {
+    expect(findLockedItemErrors(buildForm({ end_date: '2027-02-30' }), '2027-03-15').end_date).toBeDefined()
+  })
+
+  it('changes only the end date in the locked payload (C13)', () => {
+    const recurringItem = {
+      pay_item_type: { id: 4 },
+      amount: '1000.00',
+      amount_basis: 'per_month',
+      cutoff: 'first',
+      start_date: '2027-01-01',
+      end_date: null,
+    }
+    expect(buildLockedItemPayload(recurringItem, '2027-12-31')).toEqual({
+      pay_item_type_id: 4,
+      amount: '1000.00',
+      amount_basis: 'per_month',
+      cutoff: 'first',
+      start_date: '2027-01-01',
+      end_date: '2027-12-31',
+    })
+    expect(buildLockedItemPayload(recurringItem, '').end_date).toBeNull()
   })
 })
