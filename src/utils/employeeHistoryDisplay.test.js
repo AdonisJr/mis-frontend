@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { AUDIT_ACTION_LABELS, formatAuditLine, formatRateChangeLine } from '@/utils/employeeHistoryDisplay.js'
 
 describe('AUDIT_ACTION_LABELS', () => {
-  it('mirrors the six backend actions', () => {
+  it('mirrors the seven backend actions', () => {
     expect(Object.keys(AUDIT_ACTION_LABELS)).toEqual([
       'view_sensitive',
       'reveal',
@@ -10,6 +10,7 @@ describe('AUDIT_ACTION_LABELS', () => {
       'update',
       'rate_change',
       'document_download',
+      'payroll_view',
     ])
     expect(AUDIT_ACTION_LABELS).not.toHaveProperty('bank_file_export')
   })

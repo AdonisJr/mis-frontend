@@ -36,6 +36,7 @@ import {
   STATUTORY_TABLES_ROUTE_NAME,
   PAY_SCHEDULES_ROUTE_NAME,
   PAY_ITEM_TYPES_ROUTE_NAME,
+  PAYROLL_RUNS_ROUTE_NAME,
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
@@ -193,6 +194,7 @@ describe('listVisibleNavItems', () => {
       LEAVE_BALANCES_ROUTE_NAME,
       LEAVE_TYPES_ROUTE_NAME,
       LEAVE_CALENDAR_ROUTE_NAME,
+      PAYROLL_RUNS_ROUTE_NAME,
       STATUTORY_TABLES_ROUTE_NAME,
       PAY_SCHEDULES_ROUTE_NAME,
       PAY_ITEM_TYPES_ROUTE_NAME,
@@ -242,14 +244,16 @@ describe('listVisibleNavItems', () => {
   it('puts the Payroll group right after the Leave group, for admin and hr only', () => {
     const expiringIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EXPIRING_CONTRACTS_ROUTE_NAME)
     const payrollItem = NAV_ITEMS[expiringIndex + 11]
-    expect(payrollItem.routeName).toBe(STATUTORY_TABLES_ROUTE_NAME)
+    expect(payrollItem.routeName).toBe(PAYROLL_RUNS_ROUTE_NAME)
     expect(payrollItem.group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 12].routeName).toBe(PAY_SCHEDULES_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 12].routeName).toBe(STATUTORY_TABLES_ROUTE_NAME)
     expect(NAV_ITEMS[expiringIndex + 12].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 13].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 13].routeName).toBe(PAY_SCHEDULES_ROUTE_NAME)
     expect(NAV_ITEMS[expiringIndex + 13].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 14].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
-    const payrollRouteNames = [STATUTORY_TABLES_ROUTE_NAME, PAY_SCHEDULES_ROUTE_NAME, PAY_ITEM_TYPES_ROUTE_NAME]
+    expect(NAV_ITEMS[expiringIndex + 14].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 14].group).toBe('Payroll')
+    expect(NAV_ITEMS[expiringIndex + 15].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
+    const payrollRouteNames = [PAYROLL_RUNS_ROUTE_NAME, STATUTORY_TABLES_ROUTE_NAME, PAY_SCHEDULES_ROUTE_NAME, PAY_ITEM_TYPES_ROUTE_NAME]
     for (const payrollRole of ['admin', 'hr']) {
       for (const routeName of payrollRouteNames) expect(listRouteNames([payrollRole])).toContain(routeName)
     }

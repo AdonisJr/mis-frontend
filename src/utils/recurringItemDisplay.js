@@ -30,6 +30,7 @@ export const RECURRING_ITEM_COLUMNS = freezeEntries([
 const ACTIVE_CHIP = Object.freeze({ label: 'Active', colorClass: 'bg-success-soft text-success' })
 const SCHEDULED_CHIP = Object.freeze({ label: 'Scheduled', colorClass: 'bg-neutral-soft text-neutral' })
 const ENDED_CHIP = Object.freeze({ label: 'Ended', colorClass: 'bg-neutral-soft text-neutral' })
+export const USED_IN_PAYROLL_CHIP = Object.freeze({ label: 'Used in payroll', colorClass: 'bg-neutral-soft text-neutral' })
 const OPEN_ENDED_TEXT = 'Open-ended'
 const DATE_RANGE_SEPARATOR = ' – '
 
@@ -64,4 +65,10 @@ export function formatRecurringDates(recurringItem) {
 
 export function buildRecurringItemDeleteMessage(recurringItem) {
   return `Delete the recurring ${recurringItem?.pay_item_type?.name ?? 'item'}? Payroll stops applying it.`
+}
+
+export function buildLockedItemNote(recurringItem) {
+  const baseNote = 'An approved payroll used this item. Only its end date can change'
+  const minEndDate = recurringItem?.min_end_date
+  return minEndDate ? `${baseNote}, to ${formatDisplayDate(minEndDate)} or later.` : `${baseNote}.`
 }

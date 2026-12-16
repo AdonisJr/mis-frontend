@@ -6,6 +6,7 @@ import {
   DASHBOARD_ENROLLMENT_ROLES,
   DISBURSEMENT_APPROVER_ROLES,
   STATUTORY_TABLE_ACTIVATOR_ROLES,
+  PAYROLL_APPROVER_ROLES,
   HR_ROLES,
   PERIOD_ADMIN_ROLES,
   ROUTE_ROLES,
@@ -77,6 +78,9 @@ import {
   STATUTORY_TABLE_VERSION_ROUTE_NAME,
   PAY_SCHEDULES_ROUTE_NAME,
   PAY_ITEM_TYPES_ROUTE_NAME,
+  PAYROLL_RUNS_ROUTE_NAME,
+  PAYROLL_RUN_DETAIL_ROUTE_NAME,
+  PAYROLL_REGISTER_ROUTE_NAME,
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
@@ -255,6 +259,9 @@ describe('ROUTE_ROLES', () => {
       STATUTORY_TABLE_VERSION_ROUTE_NAME,
       PAY_SCHEDULES_ROUTE_NAME,
       PAY_ITEM_TYPES_ROUTE_NAME,
+      PAYROLL_RUNS_ROUTE_NAME,
+      PAYROLL_RUN_DETAIL_ROUTE_NAME,
+      PAYROLL_REGISTER_ROUTE_NAME,
       DTR_ROUTE_NAME,
       TIME_CORRECTIONS_ROUTE_NAME,
       OVERTIME_REQUESTS_ROUTE_NAME,
@@ -320,6 +327,19 @@ describe('ROUTE_ROLES', () => {
         expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
       }
     }
+  })
+
+  it('limits the payroll run routes to admin and hr', () => {
+    for (const routeName of [PAYROLL_RUNS_ROUTE_NAME, PAYROLL_RUN_DETAIL_ROUTE_NAME, PAYROLL_REGISTER_ROUTE_NAME]) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
+  })
+
+  it('limits payroll approval to admin', () => {
+    expect(PAYROLL_APPROVER_ROLES).toEqual(['admin'])
   })
 
   it('limits statutory table activation to admin', () => {

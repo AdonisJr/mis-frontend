@@ -10,6 +10,7 @@ const props = defineProps({
   modelValue: { type: Object, required: true },
   fieldErrors: { type: Object, default: () => ({}) },
   isDisabled: { type: Boolean, default: false },
+  isEndDateOnly: { type: Boolean, default: false },
   typeOptions: { type: Array, default: () => [] },
   cutOffOptions: { type: Array, default: () => [] },
 })
@@ -41,7 +42,7 @@ function getDescribedBy(fieldKey) {
         :id="getFieldId('pay_item_type_id')"
         :value="modelValue.pay_item_type_id"
         :class="INPUT_CLASS"
-        :disabled="isDisabled"
+        :disabled="isDisabled || isEndDateOnly"
         :aria-invalid="Boolean(getFirstFieldError(fieldErrors, 'pay_item_type_id'))"
         :aria-describedby="getDescribedBy('pay_item_type_id')"
         @change="updateField('pay_item_type_id', $event.target.value)"
@@ -66,7 +67,7 @@ function getDescribedBy(fieldKey) {
           :value="modelValue.amount"
           :class="INPUT_CLASS"
           class="tabular-nums"
-          :disabled="isDisabled"
+          :disabled="isDisabled || isEndDateOnly"
           :aria-invalid="Boolean(getFirstFieldError(fieldErrors, 'amount'))"
           :aria-describedby="getDescribedBy('amount')"
           @input="updateField('amount', $event.target.value)"
@@ -83,7 +84,7 @@ function getDescribedBy(fieldKey) {
         :id="getFieldId('amount_basis')"
         :value="modelValue.amount_basis"
         :class="INPUT_CLASS"
-        :disabled="isDisabled"
+        :disabled="isDisabled || isEndDateOnly"
         :aria-invalid="Boolean(getFirstFieldError(fieldErrors, 'amount_basis'))"
         :aria-describedby="getDescribedBy('amount_basis')"
         @change="updateField('amount_basis', $event.target.value)"
@@ -101,7 +102,7 @@ function getDescribedBy(fieldKey) {
         :id="getFieldId('cutoff')"
         :value="modelValue.cutoff"
         :class="INPUT_CLASS"
-        :disabled="isDisabled"
+        :disabled="isDisabled || isEndDateOnly"
         :aria-invalid="Boolean(getFirstFieldError(fieldErrors, 'cutoff'))"
         :aria-describedby="getDescribedBy('cutoff')"
         @change="updateField('cutoff', $event.target.value)"
@@ -121,7 +122,7 @@ function getDescribedBy(fieldKey) {
         :value="modelValue.start_date"
         :class="INPUT_CLASS"
         class="tabular-nums"
-        :disabled="isDisabled"
+        :disabled="isDisabled || isEndDateOnly"
         :aria-invalid="Boolean(getFirstFieldError(fieldErrors, 'start_date'))"
         :aria-describedby="getDescribedBy('start_date')"
         @input="updateField('start_date', $event.target.value)"
