@@ -29,6 +29,10 @@ import {
   WORK_SCHEDULES_ROUTE_NAME,
   HOLIDAYS_ROUTE_NAME,
   TIMEKEEPING_SUMMARY_ROUTE_NAME,
+  LEAVE_REQUESTS_ROUTE_NAME,
+  LEAVE_BALANCES_ROUTE_NAME,
+  LEAVE_TYPES_ROUTE_NAME,
+  LEAVE_CALENDAR_ROUTE_NAME,
   STATUTORY_TABLES_ROUTE_NAME,
   PAY_SCHEDULES_ROUTE_NAME,
   PAY_ITEM_TYPES_ROUTE_NAME,
@@ -185,6 +189,10 @@ describe('listVisibleNavItems', () => {
       WORK_SCHEDULES_ROUTE_NAME,
       HOLIDAYS_ROUTE_NAME,
       TIMEKEEPING_SUMMARY_ROUTE_NAME,
+      LEAVE_REQUESTS_ROUTE_NAME,
+      LEAVE_BALANCES_ROUTE_NAME,
+      LEAVE_TYPES_ROUTE_NAME,
+      LEAVE_CALENDAR_ROUTE_NAME,
       STATUTORY_TABLES_ROUTE_NAME,
       PAY_SCHEDULES_ROUTE_NAME,
       PAY_ITEM_TYPES_ROUTE_NAME,
@@ -212,16 +220,35 @@ describe('listVisibleNavItems', () => {
     }
   })
 
-  it('puts the Payroll group right after the Timekeeping group, for admin and hr only', () => {
+  it('puts the Leave group between Timekeeping and Payroll, for admin and hr only', () => {
+    const summaryIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === TIMEKEEPING_SUMMARY_ROUTE_NAME)
+    const leaveItems = NAV_ITEMS.slice(summaryIndex + 1, summaryIndex + 5)
+    const leaveRouteNames = [
+      LEAVE_REQUESTS_ROUTE_NAME,
+      LEAVE_BALANCES_ROUTE_NAME,
+      LEAVE_TYPES_ROUTE_NAME,
+      LEAVE_CALENDAR_ROUTE_NAME,
+    ]
+    expect(leaveItems.map((navItem) => navItem.routeName)).toEqual(leaveRouteNames)
+    expect(leaveItems.every((navItem) => navItem.group === 'Leave')).toBe(true)
+    for (const leaveRole of ['admin', 'hr']) {
+      for (const routeName of leaveRouteNames) expect(listRouteNames([leaveRole])).toContain(routeName)
+    }
+    for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+      for (const routeName of leaveRouteNames) expect(listRouteNames([otherRole])).not.toContain(routeName)
+    }
+  })
+
+  it('puts the Payroll group right after the Leave group, for admin and hr only', () => {
     const expiringIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EXPIRING_CONTRACTS_ROUTE_NAME)
-    const payrollItem = NAV_ITEMS[expiringIndex + 7]
+    const payrollItem = NAV_ITEMS[expiringIndex + 11]
     expect(payrollItem.routeName).toBe(STATUTORY_TABLES_ROUTE_NAME)
     expect(payrollItem.group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 8].routeName).toBe(PAY_SCHEDULES_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 8].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 9].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 9].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 10].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 12].routeName).toBe(PAY_SCHEDULES_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 12].group).toBe('Payroll')
+    expect(NAV_ITEMS[expiringIndex + 13].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 13].group).toBe('Payroll')
+    expect(NAV_ITEMS[expiringIndex + 14].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
     const payrollRouteNames = [STATUTORY_TABLES_ROUTE_NAME, PAY_SCHEDULES_ROUTE_NAME, PAY_ITEM_TYPES_ROUTE_NAME]
     for (const payrollRole of ['admin', 'hr']) {
       for (const routeName of payrollRouteNames) expect(listRouteNames([payrollRole])).toContain(routeName)

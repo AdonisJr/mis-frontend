@@ -69,6 +69,10 @@ import {
   WORK_SCHEDULES_ROUTE_NAME,
   HOLIDAYS_ROUTE_NAME,
   TIMEKEEPING_SUMMARY_ROUTE_NAME,
+  LEAVE_REQUESTS_ROUTE_NAME,
+  LEAVE_BALANCES_ROUTE_NAME,
+  LEAVE_TYPES_ROUTE_NAME,
+  LEAVE_CALENDAR_ROUTE_NAME,
   STATUTORY_TABLES_ROUTE_NAME,
   STATUTORY_TABLE_VERSION_ROUTE_NAME,
   PAY_SCHEDULES_ROUTE_NAME,
@@ -257,6 +261,10 @@ describe('ROUTE_ROLES', () => {
       WORK_SCHEDULES_ROUTE_NAME,
       HOLIDAYS_ROUTE_NAME,
       TIMEKEEPING_SUMMARY_ROUTE_NAME,
+      LEAVE_REQUESTS_ROUTE_NAME,
+      LEAVE_BALANCES_ROUTE_NAME,
+      LEAVE_TYPES_ROUTE_NAME,
+      LEAVE_CALENDAR_ROUTE_NAME,
     ]
     expect(HR_ROLES).toEqual(['admin', 'hr'])
     for (const routeName of hrRouteNames) {
@@ -283,6 +291,21 @@ describe('ROUTE_ROLES', () => {
       TIMEKEEPING_SUMMARY_ROUTE_NAME,
     ]
     for (const routeName of timekeepingRouteNames) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
+  })
+
+  it('limits the leave routes to admin and hr', () => {
+    const leaveRouteNames = [
+      LEAVE_REQUESTS_ROUTE_NAME,
+      LEAVE_BALANCES_ROUTE_NAME,
+      LEAVE_TYPES_ROUTE_NAME,
+      LEAVE_CALENDAR_ROUTE_NAME,
+    ]
+    for (const routeName of leaveRouteNames) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
       for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
         expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)

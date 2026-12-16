@@ -51,6 +51,11 @@ function toCount(countValue) {
   return Number.isInteger(countNumber) ? countNumber : 0
 }
 
+function toDayCount(countValue) {
+  const countNumber = Number(countValue)
+  return Number.isFinite(countNumber) && countNumber >= 0 ? countNumber : 0
+}
+
 function listSummaryRows(summaryResponse) {
   return Array.isArray(summaryResponse?.rows) ? summaryResponse.rows : []
 }
@@ -67,7 +72,7 @@ function buildSummaryRow(summaryRow) {
     absences: toCount(summaryRow.absences),
     rest_days: toCount(summaryRow.rest_days),
     holidays: toCount(summaryRow.holidays),
-    on_leave_days: toCount(summaryRow.on_leave_days),
+    on_leave_days: toDayCount(summaryRow.on_leave_days),
     late: formatMinutes(summaryRow.late_minutes),
     undertime: formatMinutes(summaryRow.undertime_minutes),
     ot_regular: formatMinutes(overtime?.regular),
@@ -93,7 +98,7 @@ function buildSummaryCsvRow(summaryRow) {
     absences: toCount(summaryRow.absences),
     rest_days: toCount(summaryRow.rest_days),
     holidays: toCount(summaryRow.holidays),
-    on_leave_days: toCount(summaryRow.on_leave_days),
+    on_leave_days: toDayCount(summaryRow.on_leave_days),
     late_minutes: toCount(summaryRow.late_minutes),
     undertime_minutes: toCount(summaryRow.undertime_minutes),
     ot_regular_minutes: toCount(overtime?.regular),
