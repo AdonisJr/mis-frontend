@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { buildCsvFileName, buildCsvText, downloadCsvFile, formatCsvAmount } from '@/utils/csvExport.js'
+import { buildCsvFileName, buildCsvText, downloadBlobFile, downloadCsvFile, formatCsvAmount } from '@/utils/csvExport.js'
 
 const COLUMNS = [
   { key: 'name', label: 'Account' },
@@ -101,6 +101,17 @@ describe('downloadCsvFile', () => {
     expect(downloadLink.click).toHaveBeenCalledTimes(1)
     expect(downloadLink.remove).toHaveBeenCalledTimes(1)
     expect(fakeUrl.revokeObjectURL).toHaveBeenCalledWith('blob:report')
+  })
+
+  it('saves a blob unchanged, with no BOM added', async () => {
+    const { downloadLink, fakeUrl } = stubBrowser()
+    const fileBlob = new Blob(['Account number,Account name,Amount'], { type: 'text/csv' })
+    downloadBlobFile('PR-000001-bank-file.csv', fileBlob)
+    expect(fakeUrl.createObjectURL).toHaveBeenCalledWith(fileBlob)
+    expect(downloadLink.download).toBe('PR-000001-bank-file.csv')
+    expect(downloadLink.click).toHaveBeenCalledTimes(1)
+    downloadBlobFile('x.csv', 'not a blob')
+    expect(fakeUrl.createObjectURL).toHaveBeenCalledTimes(1)
   })
 
   it('does nothing for an empty file name or text', () => {

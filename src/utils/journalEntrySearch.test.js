@@ -93,6 +93,15 @@ describe('year-end close source', () => {
   })
 })
 
+describe('payroll sources', () => {
+  it('sends the payroll sources and lists them as options', () => {
+    const journalFilters = { ...createJournalEntryFilters(), page: 2, source: 'payroll_payment' }
+    expect(buildJournalEntryListParams(journalFilters)).toEqual({ page: 2, source: 'payroll_payment' })
+    expect(JOURNAL_SOURCE_OPTIONS).toContainEqual({ value: 'payroll_run', label: 'Payroll' })
+    expect(JOURNAL_SOURCE_OPTIONS).toContainEqual({ value: 'payroll_payment', label: 'Payroll payment' })
+  })
+})
+
 describe('apply*Change', () => {
   it('resets the page and converts the account id', () => {
     const journalFilters = { ...createJournalEntryFilters(), page: 4 }

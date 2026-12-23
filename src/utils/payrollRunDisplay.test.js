@@ -1,11 +1,15 @@
 import { describe, it, expect } from 'vitest'
 import {
+  PAYROLL_PAYMENT_COLUMNS,
   PAYROLL_RUN_COLUMNS,
   PAYROLL_RUN_STATUS_OPTIONS,
   PAYROLL_RUN_TYPE_OPTIONS,
   buildApproveRunMessage,
   buildAsOfNote,
+  buildBankFileName,
+  buildPaymentRows,
   buildPayrollRunRows,
+  buildPostingNotice,
   buildRunAuditItems,
   buildRunInfoItems,
   formatRunNumber,
@@ -46,13 +50,22 @@ function buildRun(overrides) {
 describe('catalogs and chips', () => {
   it('lists the types, statuses and columns and shows unknown statuses as a neutral dash', () => {
     expect(PAYROLL_RUN_TYPE_OPTIONS.map((option) => option.label)).toEqual(['Regular', 'Off-cycle'])
-    expect(PAYROLL_RUN_STATUS_OPTIONS.map((option) => option.value)).toEqual(['draft', 'computed', 'approved', 'cancelled'])
+    expect(PAYROLL_RUN_STATUS_OPTIONS.map((option) => option.value)).toEqual([
+      'draft',
+      'computed',
+      'approved',
+      'posted',
+      'paid',
+      'cancelled',
+    ])
     expect(PAYROLL_RUN_COLUMNS).toHaveLength(8)
     expect(getRunStatusChip('draft').colorClass).toContain('neutral')
     expect(getRunStatusChip('computed').colorClass).toContain('warning')
     expect(getRunStatusChip('approved').colorClass).toContain('success')
     expect(getRunStatusChip('cancelled').colorClass).toContain('danger')
-    expect(getRunStatusChip('posted')).toEqual({ label: '—', colorClass: 'bg-neutral-soft text-neutral' })
+    expect(getRunStatusChip('posted')).toEqual({ label: 'Posted', colorClass: 'bg-success-soft text-success' })
+    expect(getRunStatusChip('paid')).toEqual({ label: 'Paid', colorClass: 'bg-success-soft text-success' })
+    expect(getRunStatusChip('reversed')).toEqual({ label: '—', colorClass: 'bg-neutral-soft text-neutral' })
   })
 })
 
@@ -133,15 +146,25 @@ describe('buildRunAuditItems', () => {
     expect(auditItems[3].text).toBe('Wrong period')
     expect(buildRunAuditItems(null)).toEqual([])
   })
+
+  it('adds Posted and Paid when their stamps are set', () => {
+    const auditItems = buildRunAuditItems(buildRun({ posted_at: '2031-03-14T03:00:00Z', paid_at: '2031-03-15T03:00:00Z' }))
+    expect(auditItems.map((item) => item.label)).toEqual(['Prepared', 'Posted', 'Paid'])
+    expect(buildRunAuditItems(buildRun({ posted_at: null, paid_at: null })).map((item) => item.label)).toEqual(['Prepared'])
+  })
 })
 
 describe('readRunActions', () => {
   it('is true only for a literal true', () => {
-    expect(readRunActions({ can_recompute: true, can_edit: 'yes', can_approve: 1, can_cancel: false })).toEqual({
+    expect(
+      readRunActions({ can_recompute: true, can_edit: 'yes', can_approve: 1, can_cancel: false, can_record_payment: true, can_download_bank_file: 'yes' }),
+    ).toEqual({
       canRecompute: true,
       canEdit: false,
       canApprove: false,
       canCancel: false,
+      canRecordPayment: true,
+      canDownloadBankFile: false,
     })
     expect(readRunActions(null).canApprove).toBe(false)
   })
@@ -153,5 +176,58 @@ describe('buildApproveRunMessage', () => {
     expect(buildApproveRunMessage(buildRun())).toBe(regular + ' Attendance and leave for this pay period are locked.')
     expect(buildApproveRunMessage(buildRun({ type: 'off_cycle', pay_period: null }))).toBe(regular)
     expect(buildApproveRunMessage(buildRun({ totals: { employee_count: 1, net_pay: '5.00' } }))).toContain('(1 employee)')
+  })
+})
+
+describe('buildPostingNotice', () => {
+  it('explains a pending post by its reason', () => {
+    const suffix = '. Accounting posts it with Post pending on Posting settings once this is fixed.'
+    const missing = buildRun({ posting: { state: 'pending', reason: 'mapping_missing', reason_message: 'x' } })
+    expect(buildPostingNotice(missing)).toBe('Not posted to the journal yet: Account mapping missing' + suffix)
+    const closed = buildRun({ posting: { state: 'pending', reason: 'period_closed', reason_message: 'x' } })
+    expect(buildPostingNotice(closed)).toBe('Not posted to the journal yet: Period closed — reopen March 2031 or post a manual adjustment' + suffix)
+    const unknown = buildRun({ posting: { state: 'pending', reason: 'new_reason', reason_message: 'Something else' } })
+    expect(buildPostingNotice(unknown)).toContain('Something else')
+  })
+
+  it('shows nothing for a posted run or a missing posting', () => {
+    expect(buildPostingNotice(buildRun({ posting: { state: 'posted', reason: null, reason_message: null } }))).toBe('')
+    expect(buildPostingNotice(buildRun({ posting: null }))).toBe('')
+    expect(buildPostingNotice(null)).toBe('')
+  })
+})
+
+describe('payments', () => {
+  it('builds payment rows for a whole run and one employee', () => {
+    expect(PAYROLL_PAYMENT_COLUMNS.map((column) => column.key)).toEqual(['date', 'scope', 'account', 'reference', 'amount', 'recorded_by'])
+    const paymentRows = buildPaymentRows([
+      {
+        id: 3,
+        scope: 'run',
+        payment_date: '2031-03-15',
+        bank_account: { id: 7, code: '1010', name: 'Cash in Bank' },
+        bank_reference: null,
+        line_count: 3,
+        amount: '3000.00',
+        recorded_by: { id: 1, name: 'Ana Cruz' },
+        created_at: '2031-03-15T01:00:00Z',
+      },
+      { id: 4, scope: 'lines', payment_date: '2031-03-15', bank_account: { id: 7, code: '1010', name: 'Cash in Bank' }, bank_reference: 'REF', line_count: 1, amount: '10.00', recorded_by: null },
+    ])
+    expect(paymentRows[0]).toEqual({
+      key: 'payment-3',
+      dateText: 'Mar 15, 2031',
+      scopeText: 'Whole run · 3 employees',
+      accountText: '1010 Cash in Bank',
+      referenceText: '—',
+      amountText: '₱3,000.00',
+      recordedByName: 'Ana Cruz',
+    })
+    expect(paymentRows[1]).toMatchObject({ scopeText: '1 employee', referenceText: 'REF', recordedByName: '—' })
+    expect(buildPaymentRows(undefined)).toEqual([])
+  })
+
+  it('names the bank file after the run number', () => {
+    expect(buildBankFileName(buildRun({ run_number: 'PR-000001' }))).toBe('PR-000001-bank-file.csv')
   })
 })

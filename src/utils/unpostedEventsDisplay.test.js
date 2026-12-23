@@ -25,7 +25,7 @@ describe('columns and labels', () => {
     expect(UNPOSTED_EVENT_COLUMNS.map((column) => column.key)).toEqual(['type', 'date', 'student', 'amount', 'reason'])
   })
 
-  it('labels the thirteen event types and falls back to the raw value', () => {
+  it('labels the fifteen event types and falls back to the raw value', () => {
     expect(formatUnpostedType('assessment')).toBe('Assessment')
     expect(formatUnpostedType('assessment_reversal')).toBe('Re-assessment reversal')
     expect(formatUnpostedType('payment')).toBe('Payment')
@@ -39,6 +39,8 @@ describe('columns and labels', () => {
     expect(formatUnpostedType('government_disallowance_undo')).toBe('Government disallowance undo')
     expect(formatUnpostedType('disbursement_voucher')).toBe('Disbursement voucher')
     expect(formatUnpostedType('disbursement_voucher_void')).toBe('Disbursement voucher void')
+    expect(formatUnpostedType('payroll_run')).toBe('Payroll run')
+    expect(formatUnpostedType('payroll_payment')).toBe('Payroll payment')
     expect(formatUnpostedType('refund')).toBe('refund')
   })
 
@@ -49,6 +51,7 @@ describe('columns and labels', () => {
     expect(formatUnpostedReason({ reason: 'amount_over_limit' })).toBe('Amount above limit')
     expect(formatUnpostedReason({ reason: 'posting_refused' })).toBe('Refused by the journal')
     expect(formatUnpostedReason({ reason: 'unexpected_error' })).toBe('Unexpected error')
+    expect(formatUnpostedReason({ reason: 'loan_refused' })).toBe('Loan no longer covers the deduction')
     expect(formatUnpostedReason({ reason: 'new_code', reason_message: 'Something new.' })).toBe('Something new.')
     expect(formatUnpostedReason({ reason: 'new_code' })).toBe('new_code')
   })

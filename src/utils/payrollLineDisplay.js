@@ -1,6 +1,7 @@
 import { formatMinutes } from '@/utils/dtrDisplay.js'
 import { formatLedgerAmount } from '@/utils/generalLedgerDisplay.js'
-import { formatEmployeeName, getOptionLabel, PAY_BASIS_OPTIONS } from '@/utils/hrEmployeeDisplay.js'
+import { formatDisplayDate } from '@/utils/dateDisplay.js'
+import { formatEmployeeName, getOptionLabel, PAY_BASIS_OPTIONS, PAYMENT_METHOD_OPTIONS } from '@/utils/hrEmployeeDisplay.js'
 import { toCents } from '@/utils/moneyDisplay.js'
 import { buildPayItemTypeOptionLabel } from '@/utils/payItemTypeDisplay.js'
 import { RUN_TYPE_OFF_CYCLE } from '@/utils/payrollRunDisplay.js'
@@ -18,6 +19,7 @@ export const PAYROLL_LINE_COLUMNS = freezeEntries([
   { key: 'tax', label: 'Tax' },
   { key: 'deductions', label: 'Other deductions' },
   { key: 'net', label: 'Net pay' },
+  { key: 'payment', label: 'Payment' },
   { key: 'previous', label: 'Previous net' },
   { key: 'flags', label: 'Review' },
 ])
@@ -116,6 +118,11 @@ export function buildFlagChips(line) {
   return [...blockerChips, ...warningChips]
 }
 
+function isPayableLine(line) {
+  const netCents = toCents(line.net_pay)
+  return netCents !== null && netCents > 0 && line.is_paid !== true
+}
+
 function buildLineRow(line) {
   return {
     key: `line-${line.id}`,
@@ -130,6 +137,10 @@ function buildLineRow(line) {
     deductionsText: formatLedgerAmount(line.deductions),
     netText: formatLedgerAmount(line.net_pay),
     previousText: line.previous_net_pay === null || line.previous_net_pay === undefined ? NO_VALUE_LABEL : formatLedgerAmount(line.previous_net_pay),
+    paymentText: getOptionLabel(PAYMENT_METHOD_OPTIONS, line.payment_method),
+    isPaid: line.is_paid === true,
+    paidText: line.is_paid === true && line.paid_on ? `Paid ${formatDisplayDate(line.paid_on)}` : '',
+    canMarkPaid: isPayableLine(line),
     flagChips: buildFlagChips(line),
   }
 }

@@ -5,6 +5,7 @@ import {
   RELEASE_ERROR_KEYS,
   VOID_ERROR_KEYS,
   VOUCHER_FORM_ERROR_KEYS,
+  parseJsonErrorBody,
   routeValidationError,
 } from '@/utils/disbursementErrorRouting.js'
 
@@ -70,5 +71,20 @@ describe('detail actions (approve, cancel)', () => {
   it('leaves other statuses to the caller', () => {
     expect(routeValidationError({ response: { status: 500 } }, NO_ERROR_KEYS)).toEqual({ fieldErrors: {}, message: '', shouldReload: false })
     expect(routeValidationError(new Error('network'), NO_ERROR_KEYS).shouldReload).toBe(false)
+  })
+})
+
+describe('parseJsonErrorBody', () => {
+  it('returns the parsed object of a JSON error body (C4)', () => {
+    expect(parseJsonErrorBody('{"message":"No account number.","errors":{"run":["x"]}}')).toEqual({
+      message: 'No account number.',
+      errors: { run: ['x'] },
+    })
+  })
+
+  it('returns null for invalid JSON, an array and a missing body', () => {
+    expect(parseJsonErrorBody('<html>')).toBeNull()
+    expect(parseJsonErrorBody('[1]')).toBeNull()
+    expect(parseJsonErrorBody(undefined)).toBeNull()
   })
 })

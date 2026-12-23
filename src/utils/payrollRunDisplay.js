@@ -1,8 +1,10 @@
 import { formatDisplayDate } from '@/utils/dateDisplay.js'
 import { formatLedgerAmount } from '@/utils/generalLedgerDisplay.js'
+import { formatAccountLabel } from '@/utils/journalEntryDisplay.js'
 import { formatCutoffLabel, formatPeriodRange } from '@/utils/payPeriodDisplay.js'
 import { NO_VALUE_LABEL } from '@/utils/sectionDisplay.js'
 import { formatManilaTimestamp } from '@/utils/timekeepingRequestDisplay.js'
+import { UNPOSTED_REASON_LABELS, formatUnpostedReason } from '@/utils/unpostedEventsDisplay.js'
 
 function freezeEntries(entries) {
   return Object.freeze(entries.map((entry) => Object.freeze(entry)))
@@ -19,11 +21,24 @@ export const PAYROLL_RUN_TYPE_OPTIONS = freezeEntries([
 // mirrors be PayrollRun statuses
 export const RUN_STATUS_DRAFT = 'draft'
 export const RUN_STATUS_COMPUTED = 'computed'
+export const RUN_STATUS_POSTED = 'posted'
+export const RUN_STATUS_PAID = 'paid'
 export const PAYROLL_RUN_STATUS_OPTIONS = freezeEntries([
   { value: RUN_STATUS_DRAFT, label: 'Draft' },
   { value: RUN_STATUS_COMPUTED, label: 'Computed' },
   { value: 'approved', label: 'Approved' },
+  { value: RUN_STATUS_POSTED, label: 'Posted' },
+  { value: RUN_STATUS_PAID, label: 'Paid' },
   { value: 'cancelled', label: 'Cancelled' },
+])
+
+export const PAYROLL_PAYMENT_COLUMNS = freezeEntries([
+  { key: 'date', label: 'Date' },
+  { key: 'scope', label: 'Paid' },
+  { key: 'account', label: 'From account' },
+  { key: 'reference', label: 'Bank reference' },
+  { key: 'amount', label: 'Amount' },
+  { key: 'recorded_by', label: 'Recorded by' },
 ])
 
 export const PAYROLL_RUN_COLUMNS = freezeEntries([
@@ -38,10 +53,13 @@ export const PAYROLL_RUN_COLUMNS = freezeEntries([
 ])
 
 const NEUTRAL_CHIP_CLASS = 'bg-neutral-soft text-neutral'
+const SUCCESS_CHIP_CLASS = 'bg-success-soft text-success'
 const RUN_STATUS_CHIPS = Object.freeze({
   draft: Object.freeze({ label: 'Draft', colorClass: NEUTRAL_CHIP_CLASS }),
   computed: Object.freeze({ label: 'Computed', colorClass: 'bg-warning-soft text-warning' }),
-  approved: Object.freeze({ label: 'Approved', colorClass: 'bg-success-soft text-success' }),
+  approved: Object.freeze({ label: 'Approved', colorClass: SUCCESS_CHIP_CLASS }),
+  posted: Object.freeze({ label: 'Posted', colorClass: SUCCESS_CHIP_CLASS }),
+  paid: Object.freeze({ label: 'Paid', colorClass: SUCCESS_CHIP_CLASS }),
   cancelled: Object.freeze({ label: 'Cancelled', colorClass: 'bg-danger-soft text-danger' }),
 })
 const UNKNOWN_STATUS_CHIP = Object.freeze({ label: NO_VALUE_LABEL, colorClass: NEUTRAL_CHIP_CLASS })
@@ -50,6 +68,11 @@ const AUDIT_SEPARATOR = ' · '
 const AS_OF_LATE_SUFFIX = 'Later days are paid as scheduled and corrected in the next regular run.'
 const NO_ATTENDANCE_NOTE = `No attendance is counted yet. All days are paid as scheduled and corrected in the next regular run.`
 const APPROVE_LOCK_SUFFIX = ' Attendance and leave for this pay period are locked.'
+const POSTING_STATE_PENDING = 'pending'
+const POSTING_NOTICE_PREFIX = 'Not posted to the journal yet: '
+const POSTING_NOTICE_SUFFIX = '. Accounting posts it with Post pending on Posting settings once this is fixed.'
+const WHOLE_RUN_SCOPE = 'run'
+const BANK_FILE_SUFFIX = 'bank-file.csv'
 
 function isRecordObject(record) {
   return record !== null && typeof record === 'object'
@@ -135,6 +158,15 @@ function buildAuditItem(label, person, timestamp) {
   return buildInfoItem(label, person.name + AUDIT_SEPARATOR + formatManilaTimestamp(timestamp))
 }
 
+function buildStampItem(label, timestamp) {
+  if (typeof timestamp !== 'string' || timestamp === '') return null
+  return buildInfoItem(label, formatManilaTimestamp(timestamp))
+}
+
+function buildPostingAuditItems(run) {
+  return [buildStampItem('Posted', run.posted_at), buildStampItem('Paid', run.paid_at)].filter((stampItem) => stampItem !== null)
+}
+
 export function buildRunAuditItems(run) {
   if (!isRecordObject(run)) return []
   const auditItems = [
@@ -144,7 +176,7 @@ export function buildRunAuditItems(run) {
     buildAuditItem('Cancelled', run.cancelled_by, run.cancelled_at),
   ].filter((auditItem) => auditItem !== null)
   if (run.cancel_reason) auditItems.push(buildInfoItem('Cancel reason', run.cancel_reason))
-  return auditItems
+  return [...auditItems, ...buildPostingAuditItems(run)]
 }
 
 export function readRunActions(run) {
@@ -153,6 +185,8 @@ export function readRunActions(run) {
     canEdit: run?.can_edit === true,
     canApprove: run?.can_approve === true,
     canCancel: run?.can_cancel === true,
+    canRecordPayment: run?.can_record_payment === true,
+    canDownloadBankFile: run?.can_download_bank_file === true,
   }
 }
 
@@ -161,4 +195,34 @@ export function buildApproveRunMessage(run) {
   const netText = formatLedgerAmount(run?.totals?.net_pay)
   const baseMessage = `Approve ${formatRunNumber(run)} for ${netText} net (${pluralizeEmployeeCount(employeeCount)})? A PR number is assigned and the run can no longer be changed.`
   return run?.type === RUN_TYPE_REGULAR ? baseMessage + APPROVE_LOCK_SUFFIX : baseMessage
+}
+
+export function buildPostingNotice(run) {
+  if (run?.posting?.state !== POSTING_STATE_PENDING) return ''
+  const reasonText =
+    formatUnpostedReason({ reason: run.posting.reason, reason_message: run.posting.reason_message, date: run.pay_date }) ||
+    UNPOSTED_REASON_LABELS.not_posted
+  return POSTING_NOTICE_PREFIX + reasonText + POSTING_NOTICE_SUFFIX
+}
+
+function buildScopeText(payment) {
+  const countText = pluralizeEmployeeCount(Number(payment.line_count ?? 0))
+  return payment.scope === WHOLE_RUN_SCOPE ? `Whole run · ${countText}` : countText
+}
+
+export function buildPaymentRows(payments) {
+  if (!Array.isArray(payments)) return []
+  return payments.map((payment) => ({
+    key: `payment-${payment.id}`,
+    dateText: formatDisplayDate(payment.payment_date),
+    scopeText: buildScopeText(payment),
+    accountText: formatAccountLabel(payment.bank_account),
+    referenceText: payment.bank_reference ?? NO_VALUE_LABEL,
+    amountText: formatLedgerAmount(payment.amount),
+    recordedByName: payment.recorded_by?.name ?? NO_VALUE_LABEL,
+  }))
+}
+
+export function buildBankFileName(run) {
+  return `${formatRunNumber(run)}-${BANK_FILE_SUFFIX}`
 }

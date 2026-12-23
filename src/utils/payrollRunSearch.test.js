@@ -14,7 +14,7 @@ describe('payroll run search', () => {
   })
 
   it('drops an unknown option and an unreal date', () => {
-    expect(buildPayrollRunParams({ status: 'posted', type: 'weekly', dateFrom: '2031-02-30', dateTo: '', page: 0 })).toEqual({ page: 1 })
+    expect(buildPayrollRunParams({ status: 'void', type: 'weekly', dateFrom: '2031-02-30', dateTo: '', page: 0 })).toEqual({ page: 1 })
   })
 
   it('resets the page on a change and ignores unknown keys and page', () => {

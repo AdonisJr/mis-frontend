@@ -11,8 +11,8 @@ import SkeletonActionRow from '@/components/SkeletonActionRow.vue'
 import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
 import SkeletonPanel from '@/components/SkeletonPanel.vue'
 import SkeletonRegion from '@/components/SkeletonRegion.vue'
-import { PAYROLL_REGISTER_ROUTE_NAME, PAYROLL_RUNS_ROUTE_NAME } from '@/routeNames.js'
-import { PAYROLL_APPROVER_ROLES } from '@/routeRoles.js'
+import { JOURNAL_ENTRY_DETAIL_ROUTE_NAME, PAYROLL_REGISTER_ROUTE_NAME, PAYROLL_RUNS_ROUTE_NAME } from '@/routeNames.js'
+import { PAYROLL_APPROVER_ROLES, ROUTE_ROLES } from '@/routeRoles.js'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import {
   approvePayrollRun,
@@ -24,8 +24,10 @@ import {
 } from '@/services/payrollRunService.js'
 import { useAuthStore } from '@/stores/authStore.js'
 import PayrollAdjustmentFormModalView from '@/views/PayrollAdjustmentFormModalView.vue'
+import PayrollPaymentModalView from '@/views/PayrollPaymentModalView.vue'
 import PayrollReasonModalView from '@/views/PayrollReasonModalView.vue'
 import PayrollRunLineModalView from '@/views/PayrollRunLineModalView.vue'
+import PayrollRunPaymentsPanelView from '@/views/PayrollRunPaymentsPanelView.vue'
 import { NO_ERROR_KEYS, routeValidationError } from '@/utils/disbursementErrorRouting.js'
 import { buildEmployeeOptionLabel } from '@/utils/hrEmployeeDisplay.js'
 import {
@@ -40,6 +42,7 @@ import {
   RUN_STATUS_DRAFT,
   buildApproveRunMessage,
   buildAsOfNote,
+  buildPostingNotice,
   buildRunAuditItems,
   buildRunInfoItems,
   formatRunNumber,
@@ -58,6 +61,7 @@ const DIALOG_INCLUDE_AGAIN = 'include-again'
 const MODAL_ADJUSTMENT = 'adjustment'
 const MODAL_CANCEL = 'cancel'
 const MODAL_EXCLUDE = 'exclude'
+const MODAL_PAYMENT = 'payment'
 const NO_MODAL = ''
 const NOT_FOUND_TEXT = 'This payroll run does not exist.'
 const BACK_LABEL = 'Back to payroll runs'
@@ -113,6 +117,7 @@ const pendingRecordId = ref(null)
 const modalEmployeeId = ref('')
 const editingAdjustment = ref(null)
 const lineId = ref(null)
+const payingLineRow = ref(null)
 let runRequestId = 0
 
 const runId = computed(() => toRecordId(route.params.runId))
@@ -130,6 +135,11 @@ const auditItems = computed(() => buildRunAuditItems(run.value))
 const totalItems = computed(() => buildRunTotalItems(run.value))
 const asOfNote = computed(() => buildAsOfNote(run.value))
 const blockingNotice = computed(() => buildBlockingNotice(run.value))
+const postingNotice = computed(() => buildPostingNotice(run.value))
+const canOpenJournal = computed(
+  () => run.value?.journal_entry_id != null && authStore.hasAnyRole(ROUTE_ROLES[JOURNAL_ENTRY_DETAIL_ROUTE_NAME]),
+)
+const isPaymentsPanelShown = computed(() => (run.value?.payments?.length ?? 0) > 0 || actions.value.canDownloadBankFile)
 const lineRows = computed(() => buildPayrollLineRows(run.value?.lines))
 const missingRows = computed(() => buildMissingEmployeeRows(run.value))
 const adjustmentRows = computed(() => buildAdjustmentRows(run.value?.adjustments))
@@ -260,9 +270,15 @@ function openExcludeModal(employeeIdText) {
   openModal.value = MODAL_EXCLUDE
 }
 
+function openPaymentModal(lineRow) {
+  payingLineRow.value = lineRow
+  openModal.value = MODAL_PAYMENT
+}
+
 function closeModal() {
   openModal.value = NO_MODAL
   lineId.value = null
+  payingLineRow.value = null
 }
 
 function reloadAfterModal() {
@@ -312,6 +328,16 @@ watch(
           <button v-if="canApproveHere" type="button" :class="PRIMARY_BUTTON_CLASS" :disabled="isActing" @click="openDialog = DIALOG_APPROVE">
             Approve
           </button>
+          <button v-if="actions.canRecordPayment" type="button" :class="PRIMARY_BUTTON_CLASS" :disabled="isActing" @click="openPaymentModal(null)">
+            Record payment
+          </button>
+          <RouterLink
+            v-if="canOpenJournal"
+            :to="{ name: JOURNAL_ENTRY_DETAIL_ROUTE_NAME, params: { entryId: String(run.journal_entry_id) } }"
+            :class="SECONDARY_BUTTON_CLASS"
+          >
+            Open journal entry
+          </RouterLink>
           <RouterLink
             v-if="run.computed_at"
             :to="{ name: PAYROLL_REGISTER_ROUTE_NAME, params: { runId: String(run.id) } }"
@@ -332,6 +358,7 @@ watch(
         </div>
       </dl>
       <p v-if="asOfNote" :class="NOTICE_CLASS">{{ asOfNote }}</p>
+      <p v-if="postingNotice" :class="NOTICE_CLASS">{{ postingNotice }}</p>
       <p v-if="blockingNotice" role="alert" class="border-t border-line bg-danger-soft px-4 py-2 text-sm text-danger">{{ blockingNotice }}</p>
       <p v-if="isPreparerNoticeShown" :class="NOTICE_CLASS">{{ PREPARER_NOTICE }}</p>
       <div v-if="totalItems.length > 0" class="border-t border-line px-4 py-3"><PayrollRunTotals :items="totalItems" /></div>
@@ -349,14 +376,18 @@ watch(
         :rows="lineRows"
         :can-edit="actions.canEdit"
         :can-recompute="actions.canRecompute"
+        :can-record-payment="actions.canRecordPayment"
         :is-disabled="isActing"
         :empty-text="linesEmptyText"
         @view="lineId = $event.id"
         @recompute="recomputeEmployee"
+        @pay="openPaymentModal"
         @adjust="openAdjustmentModal(String($event.employeeId), null)"
         @exclude="openExcludeModal(String($event.employeeId))"
       />
     </section>
+
+    <PayrollRunPaymentsPanelView v-if="isPaymentsPanelShown" :run="run" :is-disabled="isActing" @stale="loadRun" />
 
     <section v-if="missingRows.length > 0" :class="PANEL_CLASS">
       <div :class="PANEL_HEADER_CLASS"><h2 class="text-sm font-bold text-ink">Not in this run</h2></div>
@@ -406,6 +437,14 @@ watch(
     :adjustment="editingAdjustment"
     :employee-id="modalEmployeeId"
     :employee-options="employeeOptions"
+    @close="closeModal"
+    @saved="reloadAfterModal"
+    @stale="reloadAfterModal"
+  />
+  <PayrollPaymentModalView
+    :is-open="openModal === MODAL_PAYMENT"
+    :run="run"
+    :line-row="payingLineRow"
     @close="closeModal"
     @saved="reloadAfterModal"
     @stale="reloadAfterModal"

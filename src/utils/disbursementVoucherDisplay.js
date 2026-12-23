@@ -1,6 +1,7 @@
 import { formatDisplayDate } from '@/utils/dateDisplay.js'
 import { formatAccountLabel } from '@/utils/journalEntryDisplay.js'
 import { formatPeso } from '@/utils/moneyDisplay.js'
+import { formatRemittanceTag } from '@/utils/remittanceDueDisplay.js'
 import { NO_VALUE_LABEL } from '@/utils/sectionDisplay.js'
 
 // mirrors DisbursementVoucher statuses / methods
@@ -101,6 +102,7 @@ export function buildVoucherLineRows(voucher) {
     accountText: formatAccountLabel(voucherLine.account),
     descriptionText: voucherLine.description || NO_VALUE_LABEL,
     amountText: formatPeso(voucherLine.amount),
+    remittanceText: formatRemittanceTag(voucherLine),
   }))
 }
 

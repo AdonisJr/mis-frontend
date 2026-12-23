@@ -281,7 +281,10 @@ watch(voucherId, loadVoucher, { immediate: true })
             <tbody>
               <tr v-for="lineRow in lineRows" :key="lineRow.key" class="border-t border-line">
                 <td class="px-4 py-2 text-ink">{{ lineRow.accountText }}</td>
-                <td class="px-4 py-2 text-ink">{{ lineRow.descriptionText }}</td>
+                <td class="px-4 py-2 text-ink">
+                  {{ lineRow.descriptionText }}
+                  <span v-if="lineRow.remittanceText" class="block text-xs text-ink-muted">{{ lineRow.remittanceText }}</span>
+                </td>
                 <td class="px-4 py-2 text-right tabular-nums text-ink">{{ lineRow.amountText }}</td>
               </tr>
             </tbody>
