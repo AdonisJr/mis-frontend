@@ -9,6 +9,7 @@ export const AUDIT_ACTION_LABELS = Object.freeze({
   update: 'Updated',
   rate_change: 'Rate change',
   document_download: 'Downloaded document',
+  payroll_view: 'Viewed payroll',
 })
 
 const FIELD_SEPARATOR = ', '

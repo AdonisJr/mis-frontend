@@ -12,6 +12,7 @@ export const BASIS_INVALID_MESSAGE = 'Choose an amount basis.'
 export const CUTOFF_INVALID_MESSAGE = 'This cut-off is not available for the pay schedule on the start date.'
 export const START_DATE_INVALID_MESSAGE = 'Enter a valid start date.'
 export const END_DATE_INVALID_MESSAGE = 'Enter a valid end date.'
+export const LOCKED_END_DATE_MESSAGE = 'The end date cannot be before the last payroll that used this item.'
 export const END_DATE_ORDER_MESSAGE = 'The end date must be on or after the start date.'
 
 function toText(fieldValue) {
@@ -80,4 +81,16 @@ export function buildRecurringItemPayload(itemForm) {
     start_date: toText(itemForm.start_date),
     end_date: endDate === '' ? null : endDate,
   }
+}
+
+export function findLockedItemErrors(itemForm, minEndDate) {
+  const endDate = toText(itemForm?.end_date)
+  if (endDate === '') return {}
+  if (!isRealIsoDate(endDate)) return { end_date: [END_DATE_INVALID_MESSAGE] }
+  const isTooEarly = typeof minEndDate === 'string' && endDate < minEndDate
+  return isTooEarly ? { end_date: [LOCKED_END_DATE_MESSAGE] } : {}
+}
+
+export function buildLockedItemPayload(recurringItem, endDateText) {
+  return buildRecurringItemPayload({ ...buildFormFromRecurringItem(recurringItem), end_date: endDateText })
 }

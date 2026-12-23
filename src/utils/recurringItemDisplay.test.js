@@ -1,7 +1,9 @@
 import { describe, it, expect } from 'vitest'
 import {
   AMOUNT_BASIS_OPTIONS,
+  USED_IN_PAYROLL_CHIP,
   CUT_OFF_OPTIONS,
+  buildLockedItemNote,
   buildRecurringItemDeleteMessage,
   formatRecurringDates,
   getAmountBasisLabel,
@@ -52,5 +54,13 @@ describe('text helpers', () => {
 
   it('words the delete message', () => {
     expect(buildRecurringItemDeleteMessage({ pay_item_type: { name: 'Rice allowance' } })).toContain('Rice allowance')
+  })
+
+  it('words the locked note with and without a minimum end date', () => {
+    expect(USED_IN_PAYROLL_CHIP.label).toBe('Used in payroll')
+    expect(buildLockedItemNote({ min_end_date: '2031-03-15' })).toBe(
+      'An approved payroll used this item. Only its end date can change, to Mar 15, 2031 or later.',
+    )
+    expect(buildLockedItemNote({ min_end_date: null })).toBe('An approved payroll used this item. Only its end date can change.')
   })
 })

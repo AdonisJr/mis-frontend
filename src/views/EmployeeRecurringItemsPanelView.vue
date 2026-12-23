@@ -22,7 +22,10 @@ import { buildPayItemTypeOptionLabel, listRecurringTypeOptions } from '@/utils/p
 import { findAssignmentOn } from '@/utils/payPeriodDisplay.js'
 import {
   CUTOFF_EVERY,
+  CUT_OFF_OPTIONS,
   RECURRING_ITEM_COLUMNS,
+  USED_IN_PAYROLL_CHIP,
+  buildLockedItemNote,
   buildRecurringItemDeleteMessage,
   formatRecurringDates,
   getCutOffLabel,
@@ -31,8 +34,10 @@ import {
 } from '@/utils/recurringItemDisplay.js'
 import {
   buildFormFromRecurringItem,
+  buildLockedItemPayload,
   buildRecurringItemPayload,
   createEmptyRecurringItemForm,
+  findLockedItemErrors,
   findRecurringItemErrors,
 } from '@/utils/recurringItemForm.js'
 
@@ -87,7 +92,10 @@ const isDeleteConfirmOpen = computed(() => deletingItem.value !== null)
 const deleteMessage = computed(() => (deletingItem.value === null ? '' : buildRecurringItemDeleteMessage(deletingItem.value)))
 const formTitle = computed(() => (editingItem.value === null ? ADD_TITLE : EDIT_TITLE))
 const startFrequency = computed(() => findAssignmentOn(assignments.value, formValues.value.start_date)?.pay_schedule?.frequency ?? null)
-const cutOffOptions = computed(() => listCutOffOptions(startFrequency.value))
+const isEditingLocked = computed(() => editingItem.value?.is_locked === true)
+const lockedNote = computed(() => (isEditingLocked.value ? buildLockedItemNote(editingItem.value) : ''))
+// a locked item keeps its stored cut-off, so the schedule history must not change it
+const cutOffOptions = computed(() => (isEditingLocked.value ? CUT_OFF_OPTIONS : listCutOffOptions(startFrequency.value)))
 const typeOptions = computed(() => {
   const listedOptions = listRecurringTypeOptions(payItemTypes.value).map((payItemType) => ({
     value: String(payItemType.id),
@@ -157,21 +165,36 @@ function closeForm() {
   isFormOpen.value = false
 }
 
+function buildSavePayload() {
+  if (isEditingLocked.value) return buildLockedItemPayload(editingItem.value, formValues.value.end_date)
+  return buildRecurringItemPayload(formValues.value)
+}
+
+function findSaveErrors() {
+  if (isEditingLocked.value) return findLockedItemErrors(formValues.value, editingItem.value.min_end_date)
+  return findRecurringItemErrors(formValues.value, startFrequency.value)
+}
+
 function submitForm() {
-  const payload = buildRecurringItemPayload(formValues.value)
+  const payload = buildSavePayload()
   if (editingItem.value !== null) return updateRecurringItem(editingItem.value.id, payload)
   return createRecurringItem(props.employeeId, payload)
 }
 
 function applySaveError(error) {
   const validationErrors = error.response?.data?.errors
-  if (error.response?.status === HTTP_UNPROCESSABLE_ENTITY && validationErrors) fieldErrors.value = validationErrors
+  const isInvalid = error.response?.status === HTTP_UNPROCESSABLE_ENTITY
+  if (isInvalid && validationErrors) fieldErrors.value = validationErrors
   toastRequestError(error, SAVE_FAILED_MESSAGE)
+  // an approved payroll locked the item after it was listed
+  if (!isInvalid || validationErrors) return
+  isFormOpen.value = false
+  loadRecurringItems()
 }
 
 async function saveItem() {
   if (isSaving.value) return
-  fieldErrors.value = findRecurringItemErrors(formValues.value, startFrequency.value)
+  fieldErrors.value = findSaveErrors()
   if (Object.keys(fieldErrors.value).length > 0) {
     toast.error(INVALID_FIELDS_MESSAGE)
     return
@@ -212,6 +235,7 @@ async function confirmDelete() {
 
 // a cut-off the schedule on the start date no longer offers falls back to every pay period
 watch(cutOffOptions, (nextOptions) => {
+  if (isEditingLocked.value) return
   if (nextOptions.some((option) => option.value === formValues.value.cutoff)) return
   formValues.value = { ...formValues.value, cutoff: CUTOFF_EVERY }
 })
@@ -239,6 +263,7 @@ onMounted(() => {
       <template #cell-dates="{ row }"><span class="whitespace-nowrap tabular-nums">{{ formatRecurringDates(row) }}</span></template>
       <template #cell-status="{ row }">
         <span :class="[CHIP_CLASS, getRecurringItemChip(row, todayIso).colorClass]">{{ getRecurringItemChip(row, todayIso).label }}</span>
+        <span v-if="row.is_locked === true" :class="[CHIP_CLASS, USED_IN_PAYROLL_CHIP.colorClass]" class="ml-1">{{ USED_IN_PAYROLL_CHIP.label }}</span>
       </template>
       <template #actions="{ row }">
         <RecurringItemRowActions
@@ -252,12 +277,14 @@ onMounted(() => {
 
     <Modal :is-open="isFormOpen" :title="formTitle" @close="closeForm">
       <form :id="FORM_ID" novalidate class="space-y-4" @submit.prevent="saveItem">
+        <p v-if="lockedNote" class="rounded-md bg-warning-soft px-3 py-2 text-sm text-warning">{{ lockedNote }}</p>
         <RecurringItemFormFields
           v-model="formValues"
           :field-errors="fieldErrors"
           :type-options="typeOptions"
           :cut-off-options="cutOffOptions"
           :is-disabled="isSaving"
+          :is-end-date-only="isEditingLocked"
         />
       </form>
       <template #footer>

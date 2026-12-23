@@ -19,6 +19,9 @@ import {
   STATUTORY_TABLE_VERSION_ROUTE_NAME,
   PAY_SCHEDULES_ROUTE_NAME,
   PAY_ITEM_TYPES_ROUTE_NAME,
+  PAYROLL_RUNS_ROUTE_NAME,
+  PAYROLL_RUN_DETAIL_ROUTE_NAME,
+  PAYROLL_REGISTER_ROUTE_NAME,
 } from '@/routeNames.js'
 import { ROUTE_ROLES } from '@/routeRoles.js'
 
@@ -119,6 +122,24 @@ export const HR_ROUTES = [
     name: LEAVE_CALENDAR_ROUTE_NAME,
     component: () => import('@/views/LeaveCalendarView.vue'),
     meta: { roles: ROUTE_ROLES[LEAVE_CALENDAR_ROUTE_NAME], title: 'Leave calendar' },
+  },
+  {
+    path: 'payroll/runs',
+    name: PAYROLL_RUNS_ROUTE_NAME,
+    component: () => import('@/views/PayrollRunsView.vue'),
+    meta: { roles: ROUTE_ROLES[PAYROLL_RUNS_ROUTE_NAME], title: 'Payroll runs' },
+  },
+  {
+    path: 'payroll/runs/:runId(\\d+)',
+    name: PAYROLL_RUN_DETAIL_ROUTE_NAME,
+    component: () => import('@/views/PayrollRunDetailView.vue'),
+    meta: { roles: ROUTE_ROLES[PAYROLL_RUN_DETAIL_ROUTE_NAME], title: 'Payroll run' },
+  },
+  {
+    path: 'payroll/runs/:runId(\\d+)/register',
+    name: PAYROLL_REGISTER_ROUTE_NAME,
+    component: () => import('@/views/PayrollRegisterView.vue'),
+    meta: { roles: ROUTE_ROLES[PAYROLL_REGISTER_ROUTE_NAME], title: 'Payroll register', isPrintable: true },
   },
   {
     path: 'payroll/statutory-tables',
