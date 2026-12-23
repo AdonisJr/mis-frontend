@@ -157,7 +157,18 @@ describe('buildRunAuditItems', () => {
 describe('readRunActions', () => {
   it('is true only for a literal true', () => {
     expect(
-      readRunActions({ can_recompute: true, can_edit: 'yes', can_approve: 1, can_cancel: false, can_record_payment: true, can_download_bank_file: 'yes' }),
+      readRunActions({
+        can_recompute: true,
+        can_edit: 'yes',
+        can_approve: 1,
+        can_cancel: false,
+        can_record_payment: true,
+        can_download_bank_file: 'yes',
+        can_email_payslips: true,
+        can_download_payslips: 'yes',
+        can_generate_payslips: true,
+        status: 'posted',
+      }),
     ).toEqual({
       canRecompute: true,
       canEdit: false,
@@ -165,8 +176,17 @@ describe('readRunActions', () => {
       canCancel: false,
       canRecordPayment: true,
       canDownloadBankFile: false,
+      canEmailPayslips: true,
+      canDownloadPayslips: false,
+      canGeneratePayslips: true,
+      hasPayslips: true,
     })
     expect(readRunActions(null).canApprove).toBe(false)
+  })
+
+  it('shows the payslips only from approved on', () => {
+    expect(readRunActions({ status: 'computed' }).hasPayslips).toBe(false)
+    expect(readRunActions({ status: 'approved' }).hasPayslips).toBe(true)
   })
 })
 

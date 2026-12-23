@@ -72,6 +72,8 @@ const POSTING_STATE_PENDING = 'pending'
 const POSTING_NOTICE_PREFIX = 'Not posted to the journal yet: '
 const POSTING_NOTICE_SUFFIX = '. Accounting posts it with Post pending on Posting settings once this is fixed.'
 const WHOLE_RUN_SCOPE = 'run'
+// mirrors be PayrollRun::LOCKING_STATUSES
+const PAYSLIP_RUN_STATUSES = Object.freeze(['approved', 'posted', 'paid'])
 const BANK_FILE_SUFFIX = 'bank-file.csv'
 
 function isRecordObject(record) {
@@ -187,6 +189,10 @@ export function readRunActions(run) {
     canCancel: run?.can_cancel === true,
     canRecordPayment: run?.can_record_payment === true,
     canDownloadBankFile: run?.can_download_bank_file === true,
+    canEmailPayslips: run?.can_email_payslips === true,
+    canDownloadPayslips: run?.can_download_payslips === true,
+    canGeneratePayslips: run?.can_generate_payslips === true,
+    hasPayslips: PAYSLIP_RUN_STATUSES.includes(run?.status),
   }
 }
 

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { AUDIT_ACTION_LABELS, formatAuditLine, formatRateChangeLine } from '@/utils/employeeHistoryDisplay.js'
 
 describe('AUDIT_ACTION_LABELS', () => {
-  it('mirrors the eight backend actions', () => {
+  it('mirrors the ten backend actions', () => {
     expect(Object.keys(AUDIT_ACTION_LABELS)).toEqual([
       'view_sensitive',
       'reveal',
@@ -12,6 +12,8 @@ describe('AUDIT_ACTION_LABELS', () => {
       'document_download',
       'payroll_view',
       'bank_file_export',
+      'payslip_download',
+      'payslip_email',
     ])
   })
 })
@@ -26,6 +28,9 @@ describe('formatAuditLine', () => {
     expect(formatAuditLine({ action: 'create', changed_fields: [], actor: { name: 'Bo' } })).toBe('Created by Bo')
     expect(formatAuditLine({ action: 'bank_file_export', changed_fields: ['bank_account_no'], actor: { name: 'Ana Cruz' } })).toBe(
       'Bank file export bank_account_no by Ana Cruz',
+    )
+    expect(formatAuditLine({ action: 'payslip_download', changed_fields: ['payroll_run_line:12'], actor: { name: 'Ana Cruz' } })).toBe(
+      'Downloaded payslip payroll_run_line:12 by Ana Cruz',
     )
   })
 })

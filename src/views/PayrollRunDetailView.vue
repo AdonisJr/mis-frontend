@@ -28,6 +28,7 @@ import PayrollPaymentModalView from '@/views/PayrollPaymentModalView.vue'
 import PayrollReasonModalView from '@/views/PayrollReasonModalView.vue'
 import PayrollRunLineModalView from '@/views/PayrollRunLineModalView.vue'
 import PayrollRunPaymentsPanelView from '@/views/PayrollRunPaymentsPanelView.vue'
+import PayrollRunPayslipsPanelView from '@/views/PayrollRunPayslipsPanelView.vue'
 import { NO_ERROR_KEYS, routeValidationError } from '@/utils/disbursementErrorRouting.js'
 import { buildEmployeeOptionLabel } from '@/utils/hrEmployeeDisplay.js'
 import {
@@ -388,6 +389,7 @@ watch(
     </section>
 
     <PayrollRunPaymentsPanelView v-if="isPaymentsPanelShown" :run="run" :is-disabled="isActing" @stale="loadRun" />
+    <PayrollRunPayslipsPanelView v-if="actions.hasPayslips" :run="run" :is-disabled="isActing" @stale="loadRun" />
 
     <section v-if="missingRows.length > 0" :class="PANEL_CLASS">
       <div :class="PANEL_HEADER_CLASS"><h2 class="text-sm font-bold text-ink">Not in this run</h2></div>

@@ -15,6 +15,7 @@ import EmployeeHistoryPanelView from '@/views/EmployeeHistoryPanelView.vue'
 import EmployeeLeavePanelView from '@/views/EmployeeLeavePanelView.vue'
 import EmployeeLinkUserModalView from '@/views/EmployeeLinkUserModalView.vue'
 import EmployeeLoansPanelView from '@/views/EmployeeLoansPanelView.vue'
+import EmployeePayslipsPanelView from '@/views/EmployeePayslipsPanelView.vue'
 import EmployeePaySchedulePanelView from '@/views/EmployeePaySchedulePanelView.vue'
 import EmployeeRateChangeModalView from '@/views/EmployeeRateChangeModalView.vue'
 import EmployeeRecurringItemsPanelView from '@/views/EmployeeRecurringItemsPanelView.vue'
@@ -58,6 +59,7 @@ const TAB_HISTORY = 'history'
 const TAB_RECURRING_ITEMS = 'recurring-items'
 const TAB_LOANS = 'loans'
 const TAB_LEAVE = 'leave'
+const TAB_PAYSLIPS = 'payslips'
 const TABS = Object.freeze([
   { key: TAB_PERSONAL, label: 'Personal' },
   { key: TAB_EMPLOYMENT, label: 'Employment' },
@@ -69,6 +71,7 @@ const TABS = Object.freeze([
   { key: TAB_RECURRING_ITEMS, label: 'Recurring items' },
   { key: TAB_LOANS, label: 'Loans' },
   { key: TAB_LEAVE, label: 'Leave' },
+  { key: TAB_PAYSLIPS, label: 'Payslips' },
 ])
 const HTTP_NOT_FOUND = 404
 const BACK_LABEL = 'Back to employees'
@@ -364,6 +367,9 @@ watch(
         </div>
         <div v-if="activeTab === TAB_LEAVE" v-bind="getPanelProps(TAB_LEAVE)">
           <EmployeeLeavePanelView :key="reloadKey" :employee="employee" :is-read-only="isSeparated" />
+        </div>
+        <div v-if="activeTab === TAB_PAYSLIPS" v-bind="getPanelProps(TAB_PAYSLIPS)">
+          <EmployeePayslipsPanelView :key="reloadKey" :employee-id="employee.id" />
         </div>
         <div v-if="activeTab === TAB_HISTORY" v-bind="getPanelProps(TAB_HISTORY)">
           <EmployeeHistoryPanelView :key="reloadKey" :employee-id="employee.id" />
