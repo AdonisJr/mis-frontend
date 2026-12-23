@@ -3,10 +3,9 @@ import { computed, ref } from 'vue'
 import { Download } from '@lucide/vue'
 import { useToast } from 'vue-toastification'
 import DataTable from '@/components/DataTable.vue'
-import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { downloadPayrollBankFile } from '@/services/payrollRunService.js'
 import { downloadBlobFile } from '@/utils/csvExport.js'
-import { NO_ERROR_KEYS, parseJsonErrorBody, routeValidationError } from '@/utils/disbursementErrorRouting.js'
+import { readDownloadErrorOutcome } from '@/utils/fileDownloadError.js'
 import {
   PAYROLL_PAYMENT_COLUMNS,
   buildBankFileName,
@@ -14,7 +13,6 @@ import {
   readRunActions,
 } from '@/utils/payrollRunDisplay.js'
 
-const HTTP_NOT_FOUND = 404
 const ROW_KEY = 'key'
 const EMPTY_TEXT = 'No payments recorded yet.'
 const DOWNLOAD_NOTE = 'Each download is logged in the history of every employee in the file.'
@@ -38,21 +36,11 @@ const isDownloading = ref(false)
 const canDownloadBankFile = computed(() => readRunActions(props.run).canDownloadBankFile)
 const paymentRows = computed(() => buildPaymentRows(props.run.payments))
 
-// a failed download carries its JSON error as a Blob, so the text is read before it is routed like any other 422
-async function readErrorBody(error) {
-  const errorData = error.response?.data
-  if (errorData instanceof Blob) return parseJsonErrorBody(await errorData.text())
-  return errorData !== null && typeof errorData === 'object' ? errorData : null
-}
-
 async function applyDownloadError(error) {
-  const status = error.response?.status
-  // http.js already toasted these (and ended the session on 401)
-  if (status === HTTP_UNAUTHORIZED || status === HTTP_FORBIDDEN) return
-  const errorBody = await readErrorBody(error)
-  const routedError = routeValidationError({ response: { status, data: errorBody ?? undefined } }, NO_ERROR_KEYS)
-  toast.error(routedError.message || errorBody?.message || DOWNLOAD_FAILED_MESSAGE)
-  if (routedError.shouldReload || status === HTTP_NOT_FOUND) emit('stale')
+  const downloadOutcome = await readDownloadErrorOutcome(error, DOWNLOAD_FAILED_MESSAGE)
+  if (downloadOutcome === null) return
+  toast.error(downloadOutcome.message)
+  if (downloadOutcome.shouldReload) emit('stale')
 }
 
 async function downloadBankFile() {
