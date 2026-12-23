@@ -5,6 +5,7 @@ import {
   DISBURSEMENT_VOUCHER_DETAIL_ROUTE_NAME,
   GOVERNMENT_CLAIM_DETAIL_ROUTE_NAME,
   PAYMENT_RECEIPT_ROUTE_NAME,
+  PAYROLL_RUN_DETAIL_ROUTE_NAME,
   STATEMENT_OF_ACCOUNT_ROUTE_NAME,
 } from '@/routeNames.js'
 import { compareAccountCodes } from '@/utils/accountDisplay.js'
@@ -20,6 +21,8 @@ export const JOURNAL_SOURCE_BANK_DEPOSIT = 'bank_deposit'
 export const JOURNAL_SOURCE_GOVERNMENT_COLLECTION = 'government_collection'
 export const JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE = 'government_disallowance'
 export const JOURNAL_SOURCE_DISBURSEMENT_VOUCHER = 'disbursement_voucher'
+export const JOURNAL_SOURCE_PAYROLL_RUN = 'payroll_run'
+export const JOURNAL_SOURCE_PAYROLL_PAYMENT = 'payroll_payment'
 export const JOURNAL_SOURCE_YEAR_END_CLOSE = 'year_end_close'
 
 // mirrors JournalEntry::SOURCE_LINK_GOVERNMENT_CLAIM
@@ -33,6 +36,8 @@ const BILLING_SOURCES = Object.freeze([
   JOURNAL_SOURCE_GOVERNMENT_COLLECTION,
   JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE,
   JOURNAL_SOURCE_DISBURSEMENT_VOUCHER,
+  JOURNAL_SOURCE_PAYROLL_RUN,
+  JOURNAL_SOURCE_PAYROLL_PAYMENT,
 ])
 
 export const JOURNAL_ENTRY_COLUMNS = Object.freeze(
@@ -74,6 +79,8 @@ export const JOURNAL_SOURCE_CHIPS = Object.freeze({
   [JOURNAL_SOURCE_GOVERNMENT_COLLECTION]: Object.freeze({ label: 'Gov. collection', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_GOVERNMENT_DISALLOWANCE]: Object.freeze({ label: 'Gov. disallowance', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_DISBURSEMENT_VOUCHER]: Object.freeze({ label: 'Disbursement', colorClass: ACCENT_CHIP_CLASS }),
+  [JOURNAL_SOURCE_PAYROLL_RUN]: Object.freeze({ label: 'Payroll', colorClass: ACCENT_CHIP_CLASS }),
+  [JOURNAL_SOURCE_PAYROLL_PAYMENT]: Object.freeze({ label: 'Payroll payment', colorClass: ACCENT_CHIP_CLASS }),
   [JOURNAL_SOURCE_YEAR_END_CLOSE]: Object.freeze({ label: 'Year-end close', colorClass: ACCENT_CHIP_CLASS }),
 })
 
@@ -107,6 +114,12 @@ const SOURCE_LINK_TARGETS = Object.freeze({
     label: 'Open voucher',
     routeName: DISBURSEMENT_VOUCHER_DETAIL_ROUTE_NAME,
     paramKey: 'voucherId',
+  }),
+  // be sends source_link type payroll_run for both payroll sources
+  [JOURNAL_SOURCE_PAYROLL_RUN]: Object.freeze({
+    label: 'Open payroll run',
+    routeName: PAYROLL_RUN_DETAIL_ROUTE_NAME,
+    paramKey: 'runId',
   }),
   [JOURNAL_SOURCE_YEAR_END_CLOSE]: Object.freeze({
     label: 'Open accounting periods',

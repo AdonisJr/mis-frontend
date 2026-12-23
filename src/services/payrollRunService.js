@@ -10,6 +10,10 @@ const CANCEL_SEGMENT = '/cancel'
 const REGISTER_SEGMENT = '/register'
 const ADJUSTMENTS_SEGMENT = '/adjustments'
 const EXCLUSIONS_SEGMENT = '/exclusions'
+const PAYMENTS_SEGMENT = '/payments'
+const LINE_PAYMENTS_SEGMENT = '/line-payments'
+const BANK_FILE_SEGMENT = '/bank-file'
+const BLOB_RESPONSE_TYPE = 'blob'
 const INVALID_RUN_ID_MESSAGE = 'A valid payroll run id is required.'
 const INVALID_LINE_ID_MESSAGE = 'A valid payroll line id is required.'
 const INVALID_EMPLOYEE_ID_MESSAGE = 'A valid employee id is required.'
@@ -99,5 +103,20 @@ export async function createPayrollExclusion(runId, exclusionPayload) {
 export async function deletePayrollExclusion(exclusionId) {
   assertRecordId(exclusionId, INVALID_EXCLUSION_ID_MESSAGE)
   const response = await http.delete(`${PAYROLL_EXCLUSIONS_PATH}/${exclusionId}`)
+  return response.data
+}
+
+export async function recordPayrollRunPayment(runId, paymentPayload) {
+  const response = await http.post(buildRunPath(runId) + PAYMENTS_SEGMENT, paymentPayload)
+  return response.data
+}
+
+export async function recordPayrollLinePayment(runId, linePaymentPayload) {
+  const response = await http.post(buildRunPath(runId) + LINE_PAYMENTS_SEGMENT, linePaymentPayload)
+  return response.data
+}
+
+export async function downloadPayrollBankFile(runId) {
+  const response = await http.get(buildRunPath(runId) + BANK_FILE_SEGMENT, { responseType: BLOB_RESPONSE_TYPE })
   return response.data
 }

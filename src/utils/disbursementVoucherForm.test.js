@@ -10,6 +10,7 @@ import {
   buildVoucherPayload,
   createEmptyVoucherForm,
   findDefaultSourceAccountId,
+  findRemittanceTagErrors,
   findVoucherFormErrors,
   listLineAccounts,
   listSourceAccountOptions,
@@ -38,7 +39,7 @@ describe('voucher form shape', () => {
       voucherDate: TODAY,
       paymentMethod: 'check',
       isSourceAccountTouched: false,
-      lines: [{ account_id: '', description: '', amount: '' }],
+      lines: [{ account_id: '', description: '', amount: '', remittance_agency: '', remittance_month: '' }],
     })
     const voucher = {
       payee: { id: 3 },
@@ -215,12 +216,54 @@ describe('buildVoucherPayload', () => {
       payment_method: 'check',
       withholding_tax_amount: '0.00',
       atc_code: null,
-      lines: [{ account_id: 5, description: null, amount: '1500.00' }],
+      lines: [{ account_id: 5, description: null, amount: '1500.00', remittance_agency: null, remittance_month: null }],
       source_account_id: 2,
+    })
+  })
+
+  it('round-trips the remittance tags through the form and the payload', () => {
+    const taggedVoucher = {
+      ...VALID_FORM,
+      lines: [{ account: { id: 5 }, description: null, amount: '10.00', remittance_agency: 'sss', remittance_month: '2030-09' }],
+    }
+    const taggedForm = { ...VALID_FORM, lines: buildFormFromVoucher(taggedVoucher).lines }
+    expect(taggedForm.lines[0]).toMatchObject({ remittance_agency: 'sss', remittance_month: '2030-09' })
+    expect(buildVoucherPayload(taggedForm).lines[0]).toMatchObject({ remittance_agency: 'sss', remittance_month: '2030-09' })
+    expect(buildFormFromVoucher({ lines: [{ account: { id: 5 }, remittance_agency: null, remittance_month: null }] }).lines[0]).toMatchObject({
+      remittance_agency: '',
+      remittance_month: '',
     })
   })
 
   it('leaves out a blank source account', () => {
     expect(buildVoucherPayload({ ...VALID_FORM, sourceAccountId: '' })).not.toHaveProperty('source_account_id')
+  })
+})
+
+describe('findRemittanceTagErrors', () => {
+  it('accepts an untagged line and a complete tag (C12)', () => {
+    expect(findRemittanceTagErrors({ remittance_agency: '', remittance_month: '' })).toEqual({ remittance_agency: '', remittance_month: '' })
+    expect(findRemittanceTagErrors({ remittance_agency: 'bir', remittance_month: '2030-09' })).toEqual({ remittance_agency: '', remittance_month: '' })
+    expect(findRemittanceTagErrors(undefined)).toEqual({ remittance_agency: '', remittance_month: '' })
+  })
+
+  it('refuses a half tag, a bad month and an unknown agency', () => {
+    expect(findRemittanceTagErrors({ remittance_agency: 'sss', remittance_month: '' })).toEqual({
+      remittance_agency: '',
+      remittance_month: 'Enter the month this line remits, as YYYY-MM.',
+    })
+    expect(findRemittanceTagErrors({ remittance_agency: '', remittance_month: '2030-09' })).toEqual({
+      remittance_agency: 'Choose the agency this line remits.',
+      remittance_month: '',
+    })
+    expect(findRemittanceTagErrors({ remittance_agency: 'sss', remittance_month: '2030-13' }).remittance_month).toBe('Enter the month as YYYY-MM.')
+    expect(findRemittanceTagErrors({ remittance_agency: 'tax', remittance_month: '2030-09' }).remittance_agency).toBe(
+      'Choose the agency this line remits.',
+    )
+  })
+
+  it('puts the line tag errors under the lines.N keys', () => {
+    const taggedForm = { ...VALID_FORM, lines: [{ ...VALID_FORM.lines[0], remittance_agency: 'sss', remittance_month: '' }] }
+    expect(findVoucherFormErrors(taggedForm, TODAY)['lines.0.remittance_month']).toEqual(['Enter the month this line remits, as YYYY-MM.'])
   })
 })

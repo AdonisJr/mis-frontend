@@ -215,6 +215,24 @@ describe('disbursement entries', () => {
   })
 })
 
+describe('payroll entries', () => {
+  it('shows the Payroll chips and locks both sources', () => {
+    expect(getJournalSourceChip('payroll_run').label).toBe('Payroll')
+    expect(getJournalSourceChip('payroll_payment').label).toBe('Payroll payment')
+    const paymentEntry = { source: 'payroll_payment', status: 'draft', can_reverse: true }
+    expect(isBillingEntry(paymentEntry)).toBe(true)
+    expect(isBillingEntry({ source: 'payroll_run' })).toBe(true)
+    expect(canEditJournalDraft(paymentEntry)).toBe(false)
+    expect(canReverseJournalEntry(paymentEntry)).toBe(false)
+  })
+
+  it('links both sources to the payroll run', () => {
+    const expectedTarget = { label: 'Open payroll run', to: { name: 'PayrollRunDetail', params: { runId: 4 } } }
+    expect(buildSourceLinkTarget({ source: 'payroll_run', source_link: { type: 'payroll_run', id: 4 } })).toEqual(expectedTarget)
+    expect(buildSourceLinkTarget({ source: 'payroll_payment', source_link: { type: 'payroll_run', id: 4 } })).toEqual(expectedTarget)
+  })
+})
+
 describe('year-end close entries', () => {
   it('shows the Year-end close chip', () => {
     expect(getJournalSourceChip('year_end_close').label).toBe('Year-end close')

@@ -60,3 +60,13 @@ export function routeValidationError(error, renderableKeys) {
   const message = foreignMessages.find((foreignMessage) => foreignMessage !== '') ?? responseData?.message ?? ''
   return { fieldErrors, message, shouldReload: true }
 }
+
+// a failed Blob download carries its JSON error as text, so the caller reads the Blob and parses it here
+export function parseJsonErrorBody(bodyText) {
+  try {
+    const parsedBody = JSON.parse(bodyText)
+    return isErrorsObject(parsedBody) ? parsedBody : null
+  } catch {
+    return null
+  }
+}

@@ -5,6 +5,7 @@ import { INACTIVE_SUFFIX, listAccountOptions } from '@/utils/journalEntryDisplay
 import { JOURNAL_AMOUNT_MAX_CENTS } from '@/utils/journalLineGrid.js'
 import { formatCentsAsAmount, toCents } from '@/utils/moneyDisplay.js'
 import { PAYMENT_REFERENCE_MAX_LENGTH } from '@/utils/paymentForm.js'
+import { REMITTANCE_AGENCY_OPTIONS } from '@/utils/remittanceDueDisplay.js'
 import { toIdText, toRecordId } from '@/utils/sectionForm.js'
 
 export { INACTIVE_SUFFIX }
@@ -34,6 +35,10 @@ const LINE_AMOUNT_MESSAGE = 'Enter an amount greater than zero with up to 2 deci
 const LINE_AMOUNT_MAX_MESSAGE = 'The amount must be at most 999,999,999.99.'
 const LINE_DESCRIPTION_MESSAGE = `The description must be at most ${LINE_DESCRIPTION_MAX_LENGTH} characters.`
 const LINES_ERROR_KEY = 'lines'
+const REMITTANCE_MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/
+const REMITTANCE_AGENCY_MESSAGE = 'Choose the agency this line remits.'
+const REMITTANCE_MONTH_REQUIRED_MESSAGE = 'Enter the month this line remits, as YYYY-MM.'
+const REMITTANCE_MONTH_FORMAT_MESSAGE = 'Enter the month as YYYY-MM.'
 
 function toTrimmedText(fieldValue) {
   if (fieldValue === null || fieldValue === undefined) return ''
@@ -52,7 +57,7 @@ export function isRealIsoDate(dateText) {
 }
 
 export function createEmptyVoucherLine() {
-  return { account_id: '', description: '', amount: '' }
+  return { account_id: '', description: '', amount: '', remittance_agency: '', remittance_month: '' }
 }
 
 export function createEmptyVoucherForm(todayIso) {
@@ -75,6 +80,8 @@ function buildFormLine(storedLine) {
     account_id: toIdText(storedLine?.account?.id),
     description: storedLine?.description ?? '',
     amount: storedLine?.amount ?? '',
+    remittance_agency: storedLine?.remittance_agency ?? '',
+    remittance_month: storedLine?.remittance_month ?? '',
   }
 }
 
@@ -199,8 +206,21 @@ function findLineAmountError(amountText) {
   return amountCents > JOURNAL_AMOUNT_MAX_CENTS ? LINE_AMOUNT_MAX_MESSAGE : ''
 }
 
+export function findRemittanceTagErrors(line) {
+  const agencyText = toTrimmedText(line?.remittance_agency)
+  const monthText = toTrimmedText(line?.remittance_month)
+  const tagErrors = { remittance_agency: '', remittance_month: '' }
+  if (agencyText === '' && monthText === '') return tagErrors
+  const isAgencyKnown = REMITTANCE_AGENCY_OPTIONS.some((agencyOption) => agencyOption.value === agencyText)
+  if (!isAgencyKnown) tagErrors.remittance_agency = REMITTANCE_AGENCY_MESSAGE
+  if (monthText === '') tagErrors.remittance_month = REMITTANCE_MONTH_REQUIRED_MESSAGE
+  else if (!REMITTANCE_MONTH_PATTERN.test(monthText)) tagErrors.remittance_month = REMITTANCE_MONTH_FORMAT_MESSAGE
+  return tagErrors
+}
+
 function collectLineMessages(line) {
   return {
+    ...findRemittanceTagErrors(line),
     account_id: toRecordId(line?.account_id) === null ? LINE_ACCOUNT_REQUIRED_MESSAGE : '',
     amount: findLineAmountError(line?.amount),
     description: toTrimmedText(line?.description).length > LINE_DESCRIPTION_MAX_LENGTH ? LINE_DESCRIPTION_MESSAGE : '',
@@ -234,6 +254,8 @@ function buildPayloadLine(formLine) {
     account_id: toRecordId(formLine.account_id),
     description: toNullableText(formLine.description),
     amount: formatCentsAsAmount(toCents(formLine.amount)),
+    remittance_agency: toNullableText(formLine.remittance_agency),
+    remittance_month: toNullableText(formLine.remittance_month),
   }
 }
 

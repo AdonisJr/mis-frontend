@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { NAV_ITEMS, buildNavRows, listVisibleNavItems } from '@/layout/sidebar/navConfig.js'
+import { NAV_ITEMS, buildNavRows, findNavGroupLabel, listVisibleNavItems } from '@/layout/sidebar/navConfig.js'
 import {
   ASSESSMENTS_ROUTE_NAME,
   ATTENDANCE_RECORDS_ROUTE_NAME,
@@ -11,6 +11,7 @@ import {
   PAYEES_ROUTE_NAME,
   DISBURSEMENT_VOUCHERS_ROUTE_NAME,
   CHECK_REGISTER_ROUTE_NAME,
+  REMITTANCE_DUE_ROUTE_NAME,
   ACCOUNTING_PERIODS_ROUTE_NAME,
   CLASS_SCHEDULES_ROUTE_NAME,
   CLOSEOUTS_ROUTE_NAME,
@@ -198,6 +199,7 @@ describe('listVisibleNavItems', () => {
       STATUTORY_TABLES_ROUTE_NAME,
       PAY_SCHEDULES_ROUTE_NAME,
       PAY_ITEM_TYPES_ROUTE_NAME,
+      REMITTANCE_DUE_ROUTE_NAME,
     ])
   })
 
@@ -252,7 +254,9 @@ describe('listVisibleNavItems', () => {
     expect(NAV_ITEMS[expiringIndex + 13].group).toBe('Payroll')
     expect(NAV_ITEMS[expiringIndex + 14].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
     expect(NAV_ITEMS[expiringIndex + 14].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 15].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 15].routeName).toBe(REMITTANCE_DUE_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 15].group).toBe('Payroll')
+    expect(NAV_ITEMS[expiringIndex + 16].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
     const payrollRouteNames = [PAYROLL_RUNS_ROUTE_NAME, STATUTORY_TABLES_ROUTE_NAME, PAY_SCHEDULES_ROUTE_NAME, PAY_ITEM_TYPES_ROUTE_NAME]
     for (const payrollRole of ['admin', 'hr']) {
       for (const routeName of payrollRouteNames) expect(listRouteNames([payrollRole])).toContain(routeName)
@@ -263,7 +267,7 @@ describe('listVisibleNavItems', () => {
   })
 
   it('ends with the Accounting block after Payment holds', () => {
-    const accountingItems = NAV_ITEMS.slice(-16)
+    const accountingItems = NAV_ITEMS.slice(-17)
     expect(accountingItems.map((navItem) => navItem.routeName)).toEqual([
       CHART_OF_ACCOUNTS_ROUTE_NAME,
       JOURNAL_ENTRIES_ROUTE_NAME,
@@ -280,10 +284,11 @@ describe('listVisibleNavItems', () => {
       AR_AGING_ROUTE_NAME,
       GOVERNMENT_RECEIVABLES_ROUTE_NAME,
       CHECK_REGISTER_ROUTE_NAME,
+      REMITTANCE_DUE_ROUTE_NAME,
       ACCOUNTING_PERIODS_ROUTE_NAME,
     ])
     expect(accountingItems.every((navItem) => navItem.group === 'Accounting')).toBe(true)
-    expect(NAV_ITEMS[NAV_ITEMS.length - 17].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
+    expect(NAV_ITEMS[NAV_ITEMS.length - 18].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
   })
 
   it('shows Journal entries and General ledger to admin and accountant only', () => {
@@ -327,6 +332,17 @@ describe('listVisibleNavItems', () => {
     }
   })
 
+  it('shows Remittance due once, under Accounting for admin and accountant and under Payroll for hr', () => {
+    expect(listVisibleNavItems(NAV_ITEMS, ['accountant', 'hr']).filter((navItem) => navItem.routeName === REMITTANCE_DUE_ROUTE_NAME)).toHaveLength(1)
+    expect(listVisibleNavItems(NAV_ITEMS, ['hr']).filter((navItem) => navItem.routeName === REMITTANCE_DUE_ROUTE_NAME)).toHaveLength(1)
+    expect(findNavGroupLabel(REMITTANCE_DUE_ROUTE_NAME, ['hr'])).toBe('Payroll')
+    expect(findNavGroupLabel(REMITTANCE_DUE_ROUTE_NAME, ['accountant'])).toBe('Accounting')
+    expect(findNavGroupLabel(REMITTANCE_DUE_ROUTE_NAME, ['admin'])).toBe('Accounting')
+    for (const otherRole of ['registrar', 'cashier', 'teacher']) {
+      expect(listRouteNames([otherRole])).not.toContain(REMITTANCE_DUE_ROUTE_NAME)
+    }
+  })
+
   it('shows Periods to admin and accountant only', () => {
     expect(listRouteNames(['admin'])).toContain(ACCOUNTING_PERIODS_ROUTE_NAME)
     expect(listRouteNames(['accountant'])).toContain(ACCOUNTING_PERIODS_ROUTE_NAME)
@@ -367,6 +383,7 @@ describe('listVisibleNavItems', () => {
       AR_AGING_ROUTE_NAME,
       GOVERNMENT_RECEIVABLES_ROUTE_NAME,
       CHECK_REGISTER_ROUTE_NAME,
+      REMITTANCE_DUE_ROUTE_NAME,
       ACCOUNTING_PERIODS_ROUTE_NAME,
     ])
     expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual([
@@ -390,6 +407,7 @@ describe('listVisibleNavItems', () => {
       'ArAging',
       'GovernmentReceivables',
       'CheckRegister',
+      'RemittanceDue',
       'AccountingPeriods',
     ])
   })

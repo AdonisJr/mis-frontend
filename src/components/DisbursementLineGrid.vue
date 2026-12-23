@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { Plus, Trash2 } from '@lucide/vue'
+import { REMITTANCE_AGENCY_OPTIONS } from '@/utils/remittanceDueDisplay.js'
 import {
   LINE_DESCRIPTION_MAX_LENGTH,
   appendVoucherLine,
@@ -11,6 +12,8 @@ import {
 
 const SELECT_PLACEHOLDER = 'Select account…'
 const AMOUNT_MAX_LENGTH = 16
+const REMITTANCE_MONTH_MAX_LENGTH = 7
+const NO_REMITTANCE_LABEL = 'No remittance'
 const LINES_ERROR_ID = 'voucher-lines-error'
 const ERROR_ID_PREFIX = 'voucher-line'
 const INPUT_CLASS =
@@ -144,6 +147,53 @@ function getLineDescribedBy(lineIndex, fieldKey) {
           >
             <Trash2 :size="16" aria-hidden="true" />
           </button>
+          <div class="col-span-full grid grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)] gap-2">
+            <div class="min-w-0">
+              <select
+                :value="line.remittance_agency"
+                :class="INPUT_CLASS"
+                :disabled="isDisabled"
+                :aria-label="`Remittance agency for line ${lineIndex + 1}`"
+                :aria-invalid="Boolean(getLineError(lineIndex, 'remittance_agency'))"
+                :aria-describedby="getLineDescribedBy(lineIndex, 'remittance_agency')"
+                @change="changeLineField(lineIndex, 'remittance_agency', $event.target.value)"
+              >
+                <option value="">{{ NO_REMITTANCE_LABEL }}</option>
+                <option v-for="agencyOption in REMITTANCE_AGENCY_OPTIONS" :key="agencyOption.value" :value="agencyOption.value">
+                  {{ agencyOption.label }}
+                </option>
+              </select>
+              <p
+                v-if="getLineError(lineIndex, 'remittance_agency')"
+                :id="getLineErrorId(lineIndex, 'remittance_agency')"
+                class="mt-1 text-xs text-danger"
+              >
+                {{ getLineError(lineIndex, 'remittance_agency') }}
+              </p>
+            </div>
+            <div class="min-w-0">
+              <input
+                type="text"
+                placeholder="YYYY-MM"
+                autocomplete="off"
+                :maxlength="REMITTANCE_MONTH_MAX_LENGTH"
+                :value="line.remittance_month"
+                :class="INPUT_CLASS"
+                :disabled="isDisabled"
+                :aria-label="`Remittance month for line ${lineIndex + 1}`"
+                :aria-invalid="Boolean(getLineError(lineIndex, 'remittance_month'))"
+                :aria-describedby="getLineDescribedBy(lineIndex, 'remittance_month')"
+                @input="changeLineField(lineIndex, 'remittance_month', $event.target.value)"
+              />
+              <p
+                v-if="getLineError(lineIndex, 'remittance_month')"
+                :id="getLineErrorId(lineIndex, 'remittance_month')"
+                class="mt-1 text-xs text-danger"
+              >
+                {{ getLineError(lineIndex, 'remittance_month') }}
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

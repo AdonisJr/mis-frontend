@@ -16,6 +16,7 @@ import {
   DISBURSEMENT_VOUCHER_DETAIL_ROUTE_NAME,
   DISBURSEMENT_VOUCHER_EDIT_ROUTE_NAME,
   CHECK_REGISTER_ROUTE_NAME,
+  REMITTANCE_DUE_ROUTE_NAME,
   CHART_OF_ACCOUNTS_ROUTE_NAME,
   CLASS_LIST_ROUTE_NAME,
   CLASS_RECORD_ROUTE_NAME,
@@ -391,6 +392,12 @@ const routes = [
         name: CHECK_REGISTER_ROUTE_NAME,
         component: () => import('@/views/CheckRegisterView.vue'),
         meta: { roles: ROUTE_ROLES[CHECK_REGISTER_ROUTE_NAME], title: 'Check register', isPrintable: true },
+      },
+      {
+        path: 'accounting/remittance-due',
+        name: REMITTANCE_DUE_ROUTE_NAME,
+        component: () => import('@/views/RemittanceDueView.vue'),
+        meta: { roles: ROUTE_ROLES[REMITTANCE_DUE_ROUTE_NAME], title: 'Remittance due', isPrintable: true },
       },
       {
         path: 'accounting/periods',

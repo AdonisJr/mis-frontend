@@ -24,7 +24,14 @@ const VOUCHER = {
   payment_method: 'check',
   source_account: { id: 2, code: '1020', name: 'Cash in Bank' },
   lines: [
-    { id: 1, account: { id: 5, code: '5010', name: 'Utilities' }, description: 'Nov bill', amount: '1500.00' },
+    {
+      id: 1,
+      account: { id: 5, code: '5010', name: 'Utilities' },
+      description: 'Nov bill',
+      amount: '1500.00',
+      remittance_agency: 'sss',
+      remittance_month: '2030-09',
+    },
     { id: 2, account: { id: 6, code: '5020', name: 'Supplies' }, description: null, amount: '500.00' },
   ],
   gross_amount: '2000.00',
@@ -88,8 +95,14 @@ describe('buildVoucherRows', () => {
 describe('detail items', () => {
   it('builds line rows and total items with the ATC code', () => {
     expect(buildVoucherLineRows(VOUCHER)).toEqual([
-      { key: 1, accountText: '5010 Utilities', descriptionText: 'Nov bill', amountText: '₱1,500.00' },
-      { key: 2, accountText: '5020 Supplies', descriptionText: '—', amountText: '₱500.00' },
+      {
+        key: 1,
+        accountText: '5010 Utilities',
+        descriptionText: 'Nov bill',
+        amountText: '₱1,500.00',
+        remittanceText: 'Remits SSS · September 2030',
+      },
+      { key: 2, accountText: '5020 Supplies', descriptionText: '—', amountText: '₱500.00', remittanceText: '' },
     ])
     expect(buildVoucherTotalItems(VOUCHER).map((item) => [item.label, item.text])).toEqual([
       ['Gross', '₱2,000.00'],

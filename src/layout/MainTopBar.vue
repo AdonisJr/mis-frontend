@@ -32,7 +32,7 @@ const toast = useToast()
 const SCHOOL_YEAR_BADGE_ROLES = [...STAFF_ROLES, ACCOUNTANT_ROLE]
 const hasBadgeRole = computed(() => authStore.hasAnyRole(SCHOOL_YEAR_BADGE_ROLES))
 const pageTitle = computed(() => route.meta.title ?? '')
-const navGroupLabel = computed(() => findNavGroupLabel(route.name))
+const navGroupLabel = computed(() => findNavGroupLabel(route.name, authStore.userRoles))
 const activeTermLabel = computed(() =>
   buildActiveTermBadgeLabel(schoolYearStore.activeSchoolYear, schoolYearStore.activeTerm),
 )

@@ -7,6 +7,7 @@ import {
   fetchGovernmentReceivables,
   fetchIncomeStatement,
   fetchMissingRequirements,
+  fetchRemittanceDue,
   fetchTrialBalance,
 } from '@/services/reportService.js'
 
@@ -36,6 +37,7 @@ const REPORT_CASES = [
     path: '/reports/check-register',
     params: { from: '2026-01-01', to: '2026-12-10', payment_method: 'check' },
   },
+  { name: 'fetchRemittanceDue', fetchReport: fetchRemittanceDue, path: '/reports/remittance-due', params: { year: 2030, month: 9 } },
   {
     name: 'fetchMissingRequirements',
     fetchReport: fetchMissingRequirements,

@@ -27,6 +27,8 @@ export const UNPOSTED_TYPE_LABELS = Object.freeze({
   government_disallowance_undo: 'Government disallowance undo',
   disbursement_voucher: 'Disbursement voucher',
   disbursement_voucher_void: 'Disbursement voucher void',
+  payroll_run: 'Payroll run',
+  payroll_payment: 'Payroll payment',
 })
 
 export const UNPOSTED_REASON_LABELS = Object.freeze({
@@ -36,14 +38,15 @@ export const UNPOSTED_REASON_LABELS = Object.freeze({
   amount_over_limit: 'Amount above limit',
   posting_refused: 'Refused by the journal',
   unexpected_error: 'Unexpected error',
+  loan_refused: 'Loan no longer covers the deduction',
 })
 
 export const UNPOSTED_REASON_PERIOD_CLOSED = 'period_closed'
 
-export const ALL_POSTED_TEXT = 'Everything is posted. No billing events are waiting.'
+export const ALL_POSTED_TEXT = 'Everything is posted. No billing or payroll events are waiting.'
 export const POST_PENDING_TITLE = 'Post pending events'
 export const POST_PENDING_CONFIRM_MESSAGE =
-  'Post all pending billing events to the journal? Each posts with its own historical date.'
+  'Post all pending billing and payroll events to the journal? Each posts with its own historical date.'
 export const NOTHING_TO_POST_TEXT = 'Nothing to post.'
 
 export const TOAST_KIND_SUCCESS = 'success'

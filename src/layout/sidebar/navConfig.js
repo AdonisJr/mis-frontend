@@ -49,6 +49,7 @@ import {
   Receipt,
   Scale,
   ScrollText,
+  Send,
   Settings2,
   Sigma,
   ShieldAlert,
@@ -122,9 +123,10 @@ import {
   SECTIONS_ROUTE_NAME,
   STUDENTS_ROUTE_NAME,
   STUDENT_DISCOUNTS_ROUTE_NAME,
+  REMITTANCE_DUE_ROUTE_NAME,
   SUBJECTS_ROUTE_NAME,
 } from '@/routeNames.js'
-import { ROUTE_ROLES } from '@/routeRoles.js'
+import { REMITTANCE_ACCOUNTING_NAV_ROLES, REMITTANCE_PAYROLL_NAV_ROLES, ROUTE_ROLES } from '@/routeRoles.js'
 import { hasAnyAllowedRole } from '@/utils/roleAccess.js'
 
 const PEOPLE_GROUP = 'People'
@@ -169,6 +171,7 @@ export const NAV_ITEMS = [
   { label: 'Statutory tables', group: PAYROLL_GROUP, icon: Percent, routeName: STATUTORY_TABLES_ROUTE_NAME, roles: ROUTE_ROLES[STATUTORY_TABLES_ROUTE_NAME] },
   { label: 'Pay schedules', group: PAYROLL_GROUP, icon: CalendarCog, routeName: PAY_SCHEDULES_ROUTE_NAME, roles: ROUTE_ROLES[PAY_SCHEDULES_ROUTE_NAME] },
   { label: 'Pay item types', group: PAYROLL_GROUP, icon: Tags, routeName: PAY_ITEM_TYPES_ROUTE_NAME, roles: ROUTE_ROLES[PAY_ITEM_TYPES_ROUTE_NAME] },
+  { label: 'Remittance due', group: PAYROLL_GROUP, icon: Send, routeName: REMITTANCE_DUE_ROUTE_NAME, roles: REMITTANCE_PAYROLL_NAV_ROLES },
   { label: 'Today', group: ATTENDANCE_GROUP, icon: CalendarCheck, routeName: ATTENDANCE_TODAY_ROUTE_NAME, roles: ROUTE_ROLES[ATTENDANCE_TODAY_ROUTE_NAME] },
   { label: 'Records', group: ATTENDANCE_GROUP, icon: ClipboardList, routeName: ATTENDANCE_RECORDS_ROUTE_NAME, roles: ROUTE_ROLES[ATTENDANCE_RECORDS_ROUTE_NAME] },
   { label: 'School Years', group: SETUP_GROUP, icon: CalendarRange, routeName: SCHOOL_YEARS_ROUTE_NAME, roles: ROUTE_ROLES[SCHOOL_YEARS_ROUTE_NAME] },
@@ -202,12 +205,19 @@ export const NAV_ITEMS = [
   { label: 'AR aging', group: ACCOUNTING_GROUP, icon: Hourglass, routeName: AR_AGING_ROUTE_NAME, roles: ROUTE_ROLES[AR_AGING_ROUTE_NAME] },
   { label: 'Government receivables', group: ACCOUNTING_GROUP, icon: ReceiptText, routeName: GOVERNMENT_RECEIVABLES_ROUTE_NAME, roles: ROUTE_ROLES[GOVERNMENT_RECEIVABLES_ROUTE_NAME] },
   { label: 'Check register', group: ACCOUNTING_GROUP, icon: BookCheck, routeName: CHECK_REGISTER_ROUTE_NAME, roles: ROUTE_ROLES[CHECK_REGISTER_ROUTE_NAME] },
+  { label: 'Remittance due', group: ACCOUNTING_GROUP, icon: Send, routeName: REMITTANCE_DUE_ROUTE_NAME, roles: REMITTANCE_ACCOUNTING_NAV_ROLES },
   { label: 'Periods', group: ACCOUNTING_GROUP, icon: CalendarCheck2, routeName: ACCOUNTING_PERIODS_ROUTE_NAME, roles: ROUTE_ROLES[ACCOUNTING_PERIODS_ROUTE_NAME] },
 ]
 
+// the same route can sit in two groups for different roles, so only the first visible item per route is kept
 export function listVisibleNavItems(navItems, userRoles) {
   if (!Array.isArray(navItems)) return []
-  return navItems.filter((navItem) => hasAnyAllowedRole(userRoles, navItem.roles))
+  const seenRouteNames = new Set()
+  return navItems.filter((navItem) => {
+    if (!hasAnyAllowedRole(userRoles, navItem.roles) || seenRouteNames.has(navItem.routeName)) return false
+    seenRouteNames.add(navItem.routeName)
+    return true
+  })
 }
 
 export function buildNavRows(navItems) {
@@ -224,6 +234,6 @@ export function buildNavRows(navItems) {
   return navRows
 }
 
-export function findNavGroupLabel(routeName) {
-  return NAV_ITEMS.find((navItem) => navItem.routeName === routeName)?.group ?? null
+export function findNavGroupLabel(routeName, userRoles) {
+  return listVisibleNavItems(NAV_ITEMS, userRoles).find((navItem) => navItem.routeName === routeName)?.group ?? null
 }

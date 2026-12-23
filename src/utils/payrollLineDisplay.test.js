@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   PAYROLL_ADJUSTMENT_COLUMNS,
+  PAYROLL_LINE_COLUMNS,
   PAYROLL_EXCLUSION_COLUMNS,
   buildAdjustmentRows,
   buildBlockingNotice,
@@ -102,6 +103,19 @@ describe('buildPayrollLineRows', () => {
     })
     expect(rows[1].previousText).toBe('—')
     expect(buildPayrollLineRows(undefined)).toEqual([])
+  })
+})
+
+describe('payment columns of a line row', () => {
+  it('shows the method, the paid date and whether Mark paid applies (C14)', () => {
+    const payableRow = buildPayrollLineRows([buildLine({ payment_method: 'bank', is_paid: false, paid_on: null })])[0]
+    expect(payableRow).toMatchObject({ paymentText: 'Bank', isPaid: false, paidText: '', canMarkPaid: true })
+    const paidRow = buildPayrollLineRows([buildLine({ payment_method: 'cash', is_paid: true, paid_on: '2030-09-20' })])[0]
+    expect(paidRow).toMatchObject({ paymentText: 'Cash', isPaid: true, paidText: 'Paid Sep 20, 2030', canMarkPaid: false })
+    const zeroRow = buildPayrollLineRows([buildLine({ net_pay: '0.00', payment_method: 'bank', is_paid: false })])[0]
+    expect(zeroRow.canMarkPaid).toBe(false)
+    expect(buildPayrollLineRows([buildLine({ payment_method: null })])[0].paymentText).toBe('—')
+    expect(PAYROLL_LINE_COLUMNS.map((column) => column.key)).toContain('payment')
   })
 })
 

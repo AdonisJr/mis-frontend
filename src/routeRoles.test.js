@@ -8,6 +8,9 @@ import {
   STATUTORY_TABLE_ACTIVATOR_ROLES,
   PAYROLL_APPROVER_ROLES,
   HR_ROLES,
+  BANK_ACCOUNT_PICKER_ROLES,
+  REMITTANCE_ACCOUNTING_NAV_ROLES,
+  REMITTANCE_PAYROLL_NAV_ROLES,
   PERIOD_ADMIN_ROLES,
   ROUTE_ROLES,
 } from '@/routeRoles.js'
@@ -36,6 +39,7 @@ import {
   DISBURSEMENT_VOUCHER_DETAIL_ROUTE_NAME,
   DISBURSEMENT_VOUCHER_EDIT_ROUTE_NAME,
   CHECK_REGISTER_ROUTE_NAME,
+  REMITTANCE_DUE_ROUTE_NAME,
   ACCOUNTING_PERIODS_ROUTE_NAME,
   JOURNAL_ENTRIES_ROUTE_NAME,
   JOURNAL_ENTRY_CREATE_ROUTE_NAME,
@@ -136,7 +140,14 @@ const REPORT_ROUTES = [
   BALANCE_SHEET_ROUTE_NAME,
   AR_AGING_ROUTE_NAME,
 ]
-const ACCOUNTANT_ROUTES = [ROOT_ROUTE_NAME, DASHBOARD_ROUTE_NAME, NOT_FOUND_ROUTE_NAME, ...ACCOUNTING_ROUTES, ...BILLING_READ_ROUTES]
+const ACCOUNTANT_ROUTES = [
+  ROOT_ROUTE_NAME,
+  DASHBOARD_ROUTE_NAME,
+  NOT_FOUND_ROUTE_NAME,
+  REMITTANCE_DUE_ROUTE_NAME,
+  ...ACCOUNTING_ROUTES,
+  ...BILLING_READ_ROUTES,
+]
 
 describe('ROUTE_ROLES', () => {
   it('lets every employee role open Root and NotFound', () => {
@@ -277,6 +288,20 @@ describe('ROUTE_ROLES', () => {
     for (const routeName of hrRouteNames) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
     }
+  })
+
+  it('gives Remittance due to admin, accountant and hr only', () => {
+    expect(ROUTE_ROLES[REMITTANCE_DUE_ROUTE_NAME]).toEqual(['admin', 'accountant', 'hr'])
+    for (const otherRole of ['registrar', 'cashier', 'teacher']) {
+      expect(ROUTE_ROLES[REMITTANCE_DUE_ROUTE_NAME]).not.toContain(otherRole)
+    }
+    expect(REMITTANCE_ACCOUNTING_NAV_ROLES).toEqual(['admin', 'accountant'])
+    expect(REMITTANCE_PAYROLL_NAV_ROLES).toEqual(['hr'])
+  })
+
+  it('limits the bank account picker to admin and accountant', () => {
+    expect(BANK_ACCOUNT_PICKER_ROLES).toEqual(['admin', 'accountant'])
+    expect(BANK_ACCOUNT_PICKER_ROLES).not.toContain('hr')
   })
 
   it('limits the statutory table routes to admin and hr', () => {

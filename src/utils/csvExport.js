@@ -47,10 +47,9 @@ export function buildCsvFileName(reportSlug, dateLabel) {
   return `${reportSlug}-${dateLabel}.csv`
 }
 
-export function downloadCsvFile(fileName, csvText) {
-  if (typeof fileName !== 'string' || fileName === '' || typeof csvText !== 'string' || csvText === '') return
-  const csvBlob = new Blob([CSV_BOM, csvText], { type: CSV_MIME_TYPE })
-  const downloadUrl = URL.createObjectURL(csvBlob)
+export function downloadBlobFile(fileName, fileBlob) {
+  if (typeof fileName !== 'string' || fileName === '' || !(fileBlob instanceof Blob)) return
+  const downloadUrl = URL.createObjectURL(fileBlob)
   const downloadLink = document.createElement('a')
   downloadLink.href = downloadUrl
   downloadLink.download = fileName
@@ -58,4 +57,9 @@ export function downloadCsvFile(fileName, csvText) {
   downloadLink.click()
   downloadLink.remove()
   URL.revokeObjectURL(downloadUrl)
+}
+
+export function downloadCsvFile(fileName, csvText) {
+  if (typeof csvText !== 'string' || csvText === '') return
+  downloadBlobFile(fileName, new Blob([CSV_BOM, csvText], { type: CSV_MIME_TYPE }))
 }

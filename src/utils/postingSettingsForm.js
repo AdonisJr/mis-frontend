@@ -11,6 +11,7 @@ export const POSTING_GROUP_LABELS = Object.freeze({
   revenue: 'Revenue',
   discounts_adjustments: 'Discounts & adjustments',
   cash: 'Cash by payment method',
+  payroll: 'Payroll',
 })
 
 function addGroupIfMissing(groupsByCode, postingMapping) {

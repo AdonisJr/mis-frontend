@@ -32,6 +32,12 @@ describe('groupPostingMappings', () => {
   })
 })
 
+describe('POSTING_GROUP_LABELS', () => {
+  it('labels the payroll group', () => {
+    expect(groupPostingMappings([{ purpose: 'salaries_payable', group: 'payroll' }])[0].label).toBe('Payroll')
+  })
+})
+
 describe('createMappingSelections', () => {
   it('uses id text and blank for unmapped', () => {
     expect(createMappingSelections(MAPPINGS)).toEqual({

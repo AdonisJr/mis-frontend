@@ -12,8 +12,10 @@ import {
   JOURNAL_ENTRY_DETAIL_ROUTE_NAME,
   JOURNAL_ENTRY_EDIT_ROUTE_NAME,
 } from '@/routeNames.js'
+import { ROUTE_ROLES } from '@/routeRoles.js'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { deleteJournalEntry, fetchJournalEntry } from '@/services/journalEntryService.js'
+import { useAuthStore } from '@/stores/authStore.js'
 import { formatTimestampDate } from '@/utils/assessmentDisplay.js'
 import { formatDisplayDate } from '@/utils/dateDisplay.js'
 import { formatLedgerCell } from '@/utils/generalLedgerDisplay.js'
@@ -58,6 +60,7 @@ const DESTRUCTIVE_BUTTON_CLASS =
 
 const route = useRoute()
 const router = useRouter()
+const authStore = useAuthStore()
 const toast = useToast()
 
 const journalEntry = ref(null)
@@ -73,7 +76,13 @@ const statusChip = computed(() => getJournalStatusChip(journalEntry.value?.displ
 const canEdit = computed(() => canEditJournalDraft(journalEntry.value))
 const canReverse = computed(() => canReverseJournalEntry(journalEntry.value))
 const journalLinks = computed(() => buildJournalLinks(journalEntry.value))
-const sourceLink = computed(() => buildSourceLinkTarget(journalEntry.value))
+// a link to a page the user's roles cannot open would only end in a 403
+function buildAllowedSourceLink(shownEntry) {
+  const target = buildSourceLinkTarget(shownEntry)
+  return target !== null && authStore.hasAnyRole(ROUTE_ROLES[target.to.name]) ? target : null
+}
+
+const sourceLink = computed(() => buildAllowedSourceLink(journalEntry.value))
 const serverTotals = computed(() => buildServerTotals(journalEntry.value))
 const deleteMessage = computed(() => buildDeleteDraftMessage(journalEntry.value))
 const infoRows = computed(() => {
