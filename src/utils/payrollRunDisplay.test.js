@@ -13,6 +13,7 @@ import {
   buildRunAuditItems,
   buildRunInfoItems,
   formatRunNumber,
+  formatRunTypeText,
   formatRunPeriod,
   getRunStatusChip,
   readRunActions,
@@ -245,6 +246,20 @@ describe('payments', () => {
     })
     expect(paymentRows[1]).toMatchObject({ scopeText: '1 employee', referenceText: 'REF', recordedByName: '—' })
     expect(buildPaymentRows(undefined)).toEqual([])
+  })
+
+  it('adds the purpose and the 13th-month percent to the type text', () => {
+    expect(formatRunTypeText({ type: 'off_cycle', purpose: null })).toBe('Off-cycle')
+    expect(formatRunTypeText({ type: 'off_cycle', purpose: 'thirteenth_month', thirteenth_month_percent: 50 })).toBe('Off-cycle · 13th month (50%)')
+    expect(formatRunTypeText({ type: 'off_cycle', purpose: 'thirteenth_month', thirteenth_month_percent: null })).toBe('Off-cycle · 13th month')
+    expect(formatRunTypeText({ type: 'off_cycle', purpose: 'final_pay' })).toBe('Off-cycle · Final pay')
+    expect(formatRunTypeText({ type: 'off_cycle', purpose: 'annualization' })).toBe('Off-cycle · Annualization')
+  })
+
+  it('shows an unknown purpose as raw text and carries it into the run row', () => {
+    expect(formatRunTypeText({ type: 'off_cycle', purpose: 'severance' })).toBe('Off-cycle · severance')
+    const [runRow] = buildPayrollRunRows([buildRun({ type: 'off_cycle', pay_period: null, purpose: 'final_pay' })])
+    expect(runRow.typeText).toBe('Off-cycle · Final pay')
   })
 
   it('names the bank file after the run number', () => {

@@ -11,6 +11,7 @@ const LIMIT_HINT = 'Leave blank for balance-based leave.'
 const FLAG_FIELDS = Object.freeze([
   { key: 'is_half_day_allowed', label: 'Half days allowed' },
   { key: 'requires_confirmation', label: 'HR confirms eligibility per request' },
+  { key: 'is_cash_convertible', label: 'Convertible to cash at separation' },
 ])
 const INPUT_CLASS =
   'w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1 disabled:bg-page'

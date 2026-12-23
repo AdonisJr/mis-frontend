@@ -33,6 +33,7 @@ export const LEAVE_ENTRY_TYPE_LABELS = Object.freeze({
   adjustment: 'Adjustment',
   request_debit: 'Leave taken',
   cancel_credit: 'Cancelled leave returned',
+  cash_conversion: 'Converted to cash',
 })
 
 function buildNumberFields(balance) {

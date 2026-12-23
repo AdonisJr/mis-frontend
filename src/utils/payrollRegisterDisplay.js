@@ -6,7 +6,7 @@ import {
   formatRunNumber,
   formatRunPeriod,
   getRunStatusChip,
-  getRunTypeLabel,
+  formatRunTypeText,
 } from '@/utils/payrollRunDisplay.js'
 import { buildPrintItem } from '@/utils/reportDisplay.js'
 
@@ -106,7 +106,7 @@ export function buildRegisterPrintItems(register) {
   if (!run) return []
   return [
     buildPrintItem('Run no.', formatRunNumber(run)),
-    buildPrintItem('Type', getRunTypeLabel(run.type)),
+    buildPrintItem('Type', formatRunTypeText(run)),
     buildPrintItem('Period', formatRunPeriod(run)),
     buildPrintItem('Pay date', formatDisplayDate(run.pay_date)),
     buildPrintItem('Status', getRunStatusChip(run.status).label),

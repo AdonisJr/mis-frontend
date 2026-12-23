@@ -18,6 +18,16 @@ export const PAYROLL_RUN_TYPE_OPTIONS = freezeEntries([
   { value: RUN_TYPE_OFF_CYCLE, label: 'Off-cycle' },
 ])
 
+// mirrors be PayrollRun::PURPOSES
+export const RUN_PURPOSE_THIRTEENTH_MONTH = 'thirteenth_month'
+export const RUN_PURPOSE_ANNUALIZATION = 'annualization'
+export const RUN_PURPOSE_FINAL_PAY = 'final_pay'
+export const PAYROLL_RUN_PURPOSE_OPTIONS = freezeEntries([
+  { value: RUN_PURPOSE_THIRTEENTH_MONTH, label: '13th month' },
+  { value: RUN_PURPOSE_ANNUALIZATION, label: 'Annualization' },
+  { value: RUN_PURPOSE_FINAL_PAY, label: 'Final pay' },
+])
+
 // mirrors be PayrollRun statuses
 export const RUN_STATUS_DRAFT = 'draft'
 export const RUN_STATUS_COMPUTED = 'computed'
@@ -104,13 +114,25 @@ export function getRunTypeLabel(type) {
   return PAYROLL_RUN_TYPE_OPTIONS.find((option) => option.value === type)?.label ?? NO_VALUE_LABEL
 }
 
+function formatPurposeText(run) {
+  const purposeLabel = PAYROLL_RUN_PURPOSE_OPTIONS.find((option) => option.value === run.purpose)?.label ?? run.purpose
+  const isPercentShown = run.purpose === RUN_PURPOSE_THIRTEENTH_MONTH && Number.isInteger(run.thirteenth_month_percent)
+  return isPercentShown ? `${purposeLabel} (${run.thirteenth_month_percent}%)` : purposeLabel
+}
+
+export function formatRunTypeText(run) {
+  const typeLabel = getRunTypeLabel(run?.type)
+  if (typeof run?.purpose !== 'string' || run.purpose === '') return typeLabel
+  return typeLabel + AUDIT_SEPARATOR + formatPurposeText(run)
+}
+
 function buildRunRow(run) {
   const isComputed = isComputedOnce(run)
   return {
     key: `run-${run.id}`,
     id: run.id,
     numberText: formatRunNumber(run),
-    typeText: getRunTypeLabel(run.type),
+    typeText: formatRunTypeText(run),
     periodText: formatRunPeriod(run),
     payDateText: formatDisplayDate(run.pay_date),
     employeeCountText: isComputed ? String(run.totals?.employee_count) : NO_VALUE_LABEL,

@@ -146,6 +146,13 @@ describe('leaveTypeForm', () => {
     expect(findLeaveTypeFormErrors(buildForm({ max_days_per_request: '' }), { ...unlimitedType, is_used: false })).toEqual({})
   })
 
+  it('carries the cash-convertible flag as a boolean', () => {
+    expect(createEmptyLeaveTypeForm().is_cash_convertible).toBe(false)
+    expect(buildFormFromLeaveType({ code: 'SIL', is_cash_convertible: true }).is_cash_convertible).toBe(true)
+    expect(buildFormFromLeaveType({ code: 'SIL' }).is_cash_convertible).toBe(false)
+    expect(buildLeaveTypePayload(buildForm({ is_cash_convertible: true })).is_cash_convertible).toBe(true)
+  })
+
   it('builds the exact payload with nulls', () => {
     expect(buildLeaveTypePayload(buildForm())).toEqual({
       code: 'SIL',
@@ -153,6 +160,7 @@ describe('leaveTypeForm', () => {
       is_paid: true,
       is_half_day_allowed: false,
       requires_confirmation: false,
+      is_cash_convertible: false,
       eligible_sex: null,
       eligible_employment_types: null,
       min_service_months: 0,
