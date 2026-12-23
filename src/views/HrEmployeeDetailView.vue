@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
-import { Link2, Nfc, Pencil, Trash2, Unlink2, UserMinus } from '@lucide/vue'
+import { HandCoins, Link2, Nfc, Pencil, Printer, Trash2, Unlink2, UserMinus } from '@lucide/vue'
 import HrEmployeeDetailFields from '@/components/HrEmployeeDetailFields.vue'
 import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
 import SkeletonPanel from '@/components/SkeletonPanel.vue'
@@ -24,7 +24,7 @@ import EmployeeSeparateModalView from '@/views/EmployeeSeparateModalView.vue'
 import EmployeeWorkSchedulePanelView from '@/views/EmployeeWorkSchedulePanelView.vue'
 import HrEmployeeFormModalView from '@/views/HrEmployeeFormModalView.vue'
 import RfidAssignModalView from '@/views/RfidAssignModalView.vue'
-import { EMPLOYEES_ROUTE_NAME } from '@/routeNames.js'
+import { CERTIFICATE_OF_EMPLOYMENT_ROUTE_NAME, EMPLOYEES_ROUTE_NAME, FINAL_PAY_DETAIL_ROUTE_NAME } from '@/routeNames.js'
 import { fetchEmployeeDocumentFile } from '@/services/employeeDocumentService.js'
 import { fetchEmploymentContractFile } from '@/services/employmentContractService.js'
 import { deleteHrEmployee, fetchHrEmployee, unlinkEmployeeUser } from '@/services/hrEmployeeService.js'
@@ -312,6 +312,23 @@ watch(
                 Delete
               </button>
             </template>
+            <RouterLink
+              :to="{ name: CERTIFICATE_OF_EMPLOYMENT_ROUTE_NAME, params: { employeeId: String(employee.id) } }"
+              :class="SECONDARY_BUTTON_CLASS"
+              class="text-ink"
+            >
+              <Printer :size="16" aria-hidden="true" />
+              Certificate of employment
+            </RouterLink>
+            <RouterLink
+              v-if="isSeparated"
+              :to="{ name: FINAL_PAY_DETAIL_ROUTE_NAME, params: { employeeId: String(employee.id) } }"
+              :class="SECONDARY_BUTTON_CLASS"
+              class="text-ink"
+            >
+              <HandCoins :size="16" aria-hidden="true" />
+              Final pay
+            </RouterLink>
             <button v-if="employee.rfid" type="button" :class="SECONDARY_BUTTON_CLASS" class="text-danger" @click="cardAction = RFID_ACTION_UNASSIGN">
               <Nfc :size="16" aria-hidden="true" />
               Remove card

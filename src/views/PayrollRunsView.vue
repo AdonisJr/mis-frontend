@@ -100,6 +100,7 @@ onMounted(loadPayrollRuns)
     <PayrollRunFilterBar
       :status="filters.status"
       :type="filters.type"
+      :purpose="filters.purpose"
       :date-from="filters.dateFrom"
       :date-to="filters.dateTo"
       @update:filter="changeFilter"

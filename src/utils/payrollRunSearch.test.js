@@ -3,7 +3,7 @@ import { applyPayrollRunFilterChange, buildPayrollRunParams, createPayrollRunFil
 
 describe('payroll run search', () => {
   it('starts empty on page 1 and sends only the page', () => {
-    expect(createPayrollRunFilters()).toEqual({ status: '', type: '', dateFrom: '', dateTo: '', page: 1 })
+    expect(createPayrollRunFilters()).toEqual({ status: '', type: '', purpose: '', dateFrom: '', dateTo: '', page: 1 })
     expect(buildPayrollRunParams(createPayrollRunFilters())).toEqual({ page: 1 })
   })
 
@@ -11,6 +11,11 @@ describe('payroll run search', () => {
     expect(
       buildPayrollRunParams({ status: 'computed', type: 'off_cycle', dateFrom: '2031-03-01', dateTo: '2031-03-31', page: 3 }),
     ).toEqual({ page: 3, status: 'computed', type: 'off_cycle', date_from: '2031-03-01', date_to: '2031-03-31' })
+  })
+
+  it('sends the purpose only for a known value', () => {
+    expect(buildPayrollRunParams({ ...createPayrollRunFilters(), purpose: 'final_pay' })).toEqual({ page: 1, purpose: 'final_pay' })
+    expect(buildPayrollRunParams({ ...createPayrollRunFilters(), purpose: 'bonus' })).toEqual({ page: 1 })
   })
 
   it('drops an unknown option and an unreal date', () => {

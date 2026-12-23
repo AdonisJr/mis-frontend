@@ -48,7 +48,7 @@ import {
   buildRunInfoItems,
   formatRunNumber,
   getRunStatusChip,
-  getRunTypeLabel,
+  formatRunTypeText,
   readRunActions,
 } from '@/utils/payrollRunDisplay.js'
 import { buildRunTotalItems } from '@/utils/payrollTotals.js'
@@ -128,7 +128,7 @@ const isPreparerNoticeShown = computed(
   () => run.value?.status === RUN_STATUS_COMPUTED && run.value.is_preparer === true && authStore.hasAnyRole(PAYROLL_APPROVER_ROLES),
 )
 const statusChip = computed(() => getRunStatusChip(run.value?.status))
-const typeText = computed(() => getRunTypeLabel(run.value?.type))
+const typeText = computed(() => formatRunTypeText(run.value))
 const numberText = computed(() => formatRunNumber(run.value))
 const computeLabel = computed(() => (run.value?.status === RUN_STATUS_DRAFT ? 'Compute' : 'Recompute'))
 const infoItems = computed(() => buildRunInfoItems(run.value))

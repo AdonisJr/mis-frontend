@@ -85,6 +85,11 @@ import {
   PAYROLL_RUNS_ROUTE_NAME,
   PAYROLL_RUN_DETAIL_ROUTE_NAME,
   PAYROLL_REGISTER_ROUTE_NAME,
+  THIRTEENTH_MONTH_ROUTE_NAME,
+  ANNUALIZATION_ROUTE_NAME,
+  FINAL_PAYS_ROUTE_NAME,
+  FINAL_PAY_DETAIL_ROUTE_NAME,
+  CERTIFICATE_OF_EMPLOYMENT_ROUTE_NAME,
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
@@ -347,6 +352,16 @@ describe('ROUTE_ROLES', () => {
 
   it('limits the pay setup routes to admin and hr', () => {
     for (const routeName of [PAY_SCHEDULES_ROUTE_NAME, PAY_ITEM_TYPES_ROUTE_NAME]) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
+  })
+
+  it('limits the year-end payroll routes to admin and hr', () => {
+    const yearEndRouteNames = [THIRTEENTH_MONTH_ROUTE_NAME, ANNUALIZATION_ROUTE_NAME, FINAL_PAYS_ROUTE_NAME, FINAL_PAY_DETAIL_ROUTE_NAME, CERTIFICATE_OF_EMPLOYMENT_ROUTE_NAME]
+    for (const routeName of yearEndRouteNames) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
       for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
         expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)

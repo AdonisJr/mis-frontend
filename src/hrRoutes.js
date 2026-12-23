@@ -22,6 +22,11 @@ import {
   PAYROLL_RUNS_ROUTE_NAME,
   PAYROLL_RUN_DETAIL_ROUTE_NAME,
   PAYROLL_REGISTER_ROUTE_NAME,
+  THIRTEENTH_MONTH_ROUTE_NAME,
+  ANNUALIZATION_ROUTE_NAME,
+  FINAL_PAYS_ROUTE_NAME,
+  FINAL_PAY_DETAIL_ROUTE_NAME,
+  CERTIFICATE_OF_EMPLOYMENT_ROUTE_NAME,
 } from '@/routeNames.js'
 import { ROUTE_ROLES } from '@/routeRoles.js'
 
@@ -140,6 +145,36 @@ export const HR_ROUTES = [
     name: PAYROLL_REGISTER_ROUTE_NAME,
     component: () => import('@/views/PayrollRegisterView.vue'),
     meta: { roles: ROUTE_ROLES[PAYROLL_REGISTER_ROUTE_NAME], title: 'Payroll register', isPrintable: true },
+  },
+  {
+    path: 'payroll/thirteenth-month',
+    name: THIRTEENTH_MONTH_ROUTE_NAME,
+    component: () => import('@/views/ThirteenthMonthView.vue'),
+    meta: { roles: ROUTE_ROLES[THIRTEENTH_MONTH_ROUTE_NAME], title: '13th month' },
+  },
+  {
+    path: 'payroll/annualization',
+    name: ANNUALIZATION_ROUTE_NAME,
+    component: () => import('@/views/AnnualizationView.vue'),
+    meta: { roles: ROUTE_ROLES[ANNUALIZATION_ROUTE_NAME], title: 'Annualization' },
+  },
+  {
+    path: 'payroll/final-pay',
+    name: FINAL_PAYS_ROUTE_NAME,
+    component: () => import('@/views/FinalPaysView.vue'),
+    meta: { roles: ROUTE_ROLES[FINAL_PAYS_ROUTE_NAME], title: 'Final pay' },
+  },
+  {
+    path: 'payroll/final-pay/:employeeId(\\d+)',
+    name: FINAL_PAY_DETAIL_ROUTE_NAME,
+    component: () => import('@/views/FinalPayDetailView.vue'),
+    meta: { roles: ROUTE_ROLES[FINAL_PAY_DETAIL_ROUTE_NAME], title: 'Final pay' },
+  },
+  {
+    path: 'employees/:employeeId(\\d+)/certificate-of-employment',
+    name: CERTIFICATE_OF_EMPLOYMENT_ROUTE_NAME,
+    component: () => import('@/views/CertificateOfEmploymentView.vue'),
+    meta: { roles: ROUTE_ROLES[CERTIFICATE_OF_EMPLOYMENT_ROUTE_NAME], title: 'Certificate of employment', isPrintable: true },
   },
   {
     path: 'payroll/statutory-tables',

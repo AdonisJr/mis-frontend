@@ -38,6 +38,9 @@ import {
   PAY_SCHEDULES_ROUTE_NAME,
   PAY_ITEM_TYPES_ROUTE_NAME,
   PAYROLL_RUNS_ROUTE_NAME,
+  THIRTEENTH_MONTH_ROUTE_NAME,
+  ANNUALIZATION_ROUTE_NAME,
+  FINAL_PAYS_ROUTE_NAME,
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
@@ -196,6 +199,9 @@ describe('listVisibleNavItems', () => {
       LEAVE_TYPES_ROUTE_NAME,
       LEAVE_CALENDAR_ROUTE_NAME,
       PAYROLL_RUNS_ROUTE_NAME,
+      THIRTEENTH_MONTH_ROUTE_NAME,
+      ANNUALIZATION_ROUTE_NAME,
+      FINAL_PAYS_ROUTE_NAME,
       STATUTORY_TABLES_ROUTE_NAME,
       PAY_SCHEDULES_ROUTE_NAME,
       PAY_ITEM_TYPES_ROUTE_NAME,
@@ -248,21 +254,33 @@ describe('listVisibleNavItems', () => {
     const payrollItem = NAV_ITEMS[expiringIndex + 11]
     expect(payrollItem.routeName).toBe(PAYROLL_RUNS_ROUTE_NAME)
     expect(payrollItem.group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 12].routeName).toBe(STATUTORY_TABLES_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 12].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 13].routeName).toBe(PAY_SCHEDULES_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 13].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 14].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 14].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 15].routeName).toBe(REMITTANCE_DUE_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 15].routeName).toBe(STATUTORY_TABLES_ROUTE_NAME)
     expect(NAV_ITEMS[expiringIndex + 15].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 16].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 16].routeName).toBe(PAY_SCHEDULES_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 16].group).toBe('Payroll')
+    expect(NAV_ITEMS[expiringIndex + 17].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 17].group).toBe('Payroll')
+    expect(NAV_ITEMS[expiringIndex + 18].routeName).toBe(REMITTANCE_DUE_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 18].group).toBe('Payroll')
+    expect(NAV_ITEMS[expiringIndex + 19].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
     const payrollRouteNames = [PAYROLL_RUNS_ROUTE_NAME, STATUTORY_TABLES_ROUTE_NAME, PAY_SCHEDULES_ROUTE_NAME, PAY_ITEM_TYPES_ROUTE_NAME]
     for (const payrollRole of ['admin', 'hr']) {
       for (const routeName of payrollRouteNames) expect(listRouteNames([payrollRole])).toContain(routeName)
     }
     for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
       for (const routeName of payrollRouteNames) expect(listRouteNames([otherRole])).not.toContain(routeName)
+    }
+  })
+
+  it('13th month, Annualization and Final pay sit right after Payroll runs, for admin and hr only', () => {
+    const runsIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === PAYROLL_RUNS_ROUTE_NAME)
+    const yearEndItems = NAV_ITEMS.slice(runsIndex + 1, runsIndex + 4)
+    expect(yearEndItems.map((navItem) => navItem.routeName)).toEqual([THIRTEENTH_MONTH_ROUTE_NAME, ANNUALIZATION_ROUTE_NAME, FINAL_PAYS_ROUTE_NAME])
+    expect(yearEndItems.map((navItem) => navItem.label)).toEqual(['13th month', 'Annualization', 'Final pay'])
+    expect(yearEndItems.every((navItem) => navItem.group === 'Payroll')).toBe(true)
+    for (const routeName of yearEndItems.map((navItem) => navItem.routeName)) {
+      for (const payrollRole of ['admin', 'hr']) expect(listRouteNames([payrollRole])).toContain(routeName)
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) expect(listRouteNames([otherRole])).not.toContain(routeName)
     }
   })
 
