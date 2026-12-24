@@ -12,6 +12,14 @@ import {
   DISBURSEMENT_VOUCHERS_ROUTE_NAME,
   CHECK_REGISTER_ROUTE_NAME,
   REMITTANCE_DUE_ROUTE_NAME,
+  SSS_CONTRIBUTION_LIST_ROUTE_NAME,
+  PHILHEALTH_REMITTANCE_ROUTE_NAME,
+  PAGIBIG_CONTRIBUTIONS_ROUTE_NAME,
+  LOAN_REMITTANCE_ROUTE_NAME,
+  BIR_1601C_ROUTE_NAME,
+  BIR_2316_ROUTE_NAME,
+  ALPHALIST_ROUTE_NAME,
+  EMPLOYER_PROFILE_ROUTE_NAME,
   ACCOUNTING_PERIODS_ROUTE_NAME,
   CLASS_SCHEDULES_ROUTE_NAME,
   CLOSEOUTS_ROUTE_NAME,
@@ -59,6 +67,20 @@ import {
   INCOME_STATEMENT_ROUTE_NAME,
   TRIAL_BALANCE_ROUTE_NAME,
 } from '@/routeNames.js'
+
+const GOVERNMENT_REPORT_NAV_NAMES = [
+  SSS_CONTRIBUTION_LIST_ROUTE_NAME,
+  PHILHEALTH_REMITTANCE_ROUTE_NAME,
+  PAGIBIG_CONTRIBUTIONS_ROUTE_NAME,
+  LOAN_REMITTANCE_ROUTE_NAME,
+  BIR_1601C_ROUTE_NAME,
+  BIR_2316_ROUTE_NAME,
+  ALPHALIST_ROUTE_NAME,
+  EMPLOYER_PROFILE_ROUTE_NAME,
+]
+const ACCOUNTANT_GOVERNMENT_NAMES = GOVERNMENT_REPORT_NAV_NAMES.filter(
+  (routeName) => routeName !== BIR_2316_ROUTE_NAME && routeName !== EMPLOYER_PROFILE_ROUTE_NAME,
+)
 
 const REPORT_ROUTE_NAMES = [
   TRIAL_BALANCE_ROUTE_NAME,
@@ -206,6 +228,7 @@ describe('listVisibleNavItems', () => {
       PAY_SCHEDULES_ROUTE_NAME,
       PAY_ITEM_TYPES_ROUTE_NAME,
       REMITTANCE_DUE_ROUTE_NAME,
+      ...GOVERNMENT_REPORT_NAV_NAMES.filter((routeName) => routeName !== EMPLOYER_PROFILE_ROUTE_NAME),
     ])
   })
 
@@ -284,8 +307,9 @@ describe('listVisibleNavItems', () => {
     }
   })
 
-  it('ends with the Accounting block after Payment holds', () => {
-    const accountingItems = NAV_ITEMS.slice(-17)
+  it('puts the Accounting block after Payment holds', () => {
+    const periodsIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === ACCOUNTING_PERIODS_ROUTE_NAME)
+    const accountingItems = NAV_ITEMS.slice(periodsIndex - 16, periodsIndex + 1)
     expect(accountingItems.map((navItem) => navItem.routeName)).toEqual([
       CHART_OF_ACCOUNTS_ROUTE_NAME,
       JOURNAL_ENTRIES_ROUTE_NAME,
@@ -306,7 +330,25 @@ describe('listVisibleNavItems', () => {
       ACCOUNTING_PERIODS_ROUTE_NAME,
     ])
     expect(accountingItems.every((navItem) => navItem.group === 'Accounting')).toBe(true)
-    expect(NAV_ITEMS[NAV_ITEMS.length - 18].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
+    expect(NAV_ITEMS[periodsIndex - 17].routeName).toBe(PAYMENT_HOLDS_ROUTE_NAME)
+  })
+
+  it('ends with the Government reports group after Periods', () => {
+    const governmentItems = NAV_ITEMS.slice(-8)
+    expect(governmentItems.map((navItem) => navItem.routeName)).toEqual(GOVERNMENT_REPORT_NAV_NAMES)
+    expect(governmentItems.every((navItem) => navItem.group === 'Government reports')).toBe(true)
+  })
+
+  it('shows BIR 2316 to admin and hr only and Employer profile to admin only', () => {
+    expect(listRouteNames(['accountant'])).not.toContain(BIR_2316_ROUTE_NAME)
+    expect(listRouteNames(['accountant'])).not.toContain(EMPLOYER_PROFILE_ROUTE_NAME)
+    expect(listRouteNames(['hr'])).toContain(BIR_2316_ROUTE_NAME)
+    expect(listRouteNames(['hr'])).not.toContain(EMPLOYER_PROFILE_ROUTE_NAME)
+    expect(listRouteNames(['admin'])).toContain(BIR_2316_ROUTE_NAME)
+    expect(listRouteNames(['admin'])).toContain(EMPLOYER_PROFILE_ROUTE_NAME)
+    for (const otherRole of ['registrar', 'cashier', 'teacher']) {
+      for (const routeName of GOVERNMENT_REPORT_NAV_NAMES) expect(listRouteNames([otherRole])).not.toContain(routeName)
+    }
   })
 
   it('shows Journal entries and General ledger to admin and accountant only', () => {
@@ -403,6 +445,7 @@ describe('listVisibleNavItems', () => {
       CHECK_REGISTER_ROUTE_NAME,
       REMITTANCE_DUE_ROUTE_NAME,
       ACCOUNTING_PERIODS_ROUTE_NAME,
+      ...ACCOUNTANT_GOVERNMENT_NAMES,
     ])
     expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual([
       'Dashboard',
@@ -427,6 +470,13 @@ describe('listVisibleNavItems', () => {
       'CheckRegister',
       'RemittanceDue',
       'AccountingPeriods',
+      'heading-Government reports',
+      'SssContributionList',
+      'PhilhealthRemittance',
+      'PagibigContributions',
+      'LoanRemittance',
+      'Bir1601c',
+      'Alphalist',
     ])
   })
 

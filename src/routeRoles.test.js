@@ -12,6 +12,7 @@ import {
   REMITTANCE_ACCOUNTING_NAV_ROLES,
   REMITTANCE_PAYROLL_NAV_ROLES,
   PERIOD_ADMIN_ROLES,
+  EMPLOYER_PROFILE_ROLES,
   ROUTE_ROLES,
 } from '@/routeRoles.js'
 import { ACCOUNTANT_ROLE, EMPLOYEE_ROLES, TEACHER_ROLE } from '@/utils/roleAccess.js'
@@ -40,6 +41,15 @@ import {
   DISBURSEMENT_VOUCHER_EDIT_ROUTE_NAME,
   CHECK_REGISTER_ROUTE_NAME,
   REMITTANCE_DUE_ROUTE_NAME,
+  SSS_CONTRIBUTION_LIST_ROUTE_NAME,
+  PHILHEALTH_REMITTANCE_ROUTE_NAME,
+  PAGIBIG_CONTRIBUTIONS_ROUTE_NAME,
+  LOAN_REMITTANCE_ROUTE_NAME,
+  BIR_1601C_ROUTE_NAME,
+  BIR_2316_ROUTE_NAME,
+  BIR_2316_BATCH_ROUTE_NAME,
+  ALPHALIST_ROUTE_NAME,
+  EMPLOYER_PROFILE_ROUTE_NAME,
   ACCOUNTING_PERIODS_ROUTE_NAME,
   JOURNAL_ENTRIES_ROUTE_NAME,
   JOURNAL_ENTRY_CREATE_ROUTE_NAME,
@@ -145,11 +155,20 @@ const REPORT_ROUTES = [
   BALANCE_SHEET_ROUTE_NAME,
   AR_AGING_ROUTE_NAME,
 ]
+const GOVERNMENT_REPORT_ACCOUNTANT_ROUTES = [
+  SSS_CONTRIBUTION_LIST_ROUTE_NAME,
+  PHILHEALTH_REMITTANCE_ROUTE_NAME,
+  PAGIBIG_CONTRIBUTIONS_ROUTE_NAME,
+  LOAN_REMITTANCE_ROUTE_NAME,
+  BIR_1601C_ROUTE_NAME,
+  ALPHALIST_ROUTE_NAME,
+]
 const ACCOUNTANT_ROUTES = [
   ROOT_ROUTE_NAME,
   DASHBOARD_ROUTE_NAME,
   NOT_FOUND_ROUTE_NAME,
   REMITTANCE_DUE_ROUTE_NAME,
+  ...GOVERNMENT_REPORT_ACCOUNTANT_ROUTES,
   ...ACCOUNTING_ROUTES,
   ...BILLING_READ_ROUTES,
 ]
@@ -302,6 +321,25 @@ describe('ROUTE_ROLES', () => {
     }
     expect(REMITTANCE_ACCOUNTING_NAV_ROLES).toEqual(['admin', 'accountant'])
     expect(REMITTANCE_PAYROLL_NAV_ROLES).toEqual(['hr'])
+  })
+
+  it('gives the government reports to admin, accountant and hr, the 2316 pages to admin and hr, and the employer profile to admin', () => {
+    const twoThreeOneSixRoutes = [BIR_2316_ROUTE_NAME, BIR_2316_BATCH_ROUTE_NAME]
+    for (const routeName of GOVERNMENT_REPORT_ACCOUNTANT_ROUTES) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'accountant', 'hr'])
+    }
+    for (const routeName of twoThreeOneSixRoutes) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+    }
+    expect(ROUTE_ROLES[EMPLOYER_PROFILE_ROUTE_NAME]).toEqual(['admin'])
+    expect(EMPLOYER_PROFILE_ROLES).toEqual(['admin'])
+    const governmentRoutes = [...GOVERNMENT_REPORT_ACCOUNTANT_ROUTES, ...twoThreeOneSixRoutes, EMPLOYER_PROFILE_ROUTE_NAME]
+    expect(governmentRoutes).toHaveLength(9)
+    for (const routeName of governmentRoutes) {
+      for (const otherRole of ['registrar', 'cashier', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
   })
 
   it('limits the bank account picker to admin and accountant', () => {

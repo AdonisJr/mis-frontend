@@ -1,13 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import http from '@/services/http.js'
 import {
+  fetchAlphalist,
   fetchArAging,
+  fetchBir1601c,
+  fetchBir2316,
   fetchBalanceSheet,
   fetchCheckRegister,
   fetchGovernmentReceivables,
   fetchIncomeStatement,
+  fetchLoanRemittance,
   fetchMissingRequirements,
+  fetchPagibigContributions,
+  fetchPhilhealthRemittance,
   fetchRemittanceDue,
+  fetchSssContributionList,
   fetchTrialBalance,
 } from '@/services/reportService.js'
 
@@ -44,6 +51,33 @@ const REPORT_CASES = [
     path: '/reports/missing-requirements',
     params: { school_year_id: 2, term_id: 5, requirement_type_id: 9 },
   },
+  {
+    name: 'fetchSssContributionList',
+    fetchReport: fetchSssContributionList,
+    path: '/reports/sss-contribution-list',
+    params: { year: 2030, month: 9 },
+  },
+  {
+    name: 'fetchPhilhealthRemittance',
+    fetchReport: fetchPhilhealthRemittance,
+    path: '/reports/philhealth-remittance',
+    params: { year: 2030, month: 9 },
+  },
+  {
+    name: 'fetchPagibigContributions',
+    fetchReport: fetchPagibigContributions,
+    path: '/reports/pagibig-contributions',
+    params: { year: 2030, month: 9 },
+  },
+  {
+    name: 'fetchLoanRemittance',
+    fetchReport: fetchLoanRemittance,
+    path: '/reports/loan-remittance',
+    params: { year: 2030, month: 9, agency: 'sss' },
+  },
+  { name: 'fetchBir1601c', fetchReport: fetchBir1601c, path: '/reports/bir-1601c', params: { year: 2030, month: 9 } },
+  { name: 'fetchBir2316', fetchReport: fetchBir2316, path: '/reports/bir-2316', params: { year: 2030, employee_ids: [4] } },
+  { name: 'fetchAlphalist', fetchReport: fetchAlphalist, path: '/reports/alphalist', params: { year: 2030 } },
 ]
 
 beforeEach(() => {

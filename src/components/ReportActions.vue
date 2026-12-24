@@ -6,6 +6,7 @@ const SECONDARY_BUTTON_CLASS =
 
 defineProps({
   isDisabled: { type: Boolean, default: false },
+  isCsvDisabled: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['print', 'download-csv'])
@@ -17,7 +18,7 @@ const emit = defineEmits(['print', 'download-csv'])
       <Printer :size="16" aria-hidden="true" />
       Print
     </button>
-    <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isDisabled" @click="emit('download-csv')">
+    <button type="button" :class="SECONDARY_BUTTON_CLASS" :disabled="isDisabled || isCsvDisabled" @click="emit('download-csv')">
       <Download :size="16" aria-hidden="true" />
       Download CSV
     </button>

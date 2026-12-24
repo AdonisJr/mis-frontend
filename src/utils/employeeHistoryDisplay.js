@@ -13,6 +13,7 @@ export const AUDIT_ACTION_LABELS = Object.freeze({
   bank_file_export: 'Bank file export',
   payslip_download: 'Downloaded payslip',
   payslip_email: 'Emailed payslip',
+  government_report: 'Government report',
 })
 
 const FIELD_SEPARATOR = ', '
