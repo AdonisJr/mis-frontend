@@ -79,6 +79,12 @@ import {
   EMPLOYEES_ROUTE_NAME,
   EMPLOYEE_DETAIL_ROUTE_NAME,
   EXPIRING_CONTRACTS_ROUTE_NAME,
+  JOB_OPENINGS_ROUTE_NAME,
+  JOB_OPENING_DETAIL_ROUTE_NAME,
+  APPLICANTS_ROUTE_NAME,
+  APPLICANT_DETAIL_ROUTE_NAME,
+  ONBOARDING_CHECKLISTS_ROUTE_NAME,
+  ONBOARDING_TEMPLATES_ROUTE_NAME,
   DTR_ROUTE_NAME,
   TIME_CORRECTIONS_ROUTE_NAME,
   OVERTIME_REQUESTS_ROUTE_NAME,
@@ -354,6 +360,23 @@ describe('ROUTE_ROLES', () => {
     expect(HR_ROLES).toEqual(['admin', 'hr'])
     for (const routeName of hrRouteNames) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+    }
+  })
+
+  it('limits the recruitment and onboarding routes to admin and hr', () => {
+    const recruitmentRouteNames = [
+      JOB_OPENINGS_ROUTE_NAME,
+      JOB_OPENING_DETAIL_ROUTE_NAME,
+      APPLICANTS_ROUTE_NAME,
+      APPLICANT_DETAIL_ROUTE_NAME,
+      ONBOARDING_CHECKLISTS_ROUTE_NAME,
+      ONBOARDING_TEMPLATES_ROUTE_NAME,
+    ]
+    for (const routeName of recruitmentRouteNames) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
     }
   })
 
