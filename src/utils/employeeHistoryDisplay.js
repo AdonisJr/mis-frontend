@@ -14,6 +14,10 @@ export const AUDIT_ACTION_LABELS = Object.freeze({
   payslip_download: 'Downloaded payslip',
   payslip_email: 'Emailed payslip',
   government_report: 'Government report',
+  change_request_filed: 'Change request filed',
+  change_request_approved: 'Change request approved',
+  change_request_rejected: 'Change request rejected',
+  change_request_cancelled: 'Change request cancelled',
 })
 
 const FIELD_SEPARATOR = ', '

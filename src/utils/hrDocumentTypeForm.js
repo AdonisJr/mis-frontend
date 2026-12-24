@@ -10,12 +10,16 @@ function toText(fieldValue) {
 }
 
 export function createEmptyHrDocumentTypeForm() {
-  return { name: '', description: '' }
+  return { name: '', description: '', is_employee_visible: false }
 }
 
 export function buildFormFromHrDocumentType(documentType) {
   if (documentType === null || typeof documentType !== 'object') return createEmptyHrDocumentTypeForm()
-  return { name: documentType.name ?? '', description: documentType.description ?? '' }
+  return {
+    name: documentType.name ?? '',
+    description: documentType.description ?? '',
+    is_employee_visible: documentType.is_employee_visible === true,
+  }
 }
 
 export function findHrDocumentTypeFormErrors(formValues) {
@@ -31,5 +35,9 @@ export function findHrDocumentTypeFormErrors(formValues) {
 
 export function buildHrDocumentTypePayload(formValues) {
   const descriptionText = toText(formValues.description)
-  return { name: toText(formValues.name), description: descriptionText === '' ? null : descriptionText }
+  return {
+    name: toText(formValues.name),
+    description: descriptionText === '' ? null : descriptionText,
+    is_employee_visible: formValues.is_employee_visible === true,
+  }
 }

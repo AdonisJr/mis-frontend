@@ -13,6 +13,7 @@ import {
   REMITTANCE_PAYROLL_NAV_ROLES,
   PERIOD_ADMIN_ROLES,
   EMPLOYER_PROFILE_ROLES,
+  LOGIN_ROLE_GRANTER_ROLES,
   ROUTE_ROLES,
 } from '@/routeRoles.js'
 import { ACCOUNTANT_ROLE, EMPLOYEE_ROLES, TEACHER_ROLE } from '@/utils/roleAccess.js'
@@ -103,10 +104,31 @@ import {
   HR_DOCUMENT_TYPES_ROUTE_NAME,
   POSITIONS_ROUTE_NAME,
   USER_ACCOUNTS_ROUTE_NAME,
+  CHANGE_REQUESTS_ROUTE_NAME,
+  MY_PROFILE_ROUTE_NAME,
+  MY_PAYSLIPS_ROUTE_NAME,
+  MY_LEAVE_ROUTE_NAME,
+  MY_TIME_ROUTE_NAME,
+  MY_DOCUMENTS_ROUTE_NAME,
+  MY_NOTIFICATIONS_ROUTE_NAME,
+  APPROVALS_ROUTE_NAME,
+  CHANGE_PASSWORD_ROUTE_NAME,
 } from '@/routeNames.js'
+
+const SELF_SERVICE_ROUTE_NAMES = [
+  MY_PROFILE_ROUTE_NAME,
+  MY_PAYSLIPS_ROUTE_NAME,
+  MY_LEAVE_ROUTE_NAME,
+  MY_TIME_ROUTE_NAME,
+  MY_DOCUMENTS_ROUTE_NAME,
+  MY_NOTIFICATIONS_ROUTE_NAME,
+  APPROVALS_ROUTE_NAME,
+  CHANGE_PASSWORD_ROUTE_NAME,
+]
 
 const GRADING_ROUTES = [CLASS_RECORD_ROUTE_NAME, REPORT_CARD_ROUTE_NAME, SECTION_REPORT_CARDS_ROUTE_NAME]
 const TEACHER_FRIENDLY_ROUTES = [
+  ...SELF_SERVICE_ROUTE_NAMES,
   ROOT_ROUTE_NAME,
   DASHBOARD_ROUTE_NAME,
   NOT_FOUND_ROUTE_NAME,
@@ -164,6 +186,7 @@ const GOVERNMENT_REPORT_ACCOUNTANT_ROUTES = [
   ALPHALIST_ROUTE_NAME,
 ]
 const ACCOUNTANT_ROUTES = [
+  ...SELF_SERVICE_ROUTE_NAMES,
   ROOT_ROUTE_NAME,
   DASHBOARD_ROUTE_NAME,
   NOT_FOUND_ROUTE_NAME,
@@ -214,6 +237,25 @@ describe('ROUTE_ROLES', () => {
     for (const routeName of otherRouteNames) {
       expect(ROUTE_ROLES[routeName]).not.toContain(TEACHER_ROLE)
     }
+  })
+
+  it('gives the self-service routes to every employee role including employee', () => {
+    for (const routeName of SELF_SERVICE_ROUTE_NAMES) {
+      expect(ROUTE_ROLES[routeName]).toEqual(EMPLOYEE_ROLES)
+      expect(ROUTE_ROLES[routeName]).toContain('employee')
+    }
+  })
+
+  it('keeps the employee role out of every other route', () => {
+    const sharedRouteNames = [ROOT_ROUTE_NAME, DASHBOARD_ROUTE_NAME, NOT_FOUND_ROUTE_NAME, ...SELF_SERVICE_ROUTE_NAMES]
+    const otherRouteNames = Object.keys(ROUTE_ROLES).filter((routeName) => !sharedRouteNames.includes(routeName))
+    for (const routeName of otherRouteNames) {
+      expect(ROUTE_ROLES[routeName]).not.toContain('employee')
+    }
+  })
+
+  it('limits login granting to admin', () => {
+    expect(LOGIN_ROLE_GRANTER_ROLES).toEqual(['admin'])
   })
 
   it('limits the disbursement approver to admin', () => {
@@ -284,6 +326,7 @@ describe('ROUTE_ROLES', () => {
 
   it('limits the HR routes to admin and hr', () => {
     const hrRouteNames = [
+      CHANGE_REQUESTS_ROUTE_NAME,
       EMPLOYEES_ROUTE_NAME,
       EMPLOYEE_DETAIL_ROUTE_NAME,
       DEPARTMENTS_ROUTE_NAME,

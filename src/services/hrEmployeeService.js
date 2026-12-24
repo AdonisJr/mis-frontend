@@ -8,6 +8,7 @@ const SEPARATE_SEGMENT = '/separate'
 const REVEAL_SEGMENT = '/reveal'
 const AUDIT_LOGS_SEGMENT = '/audit-logs'
 const RFID_SEGMENT = '/rfid'
+const LOGIN_SEGMENT = '/login'
 const INVALID_EMPLOYEE_ID_MESSAGE = 'A valid employee id is required.'
 const FIRST_PAGE = 1
 const SECOND_PAGE = 2
@@ -98,5 +99,10 @@ export async function updateEmployeeRfid(employeeId, rfid) {
 
 export async function deleteEmployeeRfid(employeeId) {
   const response = await http.delete(buildEmployeePath(employeeId) + RFID_SEGMENT)
+  return response.data
+}
+
+export async function createEmployeeLogin(employeeId, loginPayload) {
+  const response = await http.post(buildEmployeePath(employeeId) + LOGIN_SEGMENT, loginPayload)
   return response.data
 }

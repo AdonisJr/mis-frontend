@@ -5,6 +5,7 @@ import LeaveRequestFormFields from '@/components/LeaveRequestFormFields.vue'
 import Modal from '@/components/modal/Modal.vue'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { createLeaveRequest, fetchLeaveDayCount } from '@/services/leaveRequestService.js'
+import { createMyLeaveRequest, fetchMyLeaveDayCount } from '@/services/meService.js'
 import { getManilaTodayIso } from '@/utils/attendanceDisplay.js'
 import { toSignedCents } from '@/utils/moneyDisplay.js'
 import { buildDayCountText } from '@/utils/leaveRequestDisplay.js'
@@ -18,6 +19,7 @@ import {
   findLeaveRequestFormErrors,
   isOverRequestLimit,
 } from '@/utils/leaveRequestForm.js'
+import { buildOwnLeavePayload, omitEmployeeId } from '@/utils/selfServiceForm.js'
 
 const FORM_ID = 'leave-request-form'
 const MODAL_TITLE = 'Add leave request'
@@ -37,6 +39,7 @@ const PRIMARY_BUTTON_CLASS =
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
   employeeId: { type: Number, default: null },
+  isSelfService: { type: Boolean, default: false },
   employeeOptions: { type: Array, default: () => [] },
   leaveTypeOptions: { type: Array, default: () => [] },
 })
@@ -57,7 +60,8 @@ const selectedTypeOption = computed(
 )
 const isEmployeeFixed = computed(() => props.employeeId !== null)
 const isPortionShown = computed(() => canPickHalfDay(formValues.value, selectedTypeOption.value))
-const isConfirmationShown = computed(() => selectedTypeOption.value?.requiresConfirmation === true)
+// be lists no HR-only type on /me and forces is_confirmed false, so self mode never asks for a confirmation
+const isConfirmationShown = computed(() => !props.isSelfService && selectedTypeOption.value?.requiresConfirmation === true)
 const dayCountKey = computed(() => JSON.stringify(buildDayCountParams(formValues.value)))
 const dayCountText = computed(() => buildDayCountText(dayCountResponse.value, selectedTypeOption.value))
 const isOverLimit = computed(() => isOverRequestLimit(dayCountResponse.value, selectedTypeOption.value))
@@ -75,12 +79,22 @@ function toastRequestError(error, fallbackMessage) {
   toast.error(error.response?.data?.message ?? fallbackMessage)
 }
 
+function requestDayCount(dayCountParams) {
+  if (props.isSelfService) return fetchMyLeaveDayCount(omitEmployeeId(dayCountParams))
+  return fetchLeaveDayCount(dayCountParams)
+}
+
+function submitRequest(requestPayload) {
+  if (props.isSelfService) return createMyLeaveRequest(buildOwnLeavePayload(requestPayload))
+  return createLeaveRequest(requestPayload)
+}
+
 async function loadDayCount() {
   const dayCountParams = buildDayCountParams(formValues.value)
   if (dayCountParams === null) return
   const requestId = ++dayCountRequestId
   try {
-    const countResponse = await fetchLeaveDayCount(dayCountParams)
+    const countResponse = await requestDayCount(dayCountParams)
     if (requestId === dayCountRequestId) dayCountResponse.value = countResponse
   } catch {
     // the count is advisory: be checks the range again on save
@@ -125,7 +139,7 @@ async function saveLeaveRequest() {
   }
   isSaving.value = true
   try {
-    await createLeaveRequest(buildLeaveRequestPayload(formValues.value))
+    await submitRequest(buildLeaveRequestPayload(formValues.value))
     toast.success(SAVE_SUCCESS_MESSAGE)
     emit('saved')
   } catch (error) {

@@ -6,6 +6,7 @@ export const EMPLOYEE_ROLE_OPTIONS = Object.freeze([
   { value: 'cashier', label: 'Cashier' },
   { value: 'accountant', label: 'Accountant' },
   { value: 'hr', label: 'HR' },
+  { value: 'employee', label: 'Employee' },
   { value: 'teacher', label: 'Teacher' },
 ])
 

@@ -1,9 +1,10 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import OvertimeRequestFormFields from '@/components/OvertimeRequestFormFields.vue'
 import Modal from '@/components/modal/Modal.vue'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
+import { createMyOvertimeRequest } from '@/services/meService.js'
 import { createOvertimeRequest } from '@/services/overtimeRequestService.js'
 import { getManilaTodayIso } from '@/utils/attendanceDisplay.js'
 import {
@@ -11,6 +12,7 @@ import {
   createEmptyOvertimeForm,
   findOvertimeFormErrors,
 } from '@/utils/overtimeRequestForm.js'
+import { omitEmployeeId } from '@/utils/selfServiceForm.js'
 
 const FORM_ID = 'overtime-request-form'
 const MODAL_TITLE = 'Add overtime request'
@@ -28,6 +30,8 @@ const PRIMARY_BUTTON_CLASS =
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
   employeeOptions: { type: Array, default: () => [] },
+  employeeId: { type: Number, default: null },
+  isSelfService: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['close', 'saved'])
@@ -38,6 +42,8 @@ const isSaving = ref(false)
 
 const toast = useToast()
 
+const isEmployeeFixed = computed(() => props.employeeId !== null)
+
 function toastRequestError(error, fallbackMessage) {
   const status = error.response?.status
   // http.js already toasted these (and ended the session on 401)
@@ -46,9 +52,15 @@ function toastRequestError(error, fallbackMessage) {
 }
 
 function resetModal() {
-  formValues.value = createEmptyOvertimeForm(getManilaTodayIso(new Date()))
+  const employeeIdText = props.employeeId === null ? '' : String(props.employeeId)
+  formValues.value = { ...createEmptyOvertimeForm(getManilaTodayIso(new Date())), employee_id: employeeIdText }
   fieldErrors.value = {}
   isSaving.value = false
+}
+
+function submitRequest(requestPayload) {
+  if (props.isSelfService) return createMyOvertimeRequest(omitEmployeeId(requestPayload))
+  return createOvertimeRequest(requestPayload)
 }
 
 function closeModal() {
@@ -73,7 +85,7 @@ async function saveRequest() {
   }
   isSaving.value = true
   try {
-    await createOvertimeRequest(buildOvertimePayload(formValues.value))
+    await submitRequest(buildOvertimePayload(formValues.value))
     toast.success(SAVE_SUCCESS_MESSAGE)
     emit('saved')
   } catch (error) {
@@ -99,6 +111,7 @@ watch(
         :employee-options="employeeOptions"
         :field-errors="fieldErrors"
         :is-disabled="isSaving"
+        :is-employee-fixed="isEmployeeFixed"
       />
     </form>
     <template #footer>

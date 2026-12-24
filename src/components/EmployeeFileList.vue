@@ -17,6 +17,7 @@ defineProps({
   emptyText: { type: String, default: 'No files yet.' },
   isBusy: { type: Boolean, default: false },
   isLoading: { type: Boolean, default: false },
+  canDelete: { type: Boolean, default: true },
 })
 
 const emit = defineEmits(['download', 'delete'])
@@ -53,6 +54,7 @@ function formatDate(isoDate) {
           <span class="hidden sm:inline">Download</span>
         </button>
         <button
+          v-if="canDelete"
           type="button"
           :class="SECONDARY_BUTTON_CLASS"
           class="text-danger"

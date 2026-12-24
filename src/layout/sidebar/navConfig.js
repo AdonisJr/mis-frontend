@@ -1,5 +1,7 @@
 import {
+  BadgeDollarSign,
   BadgePercent,
+  Bell,
   Banknote,
   BookOpen,
   BookCheck,
@@ -17,6 +19,12 @@ import {
   CalendarRange,
   CalendarX,
   Calculator,
+  CircleUser,
+  Clock3,
+  Files,
+  Plane,
+  Stamp,
+  UserPen,
   ClipboardCheck,
   ClipboardList,
   FileBadge,
@@ -73,7 +81,15 @@ import {
   Wallet,
 } from '@lucide/vue'
 import {
+  APPROVALS_ROUTE_NAME,
   ASSESSMENTS_ROUTE_NAME,
+  CHANGE_REQUESTS_ROUTE_NAME,
+  MY_DOCUMENTS_ROUTE_NAME,
+  MY_LEAVE_ROUTE_NAME,
+  MY_NOTIFICATIONS_ROUTE_NAME,
+  MY_PAYSLIPS_ROUTE_NAME,
+  MY_PROFILE_ROUTE_NAME,
+  MY_TIME_ROUTE_NAME,
   ATTENDANCE_RECORDS_ROUTE_NAME,
   ATTENDANCE_TODAY_ROUTE_NAME,
   BANK_DEPOSITS_ROUTE_NAME,
@@ -150,6 +166,7 @@ import {
 import { REMITTANCE_ACCOUNTING_NAV_ROLES, REMITTANCE_PAYROLL_NAV_ROLES, ROUTE_ROLES } from '@/routeRoles.js'
 import { hasAnyAllowedRole } from '@/utils/roleAccess.js'
 
+const ME_GROUP = 'Me'
 const PEOPLE_GROUP = 'People'
 const HR_GROUP = 'HR'
 const TIMEKEEPING_GROUP = 'Timekeeping'
@@ -167,6 +184,13 @@ export const NAV_ROW_ITEM = 'item'
 
 export const NAV_ITEMS = [
   { label: 'Dashboard', group: null, icon: LayoutDashboard, routeName: DASHBOARD_ROUTE_NAME, roles: ROUTE_ROLES[DASHBOARD_ROUTE_NAME] },
+  { label: 'My profile', group: ME_GROUP, icon: CircleUser, routeName: MY_PROFILE_ROUTE_NAME, roles: ROUTE_ROLES[MY_PROFILE_ROUTE_NAME] },
+  { label: 'My payslips', group: ME_GROUP, icon: BadgeDollarSign, routeName: MY_PAYSLIPS_ROUTE_NAME, roles: ROUTE_ROLES[MY_PAYSLIPS_ROUTE_NAME] },
+  { label: 'My leave', group: ME_GROUP, icon: Plane, routeName: MY_LEAVE_ROUTE_NAME, roles: ROUTE_ROLES[MY_LEAVE_ROUTE_NAME] },
+  { label: 'My time', group: ME_GROUP, icon: Clock3, routeName: MY_TIME_ROUTE_NAME, roles: ROUTE_ROLES[MY_TIME_ROUTE_NAME] },
+  { label: 'My documents', group: ME_GROUP, icon: Files, routeName: MY_DOCUMENTS_ROUTE_NAME, roles: ROUTE_ROLES[MY_DOCUMENTS_ROUTE_NAME] },
+  { label: 'Notifications', group: ME_GROUP, icon: Bell, routeName: MY_NOTIFICATIONS_ROUTE_NAME, roles: ROUTE_ROLES[MY_NOTIFICATIONS_ROUTE_NAME] },
+  { label: 'Approvals', group: ME_GROUP, icon: Stamp, routeName: APPROVALS_ROUTE_NAME, roles: ROUTE_ROLES[APPROVALS_ROUTE_NAME], isHeadOnly: true },
   { label: 'Students', group: PEOPLE_GROUP, icon: GraduationCap, routeName: STUDENTS_ROUTE_NAME, roles: ROUTE_ROLES[STUDENTS_ROUTE_NAME] },
   { label: 'Enrollment', group: PEOPLE_GROUP, icon: ClipboardPen, routeName: ENROLLMENT_ROUTE_NAME, roles: ROUTE_ROLES[ENROLLMENT_ROUTE_NAME] },
   { label: 'Missing requirements', group: PEOPLE_GROUP, icon: FileWarning, routeName: MISSING_REQUIREMENTS_ROUTE_NAME, roles: ROUTE_ROLES[MISSING_REQUIREMENTS_ROUTE_NAME] },
@@ -175,6 +199,7 @@ export const NAV_ITEMS = [
   { label: 'RFID Cards', group: PEOPLE_GROUP, icon: IdCard, routeName: RFID_CARDS_ROUTE_NAME, roles: ROUTE_ROLES[RFID_CARDS_ROUTE_NAME] },
   { label: 'Parents', group: PEOPLE_GROUP, icon: UsersRound, routeName: PARENTS_ROUTE_NAME, roles: ROUTE_ROLES[PARENTS_ROUTE_NAME] },
   { label: 'Employees', group: HR_GROUP, icon: BriefcaseBusiness, routeName: EMPLOYEES_ROUTE_NAME, roles: ROUTE_ROLES[EMPLOYEES_ROUTE_NAME] },
+  { label: 'Change requests', group: HR_GROUP, icon: UserPen, routeName: CHANGE_REQUESTS_ROUTE_NAME, roles: ROUTE_ROLES[CHANGE_REQUESTS_ROUTE_NAME] },
   { label: 'Departments', group: HR_GROUP, icon: Building2, routeName: DEPARTMENTS_ROUTE_NAME, roles: ROUTE_ROLES[DEPARTMENTS_ROUTE_NAME] },
   { label: 'Positions', group: HR_GROUP, icon: Network, routeName: POSITIONS_ROUTE_NAME, roles: ROUTE_ROLES[POSITIONS_ROUTE_NAME] },
   { label: 'Document types', group: HR_GROUP, icon: FolderOpen, routeName: HR_DOCUMENT_TYPES_ROUTE_NAME, roles: ROUTE_ROLES[HR_DOCUMENT_TYPES_ROUTE_NAME] },
@@ -251,6 +276,18 @@ export function listVisibleNavItems(navItems, userRoles) {
     seenRouteNames.add(navItem.routeName)
     return true
   })
+}
+
+// the Approvals queue belongs to a department head; be decides who is one and fe only follows is_department_head
+export function hideHeadOnlyItems(navItems, isDepartmentHead) {
+  if (!Array.isArray(navItems)) return []
+  return navItems.filter((navItem) => navItem.isHeadOnly !== true || isDepartmentHead === true)
+}
+
+const ME_ROUTE_NAMES = Object.freeze(NAV_ITEMS.filter((navItem) => navItem.group === ME_GROUP).map((navItem) => navItem.routeName))
+
+export function isMeRouteName(routeName) {
+  return ME_ROUTE_NAMES.includes(routeName)
 }
 
 export function buildNavRows(navItems) {

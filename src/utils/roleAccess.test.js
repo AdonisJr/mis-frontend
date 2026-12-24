@@ -9,7 +9,7 @@ import {
 describe('role lists', () => {
   it('keeps the staff roles unchanged and adds accountant, hr and teacher to the employee roles', () => {
     expect(STAFF_ROLES).toEqual(['admin', 'registrar', 'cashier'])
-    expect(EMPLOYEE_ROLES).toEqual(['admin', 'registrar', 'cashier', 'accountant', 'hr', 'teacher'])
+    expect(EMPLOYEE_ROLES).toEqual(['admin', 'registrar', 'cashier', 'accountant', 'hr', 'employee', 'teacher'])
   })
 })
 
@@ -18,6 +18,10 @@ describe('findLandingRouteName', () => {
     for (const employeeRole of EMPLOYEE_ROLES) {
       expect(findLandingRouteName([employeeRole])).toBe('Dashboard')
     }
+  })
+
+  it('lands an employee-only user on the Dashboard', () => {
+    expect(findLandingRouteName(['employee'])).toBe('Dashboard')
   })
 
   it('lands an hr-only user on the Dashboard', () => {

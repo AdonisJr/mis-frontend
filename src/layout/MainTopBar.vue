@@ -6,10 +6,11 @@ import { Menu } from '@lucide/vue'
 import SchoolYearBadge from '@/components/SchoolYearBadge.vue'
 import UserMenu from '@/components/UserMenu.vue'
 import { findNavGroupLabel } from '@/layout/sidebar/navConfig.js'
-import { LOGIN_ROUTE_NAME } from '@/routeNames.js'
+import { CHANGE_PASSWORD_ROUTE_NAME, LOGIN_ROUTE_NAME } from '@/routeNames.js'
 import { HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { useAuthStore } from '@/stores/authStore.js'
 import { useSchoolYearStore } from '@/stores/schoolYearStore.js'
+import { useSelfProfileStore } from '@/stores/selfProfileStore.js'
 import { ACCOUNTANT_ROLE, STAFF_ROLES } from '@/utils/roleAccess.js'
 import { buildActiveTermBadgeLabel } from '@/utils/termDisplay.js'
 
@@ -25,6 +26,7 @@ const menuButton = ref(null)
 
 const authStore = useAuthStore()
 const schoolYearStore = useSchoolYearStore()
+const selfProfileStore = useSelfProfileStore()
 const route = useRoute()
 const router = useRouter()
 const toast = useToast()
@@ -49,8 +51,13 @@ async function logoutAndRedirect() {
     isLoggingOut.value = false
     schoolYearStore.clearActiveSchoolYear()
     schoolYearStore.clearActiveTerm()
+    selfProfileStore.clearProfile()
     router.push({ name: LOGIN_ROUTE_NAME })
   }
+}
+
+function openChangePassword() {
+  router.push({ name: CHANGE_PASSWORD_ROUTE_NAME })
 }
 
 async function loadActiveSchoolYearBadge() {
@@ -120,6 +127,7 @@ defineExpose({ focusMenuButton })
       :user-roles="authStore.userRoles"
       :is-logging-out="isLoggingOut"
       @logout="logoutAndRedirect"
+      @change-password="openChangePassword"
     />
   </header>
 </template>

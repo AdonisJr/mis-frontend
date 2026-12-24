@@ -1,4 +1,5 @@
 import {
+  CHANGE_REQUESTS_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
   EMPLOYEE_DETAIL_ROUTE_NAME,
   DEPARTMENTS_ROUTE_NAME,
@@ -67,6 +68,12 @@ export const HR_ROUTES = [
     name: EXPIRING_CONTRACTS_ROUTE_NAME,
     component: () => import('@/views/ExpiringContractsView.vue'),
     meta: { roles: ROUTE_ROLES[EXPIRING_CONTRACTS_ROUTE_NAME], title: 'Expiring contracts' },
+  },
+  {
+    path: 'hr/change-requests',
+    name: CHANGE_REQUESTS_ROUTE_NAME,
+    component: () => import('@/views/ChangeRequestsView.vue'),
+    meta: { roles: ROUTE_ROLES[CHANGE_REQUESTS_ROUTE_NAME], title: 'Change requests' },
   },
   {
     path: 'timekeeping/dtr',

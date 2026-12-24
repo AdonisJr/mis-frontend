@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
-import { HandCoins, Link2, Nfc, Pencil, Printer, Trash2, Unlink2, UserMinus } from '@lucide/vue'
+import { HandCoins, Link2, Nfc, Pencil, Printer, Trash2, Unlink2, UserMinus, UserPlus } from '@lucide/vue'
 import HrEmployeeDetailFields from '@/components/HrEmployeeDetailFields.vue'
 import SkeletonFieldList from '@/components/SkeletonFieldList.vue'
 import SkeletonPanel from '@/components/SkeletonPanel.vue'
@@ -10,6 +10,7 @@ import SkeletonRegion from '@/components/SkeletonRegion.vue'
 import TabList from '@/components/TabList.vue'
 import ConfirmDialog from '@/components/modal/ConfirmDialog.vue'
 import EmployeeContractsPanelView from '@/views/EmployeeContractsPanelView.vue'
+import EmployeeCreateLoginModalView from '@/views/EmployeeCreateLoginModalView.vue'
 import EmployeeDocumentsPanelView from '@/views/EmployeeDocumentsPanelView.vue'
 import EmployeeHistoryPanelView from '@/views/EmployeeHistoryPanelView.vue'
 import EmployeeLeavePanelView from '@/views/EmployeeLeavePanelView.vue'
@@ -104,6 +105,7 @@ const isLoading = ref(false)
 const reloadKey = ref(0)
 const isEditOpen = ref(false)
 const isLinkOpen = ref(false)
+const isCreateLoginOpen = ref(false)
 const isSeparateOpen = ref(false)
 const isRateOpen = ref(false)
 const isUnlinkOpen = ref(false)
@@ -171,6 +173,10 @@ function handleEdited() {
 
 function handleLinked() {
   closeAndReload(() => (isLinkOpen.value = false))
+}
+
+function handleLoginCreated() {
+  closeAndReload(() => (isCreateLoginOpen.value = false))
 }
 
 function handleSeparated() {
@@ -291,6 +297,10 @@ watch(
                 <Pencil :size="16" aria-hidden="true" />
                 Edit
               </button>
+              <button v-if="!employee.user" type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isCreateLoginOpen = true">
+                <UserPlus :size="16" aria-hidden="true" />
+                Create login
+              </button>
               <button v-if="!employee.user" type="button" :class="SECONDARY_BUTTON_CLASS" class="text-ink" @click="isLinkOpen = true">
                 <Link2 :size="16" aria-hidden="true" />
                 Link login
@@ -395,6 +405,12 @@ watch(
     </div>
 
     <HrEmployeeFormModalView :is-open="isEditOpen" :employee="employee" @close="isEditOpen = false" @saved="handleEdited" />
+    <EmployeeCreateLoginModalView
+      :is-open="isCreateLoginOpen"
+      :employee="employee"
+      @close="isCreateLoginOpen = false"
+      @created="handleLoginCreated"
+    />
     <EmployeeLinkUserModalView :is-open="isLinkOpen" :employee="employee" @close="isLinkOpen = false" @saved="handleLinked" />
     <EmployeeSeparateModalView
       :is-open="isSeparateOpen"

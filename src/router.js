@@ -37,6 +37,7 @@ import {
   JOURNAL_ENTRY_CREATE_ROUTE_NAME,
   JOURNAL_ENTRY_DETAIL_ROUTE_NAME,
   JOURNAL_ENTRY_EDIT_ROUTE_NAME,
+  CHANGE_PASSWORD_ROUTE_NAME,
   LOGIN_ROUTE_NAME,
   MY_CLASSES_ROUTE_NAME,
   REPORT_CARD_ROUTE_NAME,
@@ -66,10 +67,17 @@ import {
 } from '@/routeNames.js'
 import { GOVERNMENT_REPORT_ROUTES } from '@/governmentReportRoutes.js'
 import { HR_ROUTES } from '@/hrRoutes.js'
+import { SELF_SERVICE_ROUTES } from '@/selfServiceRoutes.js'
 import { ROUTE_ROLES } from '@/routeRoles.js'
 
 const routes = [
   { path: '/login', name: LOGIN_ROUTE_NAME, component: () => import('@/views/LoginView.vue') },
+  {
+    path: '/change-password',
+    name: CHANGE_PASSWORD_ROUTE_NAME,
+    component: () => import('@/views/ChangePasswordView.vue'),
+    meta: { roles: ROUTE_ROLES[CHANGE_PASSWORD_ROUTE_NAME], title: 'Change password' },
+  },
   {
     path: '/',
     component: () => import('@/layout/MainPanelLayout.vue'),
@@ -118,6 +126,7 @@ const routes = [
         meta: { roles: ROUTE_ROLES[USER_ACCOUNTS_ROUTE_NAME], title: 'User accounts' },
       },
       ...HR_ROUTES,
+      ...SELF_SERVICE_ROUTES,
       ...GOVERNMENT_REPORT_ROUTES,
       {
         path: 'rfid-cards',
@@ -464,6 +473,7 @@ async function guardStaffRoutes(to) {
   if (!authStore.isAuthenticated) return { name: LOGIN_ROUTE_NAME }
   const landingRouteName = authStore.landingRouteName
   if (!landingRouteName) return endSessionAtLogin(authStore)
+  if (authStore.mustChangePassword && to.name !== CHANGE_PASSWORD_ROUTE_NAME) return { name: CHANGE_PASSWORD_ROUTE_NAME }
   if (to.name === ROOT_ROUTE_NAME) return { name: landingRouteName }
   if (authStore.hasAnyRole(to.meta.roles)) return true
   if (to.name === landingRouteName) return endSessionAtLogin(authStore)

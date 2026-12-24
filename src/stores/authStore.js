@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { fetchCurrentUser, loginUser, logoutUser } from '@/services/authService.js'
+import { changeStaffPassword, fetchCurrentUser, loginUser, logoutUser } from '@/services/authService.js'
 import { HTTP_UNAUTHORIZED } from '@/services/http.js'
 import { findLandingRouteName, hasAnyAllowedRole } from '@/utils/roleAccess.js'
 
@@ -24,6 +24,7 @@ export const useAuthStore = defineStore('auth', {
   getters: {
     isAuthenticated: (state) => Boolean(state.token),
     userRoles: (state) => state.user?.roles ?? [],
+    mustChangePassword: (state) => state.user?.must_change_password === true,
     landingRouteName() {
       return findLandingRouteName(this.userRoles)
     },
@@ -59,6 +60,11 @@ export const useAuthStore = defineStore('auth', {
         // only a rejected token ends the session; an unreachable server keeps the cached user
         if (error.response?.status === HTTP_UNAUTHORIZED) this.clearSession()
       }
+    },
+
+    async changePassword(passwordPayload) {
+      const passwordResponse = await changeStaffPassword(passwordPayload)
+      this.persistUser(extractUser(passwordResponse))
     },
 
     async logout() {

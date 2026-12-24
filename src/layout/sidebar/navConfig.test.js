@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'vitest'
-import { NAV_ITEMS, buildNavRows, findNavGroupLabel, listVisibleNavItems } from '@/layout/sidebar/navConfig.js'
+import { NAV_ITEMS, buildNavRows, findNavGroupLabel, hideHeadOnlyItems, isMeRouteName, listVisibleNavItems } from '@/layout/sidebar/navConfig.js'
 import {
+  APPROVALS_ROUTE_NAME,
+  CHANGE_REQUESTS_ROUTE_NAME,
+  MY_DOCUMENTS_ROUTE_NAME,
+  MY_LEAVE_ROUTE_NAME,
+  MY_NOTIFICATIONS_ROUTE_NAME,
+  MY_PAYSLIPS_ROUTE_NAME,
+  MY_PROFILE_ROUTE_NAME,
+  MY_TIME_ROUTE_NAME,
   ASSESSMENTS_ROUTE_NAME,
   ATTENDANCE_RECORDS_ROUTE_NAME,
   ATTENDANCE_TODAY_ROUTE_NAME,
@@ -89,6 +97,16 @@ const REPORT_ROUTE_NAMES = [
   AR_AGING_ROUTE_NAME,
 ]
 
+const ME_NAV_NAMES = [
+  MY_PROFILE_ROUTE_NAME,
+  MY_PAYSLIPS_ROUTE_NAME,
+  MY_LEAVE_ROUTE_NAME,
+  MY_TIME_ROUTE_NAME,
+  MY_DOCUMENTS_ROUTE_NAME,
+  MY_NOTIFICATIONS_ROUTE_NAME,
+  APPROVALS_ROUTE_NAME,
+]
+
 function listRouteNames(userRoles) {
   return listVisibleNavItems(NAV_ITEMS, userRoles).map((navItem) => navItem.routeName)
 }
@@ -96,16 +114,18 @@ function listRouteNames(userRoles) {
 describe('listVisibleNavItems', () => {
   it('shows a teacher-only user the Dashboard and My classes', () => {
     const visibleItems = listVisibleNavItems(NAV_ITEMS, ['teacher'])
-    expect(visibleItems.map((navItem) => navItem.routeName)).toEqual([DASHBOARD_ROUTE_NAME, MY_CLASSES_ROUTE_NAME])
+    expect(visibleItems.map((navItem) => navItem.routeName)).toEqual([DASHBOARD_ROUTE_NAME, ...ME_NAV_NAMES, MY_CLASSES_ROUTE_NAME])
     expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual([
       'Dashboard',
+      'heading-Me',
+      ...ME_NAV_NAMES,
       'heading-Academics',
       MY_CLASSES_ROUTE_NAME,
     ])
   })
 
   it('shows the Dashboard first to every employee role and to nobody else', () => {
-    for (const employeeRole of ['admin', 'registrar', 'cashier', 'accountant', 'hr', 'teacher']) {
+    for (const employeeRole of ['admin', 'registrar', 'cashier', 'accountant', 'hr', 'teacher', 'employee']) {
       expect(listRouteNames([employeeRole])[0]).toBe(DASHBOARD_ROUTE_NAME)
     }
     expect(listRouteNames(['student'])).toEqual([])
@@ -178,6 +198,32 @@ describe('listVisibleNavItems', () => {
     }
   })
 
+  it('puts the Me group right after Dashboard for every employee role, Approvals alone head-only', () => {
+    for (const employeeRole of ['admin', 'registrar', 'cashier', 'accountant', 'hr', 'teacher', 'employee']) {
+      const visibleItems = listVisibleNavItems(NAV_ITEMS, [employeeRole])
+      expect(visibleItems.slice(1, 8).map((navItem) => navItem.routeName)).toEqual(ME_NAV_NAMES)
+      expect(visibleItems.filter((navItem) => navItem.isHeadOnly).map((navItem) => navItem.routeName)).toEqual([APPROVALS_ROUTE_NAME])
+    }
+  })
+
+  it('hides head-only items unless the user is a department head', () => {
+    const visibleItems = listVisibleNavItems(NAV_ITEMS, ['employee'])
+    expect(hideHeadOnlyItems(visibleItems, true)).toEqual(visibleItems)
+    expect(hideHeadOnlyItems(visibleItems, false).map((navItem) => navItem.routeName)).not.toContain(APPROVALS_ROUTE_NAME)
+    expect(hideHeadOnlyItems(visibleItems, undefined)).toHaveLength(visibleItems.length - 1)
+    expect(hideHeadOnlyItems('nope', true)).toEqual([])
+  })
+
+  it('recognises Me route names only', () => {
+    for (const routeName of ME_NAV_NAMES) expect(isMeRouteName(routeName)).toBe(true)
+    expect(isMeRouteName(DASHBOARD_ROUTE_NAME)).toBe(false)
+    expect(isMeRouteName(undefined)).toBe(false)
+  })
+
+  it('shows an employee-only user the Dashboard and the Me group', () => {
+    expect(listRouteNames(['employee'])).toEqual([DASHBOARD_ROUTE_NAME, ...ME_NAV_NAMES])
+  })
+
   it('returns an empty list for non-array items', () => {
     expect(listVisibleNavItems(null, ['admin'])).toEqual([])
     expect(listVisibleNavItems(undefined, ['admin'])).toEqual([])
@@ -185,9 +231,10 @@ describe('listVisibleNavItems', () => {
 
   it('puts the HR group after Parents for admin and hr only', () => {
     const parentsIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === PARENTS_ROUTE_NAME)
-    const hrItems = NAV_ITEMS.slice(parentsIndex + 1, parentsIndex + 6)
+    const hrItems = NAV_ITEMS.slice(parentsIndex + 1, parentsIndex + 7)
     expect(hrItems.map((navItem) => navItem.routeName)).toEqual([
       EMPLOYEES_ROUTE_NAME,
+      CHANGE_REQUESTS_ROUTE_NAME,
       DEPARTMENTS_ROUTE_NAME,
       POSITIONS_ROUTE_NAME,
       HR_DOCUMENT_TYPES_ROUTE_NAME,
@@ -205,7 +252,9 @@ describe('listVisibleNavItems', () => {
   it('shows an hr-only user the Dashboard and the HR group', () => {
     expect(listRouteNames(['hr'])).toEqual([
       DASHBOARD_ROUTE_NAME,
+      ...ME_NAV_NAMES,
       EMPLOYEES_ROUTE_NAME,
+      CHANGE_REQUESTS_ROUTE_NAME,
       DEPARTMENTS_ROUTE_NAME,
       POSITIONS_ROUTE_NAME,
       HR_DOCUMENT_TYPES_ROUTE_NAME,
@@ -426,6 +475,7 @@ describe('listVisibleNavItems', () => {
     const visibleItems = listVisibleNavItems(NAV_ITEMS, ['accountant'])
     expect(visibleItems.map((navItem) => navItem.routeName)).toEqual([
       DASHBOARD_ROUTE_NAME,
+      ...ME_NAV_NAMES,
       ASSESSMENTS_ROUTE_NAME,
       PAYMENTS_ROUTE_NAME,
       CHART_OF_ACCOUNTS_ROUTE_NAME,
@@ -449,6 +499,8 @@ describe('listVisibleNavItems', () => {
     ])
     expect(buildNavRows(visibleItems).map((navRow) => navRow.key)).toEqual([
       'Dashboard',
+      'heading-Me',
+      ...ME_NAV_NAMES,
       'heading-Billing',
       'Assessments',
       'Payments',
