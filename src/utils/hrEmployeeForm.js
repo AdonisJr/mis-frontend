@@ -30,7 +30,7 @@ export const BIRTH_DATE_MESSAGE = 'The birth date must be before today.'
 export const REGULARIZATION_DATE_MESSAGE = 'The regularization date cannot be before the hire date.'
 export const BANK_ACCOUNT_REQUIRED_MESSAGE = 'Bank account no. is required when paying by bank.'
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const ACTIVE_STATUS = 'active'
 const BANK_METHOD = 'bank'
 const EDITABLE_STATUS_VALUES = Object.freeze(['active', 'on_leave'])

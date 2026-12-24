@@ -13,6 +13,7 @@ const props = defineProps({
   employeeOptions: { type: Array, default: () => [] },
   fieldErrors: { type: Object, default: () => ({}) },
   isDisabled: { type: Boolean, default: false },
+  isEmployeeFixed: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue'])
@@ -42,7 +43,7 @@ function getDescribedBy(fieldKey) {
         :id="getFieldId('employee_id')"
         :value="modelValue.employee_id"
         :class="INPUT_CLASS"
-        :disabled="isDisabled"
+        :disabled="isDisabled || isEmployeeFixed"
         :aria-invalid="Boolean(getFirstFieldError(fieldErrors, 'employee_id'))"
         :aria-describedby="getDescribedBy('employee_id')"
         @change="updateField('employee_id', $event.target.value)"

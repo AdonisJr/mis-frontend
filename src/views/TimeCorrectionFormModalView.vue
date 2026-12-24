@@ -1,9 +1,10 @@
 <script setup>
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useToast } from 'vue-toastification'
 import TimeCorrectionFormFields from '@/components/TimeCorrectionFormFields.vue'
 import Modal from '@/components/modal/Modal.vue'
 import { HTTP_FORBIDDEN, HTTP_UNAUTHORIZED } from '@/services/http.js'
+import { createMyTimeCorrection } from '@/services/meService.js'
 import { createTimeCorrection } from '@/services/timeCorrectionService.js'
 import { getManilaTodayIso } from '@/utils/attendanceDisplay.js'
 import {
@@ -11,6 +12,7 @@ import {
   createEmptyCorrectionForm,
   findCorrectionFormErrors,
 } from '@/utils/timeCorrectionForm.js'
+import { omitEmployeeId } from '@/utils/selfServiceForm.js'
 
 const FORM_ID = 'time-correction-form'
 const MODAL_TITLE = 'Add correction'
@@ -28,6 +30,8 @@ const PRIMARY_BUTTON_CLASS =
 const props = defineProps({
   isOpen: { type: Boolean, required: true },
   employeeOptions: { type: Array, default: () => [] },
+  employeeId: { type: Number, default: null },
+  isSelfService: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['close', 'saved'])
@@ -38,6 +42,8 @@ const isSaving = ref(false)
 
 const toast = useToast()
 
+const isEmployeeFixed = computed(() => props.employeeId !== null)
+
 function toastRequestError(error, fallbackMessage) {
   const status = error.response?.status
   // http.js already toasted these (and ended the session on 401)
@@ -46,9 +52,15 @@ function toastRequestError(error, fallbackMessage) {
 }
 
 function resetModal() {
-  formValues.value = createEmptyCorrectionForm(getManilaTodayIso(new Date()))
+  const employeeIdText = props.employeeId === null ? '' : String(props.employeeId)
+  formValues.value = { ...createEmptyCorrectionForm(getManilaTodayIso(new Date())), employee_id: employeeIdText }
   fieldErrors.value = {}
   isSaving.value = false
+}
+
+function submitRequest(requestPayload) {
+  if (props.isSelfService) return createMyTimeCorrection(omitEmployeeId(requestPayload))
+  return createTimeCorrection(requestPayload)
 }
 
 function closeModal() {
@@ -74,7 +86,7 @@ async function saveCorrection() {
   }
   isSaving.value = true
   try {
-    await createTimeCorrection(buildCorrectionPayload(formValues.value))
+    await submitRequest(buildCorrectionPayload(formValues.value))
     toast.success(SAVE_SUCCESS_MESSAGE)
     emit('saved')
   } catch (error) {
@@ -100,6 +112,7 @@ watch(
         :employee-options="employeeOptions"
         :field-errors="fieldErrors"
         :is-disabled="isSaving"
+        :is-employee-fixed="isEmployeeFixed"
       />
     </form>
     <template #footer>

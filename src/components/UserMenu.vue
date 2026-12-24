@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { ChevronDown, LogOut } from '@lucide/vue'
+import { ChevronDown, KeyRound, LogOut } from '@lucide/vue'
 import { buildUserInitials } from '@/utils/userDisplay.js'
 
 const props = defineProps({
@@ -9,7 +9,7 @@ const props = defineProps({
   isLoggingOut: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['logout'])
+const emit = defineEmits(['logout', 'change-password'])
 
 const isMenuOpen = ref(false)
 const menuRoot = ref(null)
@@ -28,6 +28,11 @@ function closeMenu() {
 function closeMenuOnOutsideClick(clickEvent) {
   if (menuRoot.value?.contains(clickEvent.target)) return
   closeMenu()
+}
+
+function requestChangePassword() {
+  closeMenu()
+  emit('change-password')
 }
 
 function requestLogout() {
@@ -70,6 +75,15 @@ onBeforeUnmount(() => document.removeEventListener('click', closeMenuOnOutsideCl
         <p class="truncate text-sm font-semibold text-ink">{{ userName }}</p>
         <p class="text-xs text-ink-muted">{{ rolesLabel }}</p>
       </div>
+      <button
+        type="button"
+        role="menuitem"
+        class="flex w-full items-center gap-2 rounded-md px-4 py-2 text-left text-sm text-ink hover:bg-accent-soft focus-visible:outline-hidden focus-visible:ring-2 ring-focus ring-offset-1"
+        @click="requestChangePassword"
+      >
+        <KeyRound :size="16" aria-hidden="true" />
+        Change password
+      </button>
       <button
         type="button"
         role="menuitem"

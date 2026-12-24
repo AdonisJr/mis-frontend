@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { AUDIT_ACTION_LABELS, formatAuditLine, formatRateChangeLine } from '@/utils/employeeHistoryDisplay.js'
 
 describe('AUDIT_ACTION_LABELS', () => {
-  it('mirrors the eleven backend actions', () => {
+  it('mirrors the fifteen backend actions', () => {
     expect(Object.keys(AUDIT_ACTION_LABELS)).toEqual([
       'view_sensitive',
       'reveal',
@@ -15,6 +15,10 @@ describe('AUDIT_ACTION_LABELS', () => {
       'payslip_download',
       'payslip_email',
       'government_report',
+      'change_request_filed',
+      'change_request_approved',
+      'change_request_rejected',
+      'change_request_cancelled',
     ])
   })
 })
@@ -40,5 +44,14 @@ describe('formatRateChangeLine', () => {
   it('shows the date, the rate with its unit and the reason', () => {
     const rateChange = { rate: '25000.00', pay_basis: 'monthly', effective_date: '2026-06-01', reason: 'Raise' }
     expect(formatRateChangeLine(rateChange)).toBe('Jun 1, 2026: ₱25,000.00 / month, Raise')
+  })
+})
+
+describe('change request audit labels', () => {
+  it('labels the four change request actions', () => {
+    expect(AUDIT_ACTION_LABELS.change_request_filed).toBe('Change request filed')
+    expect(AUDIT_ACTION_LABELS.change_request_approved).toBe('Change request approved')
+    expect(AUDIT_ACTION_LABELS.change_request_rejected).toBe('Change request rejected')
+    expect(AUDIT_ACTION_LABELS.change_request_cancelled).toBe('Change request cancelled')
   })
 })

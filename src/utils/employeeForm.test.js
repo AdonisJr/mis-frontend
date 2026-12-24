@@ -33,15 +33,21 @@ const COMPLETE_ADD_FORM = {
 }
 
 describe('EMPLOYEE_ROLE_OPTIONS', () => {
-  it('offers admin, registrar, cashier, accountant, hr and teacher with their labels', () => {
+  it('offers admin, registrar, cashier, accountant, hr, employee and teacher with their labels', () => {
     expect(EMPLOYEE_ROLE_OPTIONS).toEqual([
       { value: 'admin', label: 'Admin' },
       { value: 'registrar', label: 'Registrar' },
       { value: 'cashier', label: 'Cashier' },
       { value: 'accountant', label: 'Accountant' },
       { value: 'hr', label: 'HR' },
+      { value: 'employee', label: 'Employee' },
       { value: 'teacher', label: 'Teacher' },
     ])
+  })
+
+  it('keeps employee when an employee user is edited', () => {
+    const editForm = { ...COMPLETE_ADD_FORM, roles: ['employee', 'registrar'] }
+    expect(buildEmployeePayload(editForm, false).roles).toEqual(['registrar', 'employee'])
   })
 
   it('keeps hr when an hr user is edited', () => {

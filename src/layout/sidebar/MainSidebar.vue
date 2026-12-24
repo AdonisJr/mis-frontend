@@ -1,10 +1,22 @@
 <script setup>
-import { computed, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useToast } from 'vue-toastification'
 import { PanelLeftClose, PanelLeftOpen, X } from '@lucide/vue'
 import SchoolEmblem from '@/components/SchoolEmblem.vue'
+import { LOGIN_ROUTE_NAME } from '@/routeNames.js'
 import { useAuthStore } from '@/stores/authStore.js'
-import { NAV_ITEMS, NAV_ROW_HEADING, buildNavRows, listVisibleNavItems } from '@/layout/sidebar/navConfig.js'
+import { PROFILE_SESSION_ENDED, useSelfProfileStore } from '@/stores/selfProfileStore.js'
+import {
+  NAV_ITEMS,
+  NAV_ROW_HEADING,
+  buildNavRows,
+  hideHeadOnlyItems,
+  isMeRouteName,
+  listVisibleNavItems,
+} from '@/layout/sidebar/navConfig.js'
+
+const SESSION_ENDED_MESSAGE = 'Your session has ended. Please log in again.'
 
 const props = defineProps({
   isCollapsed: { type: Boolean, default: false },
@@ -14,10 +26,15 @@ const props = defineProps({
 const emit = defineEmits(['toggle-collapse', 'close-drawer'])
 
 const route = useRoute()
+const router = useRouter()
+const toast = useToast()
 const authStore = useAuthStore()
+const selfProfileStore = useSelfProfileStore()
 const closeButton = ref(null)
 
-const navRows = computed(() => buildNavRows(listVisibleNavItems(NAV_ITEMS, authStore.userRoles)))
+const navRows = computed(() =>
+  buildNavRows(hideHeadOnlyItems(listVisibleNavItems(NAV_ITEMS, authStore.userRoles), selfProfileStore.isDepartmentHead)),
+)
 const collapsedHiddenClass = computed(() => (props.isCollapsed ? 'md:hidden' : ''))
 const headerClass = computed(() => (props.isCollapsed ? 'md:flex-col md:gap-2' : ''))
 const drawerClass = computed(() =>
@@ -30,9 +47,25 @@ function isActiveItem(navItem) {
   return route.name === navItem.routeName
 }
 
+async function refreshProfile() {
+  if ((await selfProfileStore.loadProfile()) !== PROFILE_SESSION_ENDED) return
+  toast.error(SESSION_ENDED_MESSAGE)
+  router.push({ name: LOGIN_ROUTE_NAME })
+}
+
 function focusCloseButton() {
   closeButton.value?.focus()
 }
+
+onMounted(refreshProfile)
+
+// a head assigned or removed mid-session sees Approvals appear or disappear on the next entry into the Me group
+watch(
+  () => route.name,
+  (routeName, previousName) => {
+    if (isMeRouteName(routeName) && !isMeRouteName(previousName)) refreshProfile()
+  },
+)
 
 defineExpose({ focusCloseButton })
 </script>

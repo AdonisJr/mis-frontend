@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import http from '@/services/http.js'
 import {
+  createEmployeeLogin,
   createHrEmployee,
   deleteHrEmployee,
   fetchAllHrEmployees,
@@ -113,5 +114,15 @@ describe('employee writes', () => {
     http.delete.mockResolvedValue({ data: { employee: { id: 7 } } })
     await deleteEmployeeRfid(7)
     expect(http.delete).toHaveBeenCalledWith('/hr/employees/7/rfid')
+  })
+
+  it('creates a login for an employee and rejects a bad id before HTTP', async () => {
+    http.post.mockResolvedValue({ data: { employee: { id: 5 }, temporary_password: 'abcdefghij' } })
+    await expect(createEmployeeLogin(5, { email: 'a@b.co' })).resolves.toEqual({
+      employee: { id: 5 },
+      temporary_password: 'abcdefghij',
+    })
+    expect(http.post).toHaveBeenCalledWith('/hr/employees/5/login', { email: 'a@b.co' })
+    await expect(createEmployeeLogin(0, {})).rejects.toThrow(ID_MESSAGE)
   })
 })
