@@ -5,6 +5,7 @@ import {
   BookCheck,
   BookText,
   BriefcaseBusiness,
+  Building,
   Building2,
   CalendarCheck,
   CalendarCheck2,
@@ -18,7 +19,9 @@ import {
   Calculator,
   ClipboardCheck,
   ClipboardList,
+  FileBadge,
   FileCheck,
+  FileText,
   FilePen,
   FileSpreadsheet,
   FileWarning,
@@ -30,13 +33,16 @@ import {
   FolderOpen,
   GraduationCap,
   HandCoins,
+  HeartPulse,
   Hourglass,
+  House,
   IdCard,
   Landmark,
   LayoutDashboard,
   LayoutGrid,
   LibraryBig,
   ListChecks,
+  ListOrdered,
   ListTodo,
   NotebookPen,
   ListTree,
@@ -54,6 +60,7 @@ import {
   Settings2,
   Sigma,
   ShieldAlert,
+  ShieldCheck,
   Coins,
   Gift,
   Tags,
@@ -130,6 +137,14 @@ import {
   STUDENTS_ROUTE_NAME,
   STUDENT_DISCOUNTS_ROUTE_NAME,
   REMITTANCE_DUE_ROUTE_NAME,
+  SSS_CONTRIBUTION_LIST_ROUTE_NAME,
+  PHILHEALTH_REMITTANCE_ROUTE_NAME,
+  PAGIBIG_CONTRIBUTIONS_ROUTE_NAME,
+  LOAN_REMITTANCE_ROUTE_NAME,
+  BIR_1601C_ROUTE_NAME,
+  BIR_2316_ROUTE_NAME,
+  ALPHALIST_ROUTE_NAME,
+  EMPLOYER_PROFILE_ROUTE_NAME,
   SUBJECTS_ROUTE_NAME,
 } from '@/routeNames.js'
 import { REMITTANCE_ACCOUNTING_NAV_ROLES, REMITTANCE_PAYROLL_NAV_ROLES, ROUTE_ROLES } from '@/routeRoles.js'
@@ -145,6 +160,7 @@ const SETUP_GROUP = 'Setup'
 const ACADEMICS_GROUP = 'Academics'
 const BILLING_GROUP = 'Billing'
 const ACCOUNTING_GROUP = 'Accounting'
+const GOVERNMENT_REPORTS_GROUP = 'Government reports'
 
 export const NAV_ROW_HEADING = 'heading'
 export const NAV_ROW_ITEM = 'item'
@@ -216,6 +232,14 @@ export const NAV_ITEMS = [
   { label: 'Check register', group: ACCOUNTING_GROUP, icon: BookCheck, routeName: CHECK_REGISTER_ROUTE_NAME, roles: ROUTE_ROLES[CHECK_REGISTER_ROUTE_NAME] },
   { label: 'Remittance due', group: ACCOUNTING_GROUP, icon: Send, routeName: REMITTANCE_DUE_ROUTE_NAME, roles: REMITTANCE_ACCOUNTING_NAV_ROLES },
   { label: 'Periods', group: ACCOUNTING_GROUP, icon: CalendarCheck2, routeName: ACCOUNTING_PERIODS_ROUTE_NAME, roles: ROUTE_ROLES[ACCOUNTING_PERIODS_ROUTE_NAME] },
+  { label: 'SSS contribution list', group: GOVERNMENT_REPORTS_GROUP, icon: ShieldCheck, routeName: SSS_CONTRIBUTION_LIST_ROUTE_NAME, roles: ROUTE_ROLES[SSS_CONTRIBUTION_LIST_ROUTE_NAME] },
+  { label: 'PhilHealth remittance', group: GOVERNMENT_REPORTS_GROUP, icon: HeartPulse, routeName: PHILHEALTH_REMITTANCE_ROUTE_NAME, roles: ROUTE_ROLES[PHILHEALTH_REMITTANCE_ROUTE_NAME] },
+  { label: 'Pag-IBIG MCRF', group: GOVERNMENT_REPORTS_GROUP, icon: House, routeName: PAGIBIG_CONTRIBUTIONS_ROUTE_NAME, roles: ROUTE_ROLES[PAGIBIG_CONTRIBUTIONS_ROUTE_NAME] },
+  { label: 'Loan remittance', group: GOVERNMENT_REPORTS_GROUP, icon: HandCoins, routeName: LOAN_REMITTANCE_ROUTE_NAME, roles: ROUTE_ROLES[LOAN_REMITTANCE_ROUTE_NAME] },
+  { label: 'BIR 1601-C', group: GOVERNMENT_REPORTS_GROUP, icon: FileText, routeName: BIR_1601C_ROUTE_NAME, roles: ROUTE_ROLES[BIR_1601C_ROUTE_NAME] },
+  { label: 'BIR 2316', group: GOVERNMENT_REPORTS_GROUP, icon: FileBadge, routeName: BIR_2316_ROUTE_NAME, roles: ROUTE_ROLES[BIR_2316_ROUTE_NAME] },
+  { label: 'Alphalist', group: GOVERNMENT_REPORTS_GROUP, icon: ListOrdered, routeName: ALPHALIST_ROUTE_NAME, roles: ROUTE_ROLES[ALPHALIST_ROUTE_NAME] },
+  { label: 'Employer profile', group: GOVERNMENT_REPORTS_GROUP, icon: Building, routeName: EMPLOYER_PROFILE_ROUTE_NAME, roles: ROUTE_ROLES[EMPLOYER_PROFILE_ROUTE_NAME] },
 ]
 
 // the same route can sit in two groups for different roles, so only the first visible item per route is kept

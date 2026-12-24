@@ -47,6 +47,7 @@ const emit = defineEmits(['update:month', 'update:year'])
         />
         <p v-if="yearError" :id="YEAR_ERROR_ID" class="mt-1 text-xs text-danger">{{ yearError }}</p>
       </div>
+      <slot />
     </div>
   </div>
 </template>

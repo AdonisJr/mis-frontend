@@ -64,6 +64,7 @@ import {
   STUDENT_LEDGER_ROUTE_NAME,
   SUBJECTS_ROUTE_NAME,
 } from '@/routeNames.js'
+import { GOVERNMENT_REPORT_ROUTES } from '@/governmentReportRoutes.js'
 import { HR_ROUTES } from '@/hrRoutes.js'
 import { ROUTE_ROLES } from '@/routeRoles.js'
 
@@ -117,6 +118,7 @@ const routes = [
         meta: { roles: ROUTE_ROLES[USER_ACCOUNTS_ROUTE_NAME], title: 'User accounts' },
       },
       ...HR_ROUTES,
+      ...GOVERNMENT_REPORT_ROUTES,
       {
         path: 'rfid-cards',
         name: RFID_CARDS_ROUTE_NAME,
