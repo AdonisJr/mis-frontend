@@ -40,6 +40,10 @@ import {
   EMPLOYEES_ROUTE_NAME,
   DEPARTMENTS_ROUTE_NAME,
   EXPIRING_CONTRACTS_ROUTE_NAME,
+  JOB_OPENINGS_ROUTE_NAME,
+  APPLICANTS_ROUTE_NAME,
+  ONBOARDING_CHECKLISTS_ROUTE_NAME,
+  ONBOARDING_TEMPLATES_ROUTE_NAME,
   DTR_ROUTE_NAME,
   TIME_CORRECTIONS_ROUTE_NAME,
   OVERTIME_REQUESTS_ROUTE_NAME,
@@ -249,6 +253,26 @@ describe('listVisibleNavItems', () => {
     }
   })
 
+  it('puts the Recruitment group between HR and Timekeeping, for admin and hr only', () => {
+    const expiringIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EXPIRING_CONTRACTS_ROUTE_NAME)
+    const recruitmentItems = NAV_ITEMS.slice(expiringIndex + 1, expiringIndex + 5)
+    const recruitmentRouteNames = [
+      JOB_OPENINGS_ROUTE_NAME,
+      APPLICANTS_ROUTE_NAME,
+      ONBOARDING_CHECKLISTS_ROUTE_NAME,
+      ONBOARDING_TEMPLATES_ROUTE_NAME,
+    ]
+    expect(recruitmentItems.map((navItem) => navItem.routeName)).toEqual(recruitmentRouteNames)
+    expect(recruitmentItems.every((navItem) => navItem.group === 'Recruitment')).toBe(true)
+    expect(NAV_ITEMS[expiringIndex + 5].routeName).toBe(DTR_ROUTE_NAME)
+    for (const recruitmentRole of ['admin', 'hr']) {
+      for (const routeName of recruitmentRouteNames) expect(listRouteNames([recruitmentRole])).toContain(routeName)
+    }
+    for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+      for (const routeName of recruitmentRouteNames) expect(listRouteNames([otherRole])).not.toContain(routeName)
+    }
+  })
+
   it('shows an hr-only user the Dashboard and the HR group', () => {
     expect(listRouteNames(['hr'])).toEqual([
       DASHBOARD_ROUTE_NAME,
@@ -259,6 +283,10 @@ describe('listVisibleNavItems', () => {
       POSITIONS_ROUTE_NAME,
       HR_DOCUMENT_TYPES_ROUTE_NAME,
       EXPIRING_CONTRACTS_ROUTE_NAME,
+      JOB_OPENINGS_ROUTE_NAME,
+      APPLICANTS_ROUTE_NAME,
+      ONBOARDING_CHECKLISTS_ROUTE_NAME,
+      ONBOARDING_TEMPLATES_ROUTE_NAME,
       DTR_ROUTE_NAME,
       TIME_CORRECTIONS_ROUTE_NAME,
       OVERTIME_REQUESTS_ROUTE_NAME,
@@ -282,8 +310,8 @@ describe('listVisibleNavItems', () => {
   })
 
   it('puts the Timekeeping group between HR and Payroll, for admin and hr only', () => {
-    const expiringIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EXPIRING_CONTRACTS_ROUTE_NAME)
-    const timekeepingItems = NAV_ITEMS.slice(expiringIndex + 1, expiringIndex + 7)
+    const templatesIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === ONBOARDING_TEMPLATES_ROUTE_NAME)
+    const timekeepingItems = NAV_ITEMS.slice(templatesIndex + 1, templatesIndex + 7)
     const timekeepingRouteNames = [
       DTR_ROUTE_NAME,
       TIME_CORRECTIONS_ROUTE_NAME,
@@ -322,19 +350,19 @@ describe('listVisibleNavItems', () => {
   })
 
   it('puts the Payroll group right after the Leave group, for admin and hr only', () => {
-    const expiringIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EXPIRING_CONTRACTS_ROUTE_NAME)
-    const payrollItem = NAV_ITEMS[expiringIndex + 11]
+    const templatesIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === ONBOARDING_TEMPLATES_ROUTE_NAME)
+    const payrollItem = NAV_ITEMS[templatesIndex + 11]
     expect(payrollItem.routeName).toBe(PAYROLL_RUNS_ROUTE_NAME)
     expect(payrollItem.group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 15].routeName).toBe(STATUTORY_TABLES_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 15].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 16].routeName).toBe(PAY_SCHEDULES_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 16].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 17].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 17].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 18].routeName).toBe(REMITTANCE_DUE_ROUTE_NAME)
-    expect(NAV_ITEMS[expiringIndex + 18].group).toBe('Payroll')
-    expect(NAV_ITEMS[expiringIndex + 19].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
+    expect(NAV_ITEMS[templatesIndex + 15].routeName).toBe(STATUTORY_TABLES_ROUTE_NAME)
+    expect(NAV_ITEMS[templatesIndex + 15].group).toBe('Payroll')
+    expect(NAV_ITEMS[templatesIndex + 16].routeName).toBe(PAY_SCHEDULES_ROUTE_NAME)
+    expect(NAV_ITEMS[templatesIndex + 16].group).toBe('Payroll')
+    expect(NAV_ITEMS[templatesIndex + 17].routeName).toBe(PAY_ITEM_TYPES_ROUTE_NAME)
+    expect(NAV_ITEMS[templatesIndex + 17].group).toBe('Payroll')
+    expect(NAV_ITEMS[templatesIndex + 18].routeName).toBe(REMITTANCE_DUE_ROUTE_NAME)
+    expect(NAV_ITEMS[templatesIndex + 18].group).toBe('Payroll')
+    expect(NAV_ITEMS[templatesIndex + 19].routeName).toBe(ATTENDANCE_TODAY_ROUTE_NAME)
     const payrollRouteNames = [PAYROLL_RUNS_ROUTE_NAME, STATUTORY_TABLES_ROUTE_NAME, PAY_SCHEDULES_ROUTE_NAME, PAY_ITEM_TYPES_ROUTE_NAME]
     for (const payrollRole of ['admin', 'hr']) {
       for (const routeName of payrollRouteNames) expect(listRouteNames([payrollRole])).toContain(routeName)

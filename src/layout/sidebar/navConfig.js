@@ -18,6 +18,10 @@ import {
   CalendarOff,
   CalendarRange,
   CalendarX,
+  LayoutTemplate,
+  Megaphone,
+  UserRoundCheck,
+  UserSearch,
   Calculator,
   CircleUser,
   Clock3,
@@ -119,6 +123,10 @@ import {
   DEPARTMENTS_ROUTE_NAME,
   EMPLOYEES_ROUTE_NAME,
   EXPIRING_CONTRACTS_ROUTE_NAME,
+  JOB_OPENINGS_ROUTE_NAME,
+  APPLICANTS_ROUTE_NAME,
+  ONBOARDING_CHECKLISTS_ROUTE_NAME,
+  ONBOARDING_TEMPLATES_ROUTE_NAME,
   STATUTORY_TABLES_ROUTE_NAME,
   PAY_SCHEDULES_ROUTE_NAME,
   PAY_ITEM_TYPES_ROUTE_NAME,
@@ -169,6 +177,7 @@ import { hasAnyAllowedRole } from '@/utils/roleAccess.js'
 const ME_GROUP = 'Me'
 const PEOPLE_GROUP = 'People'
 const HR_GROUP = 'HR'
+const RECRUITMENT_GROUP = 'Recruitment'
 const TIMEKEEPING_GROUP = 'Timekeeping'
 const LEAVE_GROUP = 'Leave'
 const PAYROLL_GROUP = 'Payroll'
@@ -204,6 +213,10 @@ export const NAV_ITEMS = [
   { label: 'Positions', group: HR_GROUP, icon: Network, routeName: POSITIONS_ROUTE_NAME, roles: ROUTE_ROLES[POSITIONS_ROUTE_NAME] },
   { label: 'Document types', group: HR_GROUP, icon: FolderOpen, routeName: HR_DOCUMENT_TYPES_ROUTE_NAME, roles: ROUTE_ROLES[HR_DOCUMENT_TYPES_ROUTE_NAME] },
   { label: 'Expiring contracts', group: HR_GROUP, icon: CalendarX, routeName: EXPIRING_CONTRACTS_ROUTE_NAME, roles: ROUTE_ROLES[EXPIRING_CONTRACTS_ROUTE_NAME] },
+  { label: 'Openings', group: RECRUITMENT_GROUP, icon: Megaphone, routeName: JOB_OPENINGS_ROUTE_NAME, roles: ROUTE_ROLES[JOB_OPENINGS_ROUTE_NAME] },
+  { label: 'Applicants', group: RECRUITMENT_GROUP, icon: UserSearch, routeName: APPLICANTS_ROUTE_NAME, roles: ROUTE_ROLES[APPLICANTS_ROUTE_NAME] },
+  { label: 'Onboarding', group: RECRUITMENT_GROUP, icon: UserRoundCheck, routeName: ONBOARDING_CHECKLISTS_ROUTE_NAME, roles: ROUTE_ROLES[ONBOARDING_CHECKLISTS_ROUTE_NAME] },
+  { label: 'Onboarding templates', group: RECRUITMENT_GROUP, icon: LayoutTemplate, routeName: ONBOARDING_TEMPLATES_ROUTE_NAME, roles: ROUTE_ROLES[ONBOARDING_TEMPLATES_ROUTE_NAME] },
   { label: 'DTR', group: TIMEKEEPING_GROUP, icon: Clock, routeName: DTR_ROUTE_NAME, roles: ROUTE_ROLES[DTR_ROUTE_NAME] },
   { label: 'Corrections', group: TIMEKEEPING_GROUP, icon: FilePen, routeName: TIME_CORRECTIONS_ROUTE_NAME, roles: ROUTE_ROLES[TIME_CORRECTIONS_ROUTE_NAME] },
   { label: 'Overtime requests', group: TIMEKEEPING_GROUP, icon: Timer, routeName: OVERTIME_REQUESTS_ROUTE_NAME, roles: ROUTE_ROLES[OVERTIME_REQUESTS_ROUTE_NAME] },
