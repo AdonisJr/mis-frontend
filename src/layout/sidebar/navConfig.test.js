@@ -44,6 +44,10 @@ import {
   APPLICANTS_ROUTE_NAME,
   ONBOARDING_CHECKLISTS_ROUTE_NAME,
   ONBOARDING_TEMPLATES_ROUTE_NAME,
+  REVIEW_CYCLES_ROUTE_NAME,
+  REVIEW_TEMPLATES_ROUTE_NAME,
+  MY_REVIEWS_ROUTE_NAME,
+  REVIEW_QUEUE_ROUTE_NAME,
   DTR_ROUTE_NAME,
   TIME_CORRECTIONS_ROUTE_NAME,
   OVERTIME_REQUESTS_ROUTE_NAME,
@@ -107,8 +111,10 @@ const ME_NAV_NAMES = [
   MY_LEAVE_ROUTE_NAME,
   MY_TIME_ROUTE_NAME,
   MY_DOCUMENTS_ROUTE_NAME,
+  MY_REVIEWS_ROUTE_NAME,
   MY_NOTIFICATIONS_ROUTE_NAME,
   APPROVALS_ROUTE_NAME,
+  REVIEW_QUEUE_ROUTE_NAME,
 ]
 
 function listRouteNames(userRoles) {
@@ -202,11 +208,11 @@ describe('listVisibleNavItems', () => {
     }
   })
 
-  it('puts the Me group right after Dashboard for every employee role, Approvals alone head-only', () => {
+  it('puts the Me group right after Dashboard for every employee role, Approvals and Review queue head-only', () => {
     for (const employeeRole of ['admin', 'registrar', 'cashier', 'accountant', 'hr', 'teacher', 'employee']) {
       const visibleItems = listVisibleNavItems(NAV_ITEMS, [employeeRole])
-      expect(visibleItems.slice(1, 8).map((navItem) => navItem.routeName)).toEqual(ME_NAV_NAMES)
-      expect(visibleItems.filter((navItem) => navItem.isHeadOnly).map((navItem) => navItem.routeName)).toEqual([APPROVALS_ROUTE_NAME])
+      expect(visibleItems.slice(1, 10).map((navItem) => navItem.routeName)).toEqual(ME_NAV_NAMES)
+      expect(visibleItems.filter((navItem) => navItem.isHeadOnly).map((navItem) => navItem.routeName)).toEqual([APPROVALS_ROUTE_NAME, REVIEW_QUEUE_ROUTE_NAME])
     }
   })
 
@@ -214,7 +220,8 @@ describe('listVisibleNavItems', () => {
     const visibleItems = listVisibleNavItems(NAV_ITEMS, ['employee'])
     expect(hideHeadOnlyItems(visibleItems, true)).toEqual(visibleItems)
     expect(hideHeadOnlyItems(visibleItems, false).map((navItem) => navItem.routeName)).not.toContain(APPROVALS_ROUTE_NAME)
-    expect(hideHeadOnlyItems(visibleItems, undefined)).toHaveLength(visibleItems.length - 1)
+    expect(hideHeadOnlyItems(visibleItems, false).map((navItem) => navItem.routeName)).not.toContain(REVIEW_QUEUE_ROUTE_NAME)
+    expect(hideHeadOnlyItems(visibleItems, undefined)).toHaveLength(visibleItems.length - 2)
     expect(hideHeadOnlyItems('nope', true)).toEqual([])
   })
 
@@ -264,7 +271,7 @@ describe('listVisibleNavItems', () => {
     ]
     expect(recruitmentItems.map((navItem) => navItem.routeName)).toEqual(recruitmentRouteNames)
     expect(recruitmentItems.every((navItem) => navItem.group === 'Recruitment')).toBe(true)
-    expect(NAV_ITEMS[expiringIndex + 5].routeName).toBe(DTR_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringIndex + 5].routeName).toBe(REVIEW_CYCLES_ROUTE_NAME)
     for (const recruitmentRole of ['admin', 'hr']) {
       for (const routeName of recruitmentRouteNames) expect(listRouteNames([recruitmentRole])).toContain(routeName)
     }
@@ -287,6 +294,8 @@ describe('listVisibleNavItems', () => {
       APPLICANTS_ROUTE_NAME,
       ONBOARDING_CHECKLISTS_ROUTE_NAME,
       ONBOARDING_TEMPLATES_ROUTE_NAME,
+      REVIEW_CYCLES_ROUTE_NAME,
+      REVIEW_TEMPLATES_ROUTE_NAME,
       DTR_ROUTE_NAME,
       TIME_CORRECTIONS_ROUTE_NAME,
       OVERTIME_REQUESTS_ROUTE_NAME,
@@ -309,8 +318,23 @@ describe('listVisibleNavItems', () => {
     ])
   })
 
-  it('puts the Timekeeping group between HR and Payroll, for admin and hr only', () => {
+  it('puts the Performance group between Recruitment and Timekeeping, for admin and hr only', () => {
     const templatesIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === ONBOARDING_TEMPLATES_ROUTE_NAME)
+    const performanceItems = NAV_ITEMS.slice(templatesIndex + 1, templatesIndex + 3)
+    const performanceRouteNames = [REVIEW_CYCLES_ROUTE_NAME, REVIEW_TEMPLATES_ROUTE_NAME]
+    expect(performanceItems.map((navItem) => navItem.routeName)).toEqual(performanceRouteNames)
+    expect(performanceItems.every((navItem) => navItem.group === 'Performance')).toBe(true)
+    expect(NAV_ITEMS[templatesIndex + 3].routeName).toBe(DTR_ROUTE_NAME)
+    for (const performanceRole of ['admin', 'hr']) {
+      for (const routeName of performanceRouteNames) expect(listRouteNames([performanceRole])).toContain(routeName)
+    }
+    for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher', 'employee']) {
+      for (const routeName of performanceRouteNames) expect(listRouteNames([otherRole])).not.toContain(routeName)
+    }
+  })
+
+  it('puts the Timekeeping group between HR and Payroll, for admin and hr only', () => {
+    const templatesIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === REVIEW_TEMPLATES_ROUTE_NAME)
     const timekeepingItems = NAV_ITEMS.slice(templatesIndex + 1, templatesIndex + 7)
     const timekeepingRouteNames = [
       DTR_ROUTE_NAME,
@@ -350,7 +374,7 @@ describe('listVisibleNavItems', () => {
   })
 
   it('puts the Payroll group right after the Leave group, for admin and hr only', () => {
-    const templatesIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === ONBOARDING_TEMPLATES_ROUTE_NAME)
+    const templatesIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === REVIEW_TEMPLATES_ROUTE_NAME)
     const payrollItem = NAV_ITEMS[templatesIndex + 11]
     expect(payrollItem.routeName).toBe(PAYROLL_RUNS_ROUTE_NAME)
     expect(payrollItem.group).toBe('Payroll')

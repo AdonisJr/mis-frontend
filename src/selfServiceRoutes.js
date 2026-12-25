@@ -5,7 +5,10 @@ import {
   MY_NOTIFICATIONS_ROUTE_NAME,
   MY_PAYSLIPS_ROUTE_NAME,
   MY_PROFILE_ROUTE_NAME,
+  MY_REVIEWS_ROUTE_NAME,
   MY_TIME_ROUTE_NAME,
+  REVIEW_QUEUE_REVIEW_ROUTE_NAME,
+  REVIEW_QUEUE_ROUTE_NAME,
 } from '@/routeNames.js'
 import { ROUTE_ROLES } from '@/routeRoles.js'
 
@@ -42,6 +45,12 @@ export const SELF_SERVICE_ROUTES = [
     meta: { roles: ROUTE_ROLES[MY_DOCUMENTS_ROUTE_NAME], title: 'My documents' },
   },
   {
+    path: 'me/reviews',
+    name: MY_REVIEWS_ROUTE_NAME,
+    component: () => import('@/views/MyReviewsView.vue'),
+    meta: { roles: ROUTE_ROLES[MY_REVIEWS_ROUTE_NAME], title: 'My reviews' },
+  },
+  {
     path: 'me/notifications',
     name: MY_NOTIFICATIONS_ROUTE_NAME,
     component: () => import('@/views/MyNotificationsView.vue'),
@@ -52,5 +61,17 @@ export const SELF_SERVICE_ROUTES = [
     name: APPROVALS_ROUTE_NAME,
     component: () => import('@/views/ApprovalsView.vue'),
     meta: { roles: ROUTE_ROLES[APPROVALS_ROUTE_NAME], title: 'Approvals' },
+  },
+  {
+    path: 'me/review-queue',
+    name: REVIEW_QUEUE_ROUTE_NAME,
+    component: () => import('@/views/ReviewQueueView.vue'),
+    meta: { roles: ROUTE_ROLES[REVIEW_QUEUE_ROUTE_NAME], title: 'Review queue' },
+  },
+  {
+    path: 'me/review-queue/:reviewId(\\d+)',
+    name: REVIEW_QUEUE_REVIEW_ROUTE_NAME,
+    component: () => import('@/views/PerformanceReviewView.vue'),
+    meta: { roles: ROUTE_ROLES[REVIEW_QUEUE_REVIEW_ROUTE_NAME], title: 'Review' },
   },
 ]

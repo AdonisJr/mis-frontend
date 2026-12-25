@@ -1,4 +1,8 @@
 import {
+  Award,
+  CalendarSync,
+  ClipboardPenLine,
+  FileStack,
   BadgeDollarSign,
   BadgePercent,
   Bell,
@@ -86,6 +90,10 @@ import {
 } from '@lucide/vue'
 import {
   APPROVALS_ROUTE_NAME,
+  MY_REVIEWS_ROUTE_NAME,
+  REVIEW_CYCLES_ROUTE_NAME,
+  REVIEW_QUEUE_ROUTE_NAME,
+  REVIEW_TEMPLATES_ROUTE_NAME,
   ASSESSMENTS_ROUTE_NAME,
   CHANGE_REQUESTS_ROUTE_NAME,
   MY_DOCUMENTS_ROUTE_NAME,
@@ -178,6 +186,7 @@ const ME_GROUP = 'Me'
 const PEOPLE_GROUP = 'People'
 const HR_GROUP = 'HR'
 const RECRUITMENT_GROUP = 'Recruitment'
+const PERFORMANCE_GROUP = 'Performance'
 const TIMEKEEPING_GROUP = 'Timekeeping'
 const LEAVE_GROUP = 'Leave'
 const PAYROLL_GROUP = 'Payroll'
@@ -198,8 +207,10 @@ export const NAV_ITEMS = [
   { label: 'My leave', group: ME_GROUP, icon: Plane, routeName: MY_LEAVE_ROUTE_NAME, roles: ROUTE_ROLES[MY_LEAVE_ROUTE_NAME] },
   { label: 'My time', group: ME_GROUP, icon: Clock3, routeName: MY_TIME_ROUTE_NAME, roles: ROUTE_ROLES[MY_TIME_ROUTE_NAME] },
   { label: 'My documents', group: ME_GROUP, icon: Files, routeName: MY_DOCUMENTS_ROUTE_NAME, roles: ROUTE_ROLES[MY_DOCUMENTS_ROUTE_NAME] },
+  { label: 'My reviews', group: ME_GROUP, icon: Award, routeName: MY_REVIEWS_ROUTE_NAME, roles: ROUTE_ROLES[MY_REVIEWS_ROUTE_NAME] },
   { label: 'Notifications', group: ME_GROUP, icon: Bell, routeName: MY_NOTIFICATIONS_ROUTE_NAME, roles: ROUTE_ROLES[MY_NOTIFICATIONS_ROUTE_NAME] },
   { label: 'Approvals', group: ME_GROUP, icon: Stamp, routeName: APPROVALS_ROUTE_NAME, roles: ROUTE_ROLES[APPROVALS_ROUTE_NAME], isHeadOnly: true },
+  { label: 'Review queue', group: ME_GROUP, icon: ClipboardPenLine, routeName: REVIEW_QUEUE_ROUTE_NAME, roles: ROUTE_ROLES[REVIEW_QUEUE_ROUTE_NAME], isHeadOnly: true },
   { label: 'Students', group: PEOPLE_GROUP, icon: GraduationCap, routeName: STUDENTS_ROUTE_NAME, roles: ROUTE_ROLES[STUDENTS_ROUTE_NAME] },
   { label: 'Enrollment', group: PEOPLE_GROUP, icon: ClipboardPen, routeName: ENROLLMENT_ROUTE_NAME, roles: ROUTE_ROLES[ENROLLMENT_ROUTE_NAME] },
   { label: 'Missing requirements', group: PEOPLE_GROUP, icon: FileWarning, routeName: MISSING_REQUIREMENTS_ROUTE_NAME, roles: ROUTE_ROLES[MISSING_REQUIREMENTS_ROUTE_NAME] },
@@ -217,6 +228,8 @@ export const NAV_ITEMS = [
   { label: 'Applicants', group: RECRUITMENT_GROUP, icon: UserSearch, routeName: APPLICANTS_ROUTE_NAME, roles: ROUTE_ROLES[APPLICANTS_ROUTE_NAME] },
   { label: 'Onboarding', group: RECRUITMENT_GROUP, icon: UserRoundCheck, routeName: ONBOARDING_CHECKLISTS_ROUTE_NAME, roles: ROUTE_ROLES[ONBOARDING_CHECKLISTS_ROUTE_NAME] },
   { label: 'Onboarding templates', group: RECRUITMENT_GROUP, icon: LayoutTemplate, routeName: ONBOARDING_TEMPLATES_ROUTE_NAME, roles: ROUTE_ROLES[ONBOARDING_TEMPLATES_ROUTE_NAME] },
+  { label: 'Review cycles', group: PERFORMANCE_GROUP, icon: CalendarSync, routeName: REVIEW_CYCLES_ROUTE_NAME, roles: ROUTE_ROLES[REVIEW_CYCLES_ROUTE_NAME] },
+  { label: 'Review templates', group: PERFORMANCE_GROUP, icon: FileStack, routeName: REVIEW_TEMPLATES_ROUTE_NAME, roles: ROUTE_ROLES[REVIEW_TEMPLATES_ROUTE_NAME] },
   { label: 'DTR', group: TIMEKEEPING_GROUP, icon: Clock, routeName: DTR_ROUTE_NAME, roles: ROUTE_ROLES[DTR_ROUTE_NAME] },
   { label: 'Corrections', group: TIMEKEEPING_GROUP, icon: FilePen, routeName: TIME_CORRECTIONS_ROUTE_NAME, roles: ROUTE_ROLES[TIME_CORRECTIONS_ROUTE_NAME] },
   { label: 'Overtime requests', group: TIMEKEEPING_GROUP, icon: Timer, routeName: OVERTIME_REQUESTS_ROUTE_NAME, roles: ROUTE_ROLES[OVERTIME_REQUESTS_ROUTE_NAME] },

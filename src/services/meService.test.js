@@ -110,3 +110,22 @@ describe('time', () => {
     expect(http.post).toHaveBeenCalledWith('/me/overtime-requests', { hours: '2.00' })
   })
 })
+
+describe('reviews', () => {
+  it('lists own reviews', async () => {
+    await me.fetchMyReviews()
+    expect(http.get).toHaveBeenCalledWith('/me/reviews', undefined)
+  })
+
+  it('reads one own review and rejects a bad id', async () => {
+    await me.fetchMyReview(8)
+    expect(http.get).toHaveBeenCalledWith('/me/reviews/8', undefined)
+    await expect(me.fetchMyReview(0)).rejects.toThrow('A valid review id is required.')
+  })
+
+  it('acknowledges an own review with the comment body', async () => {
+    await me.acknowledgeMyReview(8, { comment: 'Thanks' })
+    expect(http.put).toHaveBeenCalledWith('/me/reviews/8/acknowledge', { comment: 'Thanks' })
+    await expect(me.acknowledgeMyReview(-1, { comment: null })).rejects.toThrow('A valid review id is required.')
+  })
+})

@@ -2,6 +2,7 @@ import {
   MY_LEAVE_ROUTE_NAME,
   MY_PAYSLIPS_ROUTE_NAME,
   MY_PROFILE_ROUTE_NAME,
+  MY_REVIEWS_ROUTE_NAME,
   MY_TIME_ROUTE_NAME,
 } from '@/routeNames.js'
 import { FIRST_PAGE } from '@/utils/studentSearch.js'
@@ -17,6 +18,7 @@ export const NOTIFICATION_KIND_LABELS = Object.freeze({
   overtime_request: 'Overtime request',
   change_request: 'Change request',
   payslip: 'Payslip',
+  performance_review: 'Performance review',
 })
 
 export const NOTIFICATION_KIND_ROUTE_NAMES = Object.freeze({
@@ -25,6 +27,7 @@ export const NOTIFICATION_KIND_ROUTE_NAMES = Object.freeze({
   overtime_request: MY_TIME_ROUTE_NAME,
   change_request: MY_PROFILE_ROUTE_NAME,
   payslip: MY_PAYSLIPS_ROUTE_NAME,
+  performance_review: MY_REVIEWS_ROUTE_NAME,
 })
 
 export function createNotificationFilters() {
