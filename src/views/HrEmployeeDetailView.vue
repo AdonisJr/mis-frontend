@@ -9,8 +9,10 @@ import SkeletonPanel from '@/components/SkeletonPanel.vue'
 import SkeletonRegion from '@/components/SkeletonRegion.vue'
 import TabList from '@/components/TabList.vue'
 import ConfirmDialog from '@/components/modal/ConfirmDialog.vue'
+import EmployeeBenefitsPanelView from '@/views/EmployeeBenefitsPanelView.vue'
 import EmployeeContractsPanelView from '@/views/EmployeeContractsPanelView.vue'
 import EmployeeCreateLoginModalView from '@/views/EmployeeCreateLoginModalView.vue'
+import EmployeeDependentsPanelView from '@/views/EmployeeDependentsPanelView.vue'
 import EmployeeDocumentsPanelView from '@/views/EmployeeDocumentsPanelView.vue'
 import EmployeeHistoryPanelView from '@/views/EmployeeHistoryPanelView.vue'
 import EmployeeLeavePanelView from '@/views/EmployeeLeavePanelView.vue'
@@ -65,6 +67,8 @@ const TAB_LEAVE = 'leave'
 const TAB_PAYSLIPS = 'payslips'
 const TAB_ONBOARDING = 'onboarding'
 const TAB_REVIEWS = 'reviews'
+const TAB_DEPENDENTS = 'dependents'
+const TAB_BENEFITS = 'benefits'
 const TABS = Object.freeze([
   { key: TAB_PERSONAL, label: 'Personal' },
   { key: TAB_EMPLOYMENT, label: 'Employment' },
@@ -79,6 +83,8 @@ const TABS = Object.freeze([
   { key: TAB_PAYSLIPS, label: 'Payslips' },
   { key: TAB_ONBOARDING, label: 'Onboarding' },
   { key: TAB_REVIEWS, label: 'Reviews' },
+  { key: TAB_DEPENDENTS, label: 'Dependents' },
+  { key: TAB_BENEFITS, label: 'Benefits' },
 ])
 const HTTP_NOT_FOUND = 404
 const BACK_LABEL = 'Back to employees'
@@ -413,6 +419,12 @@ watch(
         </div>
         <div v-if="activeTab === TAB_REVIEWS" v-bind="getPanelProps(TAB_REVIEWS)">
           <EmployeeReviewsPanelView :key="reloadKey" :employee-id="employee.id" />
+        </div>
+        <div v-if="activeTab === TAB_DEPENDENTS" v-bind="getPanelProps(TAB_DEPENDENTS)">
+          <EmployeeDependentsPanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" @stale="reloadAll" />
+        </div>
+        <div v-if="activeTab === TAB_BENEFITS" v-bind="getPanelProps(TAB_BENEFITS)">
+          <EmployeeBenefitsPanelView :key="reloadKey" :employee-id="employee.id" :is-read-only="isSeparated" @stale="reloadAll" />
         </div>
         <div v-if="activeTab === TAB_HISTORY" v-bind="getPanelProps(TAB_HISTORY)">
           <EmployeeHistoryPanelView :key="reloadKey" :employee-id="employee.id" />

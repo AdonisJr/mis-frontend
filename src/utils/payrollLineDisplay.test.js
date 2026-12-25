@@ -162,6 +162,13 @@ describe('buildLineSections', () => {
   })
 })
 
+describe('buildLineSections employer cost', () => {
+  it('puts an employer cost item in the Employer shares section', () => {
+    const sections = buildLineSections({ items: [{ id: 1, kind: 'employer_cost', name: 'Benefit premium (employer)', amount: '900.00' }] })
+    expect(sections.map((section) => section.title)).toEqual(['Employer shares'])
+  })
+})
+
 describe('formatRateText and buildLineInfoItems', () => {
   it('keeps the 4 decimals, cuts trailing 00 and rejects bad text', () => {
     expect(formatRateText('1379.3103')).toBe('₱1,379.3103')

@@ -12,16 +12,21 @@ import { buildPrintItem } from '@/utils/reportDisplay.js'
 
 const AMOUNT_PREFIX = 'amount-'
 const MONEY_PREFIX = 'money-'
-const EMPLOYER_SHARE_KIND = 'employer_share'
+const EMPLOYER_KINDS = Object.freeze(['employer_share', 'employer_cost'])
 const EMPLOYER_SUFFIX = ' (employer)'
 const TOTAL_LABEL = 'Total'
 const NO_DEPARTMENT_TEXT = ''
+
+function buildItemColumnLabel(column) {
+  if (!EMPLOYER_KINDS.includes(column.kind) || column.name.endsWith(EMPLOYER_SUFFIX)) return column.name
+  return column.name + EMPLOYER_SUFFIX
+}
 
 function buildItemColumns(register) {
   const itemColumns = Array.isArray(register?.columns) ? register.columns : []
   return itemColumns.map((column) => ({
     key: AMOUNT_PREFIX + column.key,
-    label: column.kind === EMPLOYER_SHARE_KIND ? column.name + EMPLOYER_SUFFIX : column.name,
+    label: buildItemColumnLabel(column),
     isAmount: true,
   }))
 }

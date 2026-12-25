@@ -74,7 +74,7 @@ const SECTION_DEFINITIONS = freezeEntries([
   { key: 'earnings', title: 'Earnings', kinds: ['earning'] },
   { key: 'attendance', title: 'Absences and tardiness', kinds: ['attendance'] },
   { key: 'deductions', title: 'Deductions', kinds: ['employee_share', 'tax', 'deduction'] },
-  { key: 'employer', title: 'Employer shares', kinds: ['employer_share'] },
+  { key: 'employer', title: 'Employer shares', kinds: ['employer_share', 'employer_cost'] },
 ])
 const OTHER_SECTION = Object.freeze({ key: 'other', title: 'Other' })
 const KNOWN_KINDS = SECTION_DEFINITIONS.flatMap((definition) => definition.kinds)
