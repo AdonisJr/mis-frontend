@@ -11,6 +11,8 @@ const DTR_PATH = '/me/dtr'
 const TIME_CORRECTIONS_PATH = '/me/time-corrections'
 const OVERTIME_REQUESTS_PATH = '/me/overtime-requests'
 const DOCUMENTS_PATH = '/me/documents'
+const REVIEWS_PATH = '/me/reviews'
+const ACKNOWLEDGE_SEGMENT = '/acknowledge'
 const CANCEL_SEGMENT = '/cancel'
 const FILE_SEGMENT = '/file'
 const BLOB_RESPONSE_TYPE = 'blob'
@@ -18,6 +20,7 @@ const INVALID_CHANGE_REQUEST_ID_MESSAGE = 'A valid change request id is required
 const INVALID_PAYSLIP_ID_MESSAGE = 'A valid payslip id is required.'
 const INVALID_LEAVE_REQUEST_ID_MESSAGE = 'A valid leave request id is required.'
 const INVALID_DOCUMENT_ID_MESSAGE = 'A valid document id is required.'
+const INVALID_REVIEW_ID_MESSAGE = 'A valid review id is required.'
 
 function buildRecordPath(basePath, recordId, message) {
   if (!Number.isInteger(recordId) || recordId <= 0) throw new Error(message)
@@ -117,4 +120,18 @@ export async function fetchMyDocuments() {
 export async function downloadMyDocumentFile(documentId) {
   const filePath = buildRecordPath(DOCUMENTS_PATH, documentId, INVALID_DOCUMENT_ID_MESSAGE) + FILE_SEGMENT
   return getData(filePath, { responseType: BLOB_RESPONSE_TYPE })
+}
+
+export async function fetchMyReviews() {
+  return getData(REVIEWS_PATH)
+}
+
+export async function fetchMyReview(reviewId) {
+  return getData(buildRecordPath(REVIEWS_PATH, reviewId, INVALID_REVIEW_ID_MESSAGE))
+}
+
+export async function acknowledgeMyReview(reviewId, acknowledgePayload) {
+  const acknowledgePath = buildRecordPath(REVIEWS_PATH, reviewId, INVALID_REVIEW_ID_MESSAGE) + ACKNOWLEDGE_SEGMENT
+  const response = await http.put(acknowledgePath, acknowledgePayload)
+  return response.data
 }

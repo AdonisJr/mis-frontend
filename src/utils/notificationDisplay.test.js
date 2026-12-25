@@ -9,6 +9,11 @@ import {
 } from '@/utils/notificationDisplay.js'
 
 describe('notificationDisplay', () => {
+  it('labels the performance review kind and links it to My reviews', () => {
+    expect(NOTIFICATION_KIND_LABELS.performance_review).toBe('Performance review')
+    expect(NOTIFICATION_KIND_ROUTE_NAMES.performance_review).toBe('MyReviews')
+  })
+
   it('labels every kind and links it to a Me page', () => {
     expect(NOTIFICATION_KIND_LABELS.payslip).toBe('Payslip')
     expect(NOTIFICATION_KIND_ROUTE_NAMES).toEqual({
@@ -17,6 +22,7 @@ describe('notificationDisplay', () => {
       overtime_request: 'MyTime',
       change_request: 'MyProfile',
       payslip: 'MyPayslips',
+      performance_review: 'MyReviews',
     })
   })
 

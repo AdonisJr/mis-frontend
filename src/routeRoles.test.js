@@ -85,6 +85,13 @@ import {
   APPLICANT_DETAIL_ROUTE_NAME,
   ONBOARDING_CHECKLISTS_ROUTE_NAME,
   ONBOARDING_TEMPLATES_ROUTE_NAME,
+  REVIEW_CYCLES_ROUTE_NAME,
+  REVIEW_CYCLE_DETAIL_ROUTE_NAME,
+  REVIEW_TEMPLATES_ROUTE_NAME,
+  PERFORMANCE_REVIEW_ROUTE_NAME,
+  MY_REVIEWS_ROUTE_NAME,
+  REVIEW_QUEUE_ROUTE_NAME,
+  REVIEW_QUEUE_REVIEW_ROUTE_NAME,
   DTR_ROUTE_NAME,
   TIME_CORRECTIONS_ROUTE_NAME,
   OVERTIME_REQUESTS_ROUTE_NAME,
@@ -127,8 +134,11 @@ const SELF_SERVICE_ROUTE_NAMES = [
   MY_LEAVE_ROUTE_NAME,
   MY_TIME_ROUTE_NAME,
   MY_DOCUMENTS_ROUTE_NAME,
+  MY_REVIEWS_ROUTE_NAME,
   MY_NOTIFICATIONS_ROUTE_NAME,
   APPROVALS_ROUTE_NAME,
+  REVIEW_QUEUE_ROUTE_NAME,
+  REVIEW_QUEUE_REVIEW_ROUTE_NAME,
   CHANGE_PASSWORD_ROUTE_NAME,
 ]
 
@@ -375,6 +385,21 @@ describe('ROUTE_ROLES', () => {
     for (const routeName of recruitmentRouteNames) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
       for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
+  })
+
+  it('limits the performance routes to admin and hr', () => {
+    const performanceRouteNames = [
+      REVIEW_CYCLES_ROUTE_NAME,
+      REVIEW_CYCLE_DETAIL_ROUTE_NAME,
+      REVIEW_TEMPLATES_ROUTE_NAME,
+      PERFORMANCE_REVIEW_ROUTE_NAME,
+    ]
+    for (const routeName of performanceRouteNames) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher', 'employee']) {
         expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
       }
     }
