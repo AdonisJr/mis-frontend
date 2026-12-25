@@ -40,6 +40,7 @@ import {
   EMPLOYEES_ROUTE_NAME,
   DEPARTMENTS_ROUTE_NAME,
   EXPIRING_CONTRACTS_ROUTE_NAME,
+  BENEFIT_PLANS_ROUTE_NAME,
   JOB_OPENINGS_ROUTE_NAME,
   APPLICANTS_ROUTE_NAME,
   ONBOARDING_CHECKLISTS_ROUTE_NAME,
@@ -260,9 +261,18 @@ describe('listVisibleNavItems', () => {
     }
   })
 
+  it('puts Benefits right after Expiring contracts in HR, for admin and hr only', () => {
+    const expiringAt = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EXPIRING_CONTRACTS_ROUTE_NAME)
+    expect(NAV_ITEMS[expiringAt + 1]).toMatchObject({ group: 'HR', routeName: BENEFIT_PLANS_ROUTE_NAME })
+    for (const hrRole of ['admin', 'hr']) expect(listRouteNames([hrRole])).toContain(BENEFIT_PLANS_ROUTE_NAME)
+    for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher', 'employee']) {
+      expect(listRouteNames([otherRole])).not.toContain(BENEFIT_PLANS_ROUTE_NAME)
+    }
+  })
+
   it('puts the Recruitment group between HR and Timekeeping, for admin and hr only', () => {
-    const expiringIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === EXPIRING_CONTRACTS_ROUTE_NAME)
-    const recruitmentItems = NAV_ITEMS.slice(expiringIndex + 1, expiringIndex + 5)
+    const benefitsIndex = NAV_ITEMS.findIndex((navItem) => navItem.routeName === BENEFIT_PLANS_ROUTE_NAME)
+    const recruitmentItems = NAV_ITEMS.slice(benefitsIndex + 1, benefitsIndex + 5)
     const recruitmentRouteNames = [
       JOB_OPENINGS_ROUTE_NAME,
       APPLICANTS_ROUTE_NAME,
@@ -271,7 +281,7 @@ describe('listVisibleNavItems', () => {
     ]
     expect(recruitmentItems.map((navItem) => navItem.routeName)).toEqual(recruitmentRouteNames)
     expect(recruitmentItems.every((navItem) => navItem.group === 'Recruitment')).toBe(true)
-    expect(NAV_ITEMS[expiringIndex + 5].routeName).toBe(REVIEW_CYCLES_ROUTE_NAME)
+    expect(NAV_ITEMS[benefitsIndex + 5].routeName).toBe(REVIEW_CYCLES_ROUTE_NAME)
     for (const recruitmentRole of ['admin', 'hr']) {
       for (const routeName of recruitmentRouteNames) expect(listRouteNames([recruitmentRole])).toContain(routeName)
     }
@@ -290,6 +300,7 @@ describe('listVisibleNavItems', () => {
       POSITIONS_ROUTE_NAME,
       HR_DOCUMENT_TYPES_ROUTE_NAME,
       EXPIRING_CONTRACTS_ROUTE_NAME,
+      BENEFIT_PLANS_ROUTE_NAME,
       JOB_OPENINGS_ROUTE_NAME,
       APPLICANTS_ROUTE_NAME,
       ONBOARDING_CHECKLISTS_ROUTE_NAME,

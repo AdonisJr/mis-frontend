@@ -126,6 +126,11 @@ import {
   MY_NOTIFICATIONS_ROUTE_NAME,
   APPROVALS_ROUTE_NAME,
   CHANGE_PASSWORD_ROUTE_NAME,
+  BENEFIT_PLANS_ROUTE_NAME,
+  BENEFIT_PLAN_DETAIL_ROUTE_NAME,
+  BENEFIT_ENROLLMENT_REPORT_ROUTE_NAME,
+  BENEFIT_PREMIUM_SUMMARY_ROUTE_NAME,
+  BENEFIT_COVERAGE_GAPS_ROUTE_NAME,
 } from '@/routeNames.js'
 
 const SELF_SERVICE_ROUTE_NAMES = [
@@ -385,6 +390,22 @@ describe('ROUTE_ROLES', () => {
     for (const routeName of recruitmentRouteNames) {
       expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
       for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher']) {
+        expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
+      }
+    }
+  })
+
+  it('limits the benefits routes to admin and hr', () => {
+    const benefitRouteNames = [
+      BENEFIT_PLANS_ROUTE_NAME,
+      BENEFIT_PLAN_DETAIL_ROUTE_NAME,
+      BENEFIT_ENROLLMENT_REPORT_ROUTE_NAME,
+      BENEFIT_PREMIUM_SUMMARY_ROUTE_NAME,
+      BENEFIT_COVERAGE_GAPS_ROUTE_NAME,
+    ]
+    for (const routeName of benefitRouteNames) {
+      expect(ROUTE_ROLES[routeName]).toEqual(['admin', 'hr'])
+      for (const otherRole of ['registrar', 'cashier', 'accountant', 'teacher', 'employee']) {
         expect(ROUTE_ROLES[routeName]).not.toContain(otherRole)
       }
     }

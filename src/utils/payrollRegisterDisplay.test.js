@@ -63,6 +63,15 @@ describe('columns and rows', () => {
     expect(buildRegisterColumns(null)).toHaveLength(9)
   })
 
+  it('suffixes an employer cost column once', () => {
+    const columns = [
+      { key: 'employer_cost:BENEFIT_PREMIUM', kind: 'employer_cost', name: 'Benefit premium' },
+      { key: 'employer_cost:OTHER', kind: 'employer_cost', name: 'Benefit premium (employer)' },
+    ]
+    const labels = buildRegisterColumns(buildRegister({ columns })).slice(2, 4).map((column) => column.label)
+    expect(labels).toEqual(['Benefit premium (employer)', 'Benefit premium (employer)'])
+  })
+
   it('builds the department columns and the rows', () => {
     expect(buildDepartmentColumns(buildRegister()).slice(0, 3).map((column) => column.key)).toEqual(['label', 'count', 'amount-earning:BASIC'])
     const rows = buildRegisterRows(buildRegister())
